@@ -25,13 +25,14 @@ h1 { flex: 1; font-size: 1.5rem; line-height: 1.1; }
 /* quadro: culturas e eras à esquerda, unidades em linha à direita, ficha por baixo */
 .quadro { display: grid; grid-template-columns: minmax(0, 1fr); border: 2px solid var(--tinta); background: rgba(243, 224, 187, .55); }
 /* linha do tempo */
-.tempo-linha { --nome: 158px; position: relative; padding: 6px 28px 6px 0; border-bottom: 2px solid var(--tinta); }
+.tempo-linha { --nome: 224px; position: relative; padding: 6px 28px 6px 0; border-bottom: 2px solid var(--tinta); }
 .lt { width: 100%; min-height: 28px; display: grid; grid-template-columns: var(--nome) minmax(0, 1fr); align-items: center; text-align: left; line-height: 1.1; }
 .lt b { padding: 0 10px; display: flex; justify-content: space-between; align-items: center; }
 .lt small { font-size: .8rem; font-weight: 400; line-height: 1.2; padding: 0 5px; border: 1.5px solid var(--tinta); }
 .lt .pago { background: #dba63a; }
 .via { position: relative; height: 18px; border-bottom: 1px solid rgba(47, 28, 16, .3); }
 .via i { position: absolute; top: 0; bottom: 0; background: var(--verm); border: 2px solid var(--tinta); }
+.lt--regiao { margin-top: 5px; padding-top: 5px; min-height: 34px; border-top: 1.5px solid var(--tinta-2); }
 button.lt:hover { background: var(--papel-claro); }
 .lt[aria-pressed=true] { background: var(--erva); box-shadow: inset 4px 0 0 var(--verm); }
 .lt.apagada b { font-weight: 400; color: #6e553d; } .lt.apagada i { background: #cdbfa6; border-color: rgba(47, 28, 16, .45); }
@@ -93,8 +94,8 @@ button.lt:hover { background: var(--papel-claro); }
 .duas button:hover { background: #fff3d8; }
 .duas [aria-pressed=true] { background: var(--erva); box-shadow: 0 0 0 2px var(--verm); font-weight: 700; }
 .eds { min-width: 1000px; }
-.eds__l { display: grid; grid-template-columns: 82px repeat(11, minmax(0, 1fr)); gap: 5px; align-items: center; margin-top: 5px; }
-.eds__l--topo { padding-left: 87px; grid-template-columns: repeat(11, minmax(0, 1fr)); margin-top: 6px; }
+.eds__l { display: grid; grid-template-columns: 96px repeat(11, minmax(0, 1fr)); gap: 5px; align-items: center; margin-top: 5px; }
+.eds__l--topo { padding-left: 101px; grid-template-columns: repeat(11, minmax(0, 1fr)); margin-top: 6px; }
 .eds--uma .eds__l { grid-template-columns: repeat(11, minmax(0, 1fr)); padding-left: 0; }
 .eds h2 { min-height: 3.6em; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; font-size: .87rem; line-height: 1.1; }
 .eds__c { font-weight: 700; font-size: .87rem; }
@@ -130,8 +131,8 @@ button.lt:hover { background: var(--papel-claro); }
 .minis img { display: block; width: 100%; height: 48px; object-fit: contain; }
 
 /* a cultura não tem: cinzento e riscado */
-.fora .q, .esps.fora .esp { filter: grayscale(1); background: #cdbfa6; }
-.fora .q img, .esps.fora img { opacity: .42; }
+.fora .q, .esps.fora .esp, .esp.fora { filter: grayscale(1); background: #cdbfa6; }
+.fora .q img, .esps.fora img, .esp.fora img { opacity: .42; }
 .un.fora .q::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - 1.5px), var(--tinta) calc(50% - 1.5px) calc(50% + 1.5px), transparent calc(50% + 1.5px)); }
 .un.fora .nome { font-weight: 400; color: #6e553d; }
 
@@ -149,9 +150,9 @@ button.lt:hover { background: var(--papel-claro); }
 @media (max-width: 760px) {
   :root { --c: 78px; }
   .mapa { padding: 12px; }
-  .tempo-linha { --nome: 98px; padding-right: 20px; } .lt { min-height: 40px; } .lt b { flex-direction: column; align-items: flex-start; justify-content: center; } .fio { right: 20px; }
+  .tempo-linha { --nome: 122px; padding-right: 20px; } .lt { min-height: 40px; } .lt b { flex-direction: column; align-items: flex-start; justify-content: center; } .fio { right: 20px; }
   .todas { min-height: 28px; } .via em { top: 31px; }
-  .via em:nth-of-type(even) { display: none; } .quando { padding-left: 10px; min-height: 2.8em; } .fio { height: calc(100% - 96px); }
+  .via em:not(:nth-of-type(4n+1)) { display: none; } .lt[data-c] { padding: 4px 0; } .lt--regiao { padding-top: 7px !important; } .quando { padding-left: 10px; min-height: 2.8em; } .fio { height: calc(100% - 96px); }
   .abas { flex-wrap: wrap; } .abas > button { flex: 1; } .abas > button + button { border-right: 0; }
   .vista { width: 100%; padding: 6px 10px; border-top: 2px solid var(--tinta); } .vista button { flex: 1; min-height: 38px; }
   .duas { grid-column: 1 / -1; } .duas button { flex: 1; } .duas img { max-width: 120px; margin: 0 auto; }
