@@ -56,7 +56,7 @@ var NOME_2D = 'HoC\u00a0Mobile';
   if ($('jogos')) $('jogos').innerHTML = ['Strategy', 'Adventure', 'Competition'].map(function (g) {
     var l = T.filter(function (x) { return x.grupo === g; });
     return '<section class="grupo" style="--n:' + l.length + '"><h2>' + g + '</h2><div class="grupo__lista">' + l.map(function (x) {
-      return '<a class="jogo" data-id="' + x.id + '" href="' + x.href + '"><img class="jogo__capa" src="' + x.capa + '" alt="" width="600" height="800"><span class="jogo__txt"><strong>' + x.nome + '</strong><span>' + x.linha + '</span><small>' + x.estado + '</small><b class="btn ' + (x.id === 'hoc2' ? 'btn--gold' : 'btn--outline') + '">See the game</b></span></a>';
+      return '<a class="jogo" data-id="' + x.id + '" href="' + x.href + '"><img class="jogo__capa" src="' + x.capa + '" alt="" width="600" height="800"><span class="jogo__txt"><strong>' + x.nome + '</strong><span>' + x.linha + '</span><small>' + x.estado + '</small><i class="preco-vaga" data-preco="' + x.id + '"></i><b class="btn ' + (x.id === 'hoc2' ? 'btn--gold' : 'btn--outline') + '">See the game</b></span></a>';
     }).join('') + '</div></section>';
   }).join('');
   if ($('irmaos')) $('irmaos').outerHTML = '<section class="bloco irmaos"><h2>' + (page === 'stickman' || page === 'eleven' ? 'Hero of Cultures' : 'More Hero of Cultures') + '</h2><div class="irmaos__lista">' + T.filter(function (x) { return x.id !== page && !(page === 'target' && x.id === 'targetmobile'); }).map(function (x) {
@@ -77,14 +77,22 @@ var NOME_2D = 'HoC\u00a0Mobile';
   };
   var EPICS = [['epic', 'PC'], ['epic', 'Android']], TODAS = [['steam', 'PC'], ['epic', 'PC'], ['play', 'Android'], ['epic', 'Android']];
   var LOJAS = { hoc: TODAS, hoc2: EPICS, spartakos: EPICS, diu: EPICS, descobrimentos: EPICS, target: [['epic', 'PC']], targetmobile: TODAS };
+  /* preço previsto: [grátis?, valor, linha pequena] */
+  var PRECO = { hoc: [1, '', 'Extra culture packs sold separately'], hoc2: [0, '€20', 'Planned price in Europe'], spartakos: [0, '', 'Planned: co-op'], diu: [0, '', 'Planned: co-op'], descobrimentos: [0, '', 'Planned: co-op'], target: [0], targetmobile: [1] };
+  var preco = function (id, curto) {
+    var p = PRECO[id]; if (!p) return '';
+    var e = '<b class="etiqueta' + (p[0] ? ' etiqueta--gratis' : '') + '"><span data-i18n="' + (p[0] ? 'p.free' : 'p.paid') + '">' + (p[0] ? 'Free' : 'Paid') + '</span>' + (p[1] ? ' · <span>' + p[1] + '</span>' : '') + '</b>';
+    return curto ? e : '<p class="preco-jogo">' + e + (p[2] ? '<small>' + p[2] + '</small>' : '') + '</p>';
+  };
   var selos = function (l) {
     return '<ul class="selos">' + l.map(function (x) {
       return '<li><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="' + SELO[x[0]][1] + '"/></svg><span><strong>' + SELO[x[0]][0] + '</strong><small><span>' + x[1] + '</span> · <span data-i18n="soon">Coming soon</span></small></span></li>';
     }).join('') + '</ul>';
   };
   var botoes = document.querySelector('.titulo__botoes');
-  if (LOJAS[page] && botoes) botoes.insertAdjacentHTML('afterend', selos(LOJAS[page]));
-  document.querySelectorAll('[data-lojas]').forEach(function (e) { e.innerHTML = selos(LOJAS[e.dataset.lojas]); });
+  if (LOJAS[page] && botoes) botoes.insertAdjacentHTML('afterend', preco(page) + selos(LOJAS[page]));
+  document.querySelectorAll('[data-preco]').forEach(function (e) { e.outerHTML = preco(e.dataset.preco, true); });
+  document.querySelectorAll('[data-lojas]').forEach(function (e) { e.innerHTML = preco(e.dataset.lojas) + selos(LOJAS[e.dataset.lojas]); });
   /* textos que dependem da língua */
   var textos = function () {
     if ($('requisitos')) $('requisitos').innerHTML = C.requirements.map(function (r) {
@@ -95,7 +103,7 @@ var NOME_2D = 'HoC\u00a0Mobile';
     document.querySelectorAll('[data-i18n]').forEach(function (e) { var x = D[e.dataset.i18n]; if (x) e.innerHTML = x; });
   };
   if (LINGUAS.length > 2 && lingua !== 'en' && lingua !== 'pt') {
-    var s = document.createElement('script'); s.src = 'i18n/' + lingua + '.js?v=20261227t'; s.onload = s.onerror = textos; document.head.appendChild(s);
+    var s = document.createElement('script'); s.src = 'i18n/' + lingua + '.js?v=20261227u'; s.onload = s.onerror = textos; document.head.appendChild(s);
     document.documentElement.lang = { br: 'pt-BR', tl: 'fil', zh: 'zh-CN' }[lingua] || lingua;
   } else textos();
   var ab = document.querySelector('.abertura');
@@ -120,7 +128,7 @@ var NOME_2D = 'HoC\u00a0Mobile';
     descobrimentos: { pronto: true, titulo: 'Concept preview', nota: 'This video is a concept preview. The game is not playable yet.' }
   };
   var tr = TRAILERS[page], abre = document.querySelector(tr && tr.em || 'section.titulo');
-  if (tr && tr.pronto && abre) abre.insertAdjacentHTML('afterend', '<section class="bloco" id="trailer"><h2>' + tr.titulo + '</h2><video class="filme" controls playsinline preload="none" width="1280" height="720" poster="' + R + 'video/' + page + '-trailer-en.jpg" src="' + R + 'video/' + page + '-trailer-en.mp4" aria-label="' + tr.titulo + '"></video><p class="nota">' + tr.nota + '</p></section>');
+  if (tr && tr.pronto && abre) abre.insertAdjacentHTML('afterend', '<section class="bloco" id="trailer"><h2>' + tr.titulo + '</h2><video class="filme" controls playsinline preload="none" width="1280" height="720" poster="' + R + 'video/' + page + '-trailer-en.jpg?v=2" src="' + R + 'video/' + page + '-trailer-en.mp4?v=2" aria-label="' + tr.titulo + '"></video><p class="nota">' + tr.nota + '</p></section>');
 
   /* traduz todos os textos da página que estejam no dicionário */
   if (lingua === 'pt') {
