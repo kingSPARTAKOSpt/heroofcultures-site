@@ -9,6 +9,7 @@ window.TEXTOS_PT = {
  "Games": "Jogos",
  "More Hero of Cultures": "Mais Hero of Cultures",
  "Strategy": "Estratégia",
+ "Fighting": "Luta",
  "Adventure": "Aventura",
  "Competition": "Competição",
  "Battle royale for 100 players.": "Battle royale para 100 jogadores.",

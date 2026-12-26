@@ -19,16 +19,17 @@ var NOME_2D = 'HoC\u00a0Mobile';
     { id: 'descobrimentos', href: 'discoveries.html', curto: 'Discoveries', nome: 'Discoveries', capa: 'img/titles/capa-descobrimentos-en.webp', grupo: 'Adventure', linha: 'Beyond the known world.', estado: 'Coming later' },
     { id: 'target', href: 'target/', curto: '<span class="hoc-target"><b>TARGET</b></span>', nome: '<span class="hoc-target"><i>Hero of Cultures</i> <b>TARGET</b></span>', capa: 'img/titles/capa-target.webp', grupo: 'Competition', linha: 'Battle royale for 100 players.', estado: 'Early Access' }
   ];
-  /* bolinha entre grupos (estratégia, aventura, competição); só decoração */
+  /* menu de cima: os títulos HoC e, no fim, o Stickman, que é outro jogo. As páginas stickman/ e target/ têm o mesmo menu escrito no HTML. */
+  var MENU = T.concat({ id: 'stickman', href: 'stickman/', curto: 'Stickman', nome: 'Stickman Ultimate', capa: 'stickman/img/feature.webp', grupo: 'Other', estado: 'Fighting' });
+  /* bolinha entre grupos; só decoração */
   var bola = function (x, i, l) { return i && l[i - 1].grupo !== x.grupo ? '<i class="bolinha" aria-hidden="true"></i>' : ''; };
   var ARTE = { 'Stickman Ultimate': 'stickman/img/feature.webp' };   /* imagens da fila de outros jogos */
   var item = function (h, i, n, s, c) { return '<a class="' + (c || '') + '" href="' + h + '"><img src="' + i + '" alt="" width="96" height="54"><span><strong>' + n + '</strong><small>' + s + '</small></span></a>'; };
   document.querySelectorAll('[data-nome2d]').forEach(function (e) { e.textContent = NOME_2D; });
   $('topo').outerHTML = '<header class="topo"><a class="topo__marca" href="index.html"' + (page === 'home' ? ' aria-current="page"' : '') + '><img src="img/logo.webp" alt="Hero of Cultures: home" width="36" height="37"></a>' +
-    '<nav class="topo__titulos" aria-label="Hero of Cultures titles">' + T.map(function (x, i) { return bola(x, i, T) + '<a href="' + x.href + '"' + (x.id === page ? ' aria-current="page"' : '') + '>' + x.curto + '</a>'; }).join('') + '</nav>' +
-    '<nav class="topo__links" aria-label="More"><a class="topo__nov" href="index.html#news">News</a><details class="outros"><summary><span class="so-pc">Other games</span><span class="so-tel">Games</span></summary><div class="outros__lista">' +
-    T.map(function (x, i) { return bola(x, i, T).replace('bolinha', 'bolinha so-tel') + item(x.href, x.capa, x.nome, x.estado, 'so-tel'); }).join('') +
-    C.moreGames.map(function (g) { return item(g.link, g.image, g.title, t(g.genre)); }).join('') + '</div></details><a class="topo__discord" data-discord>Discord</a><select class="topo__lingua" id="lingua" aria-label="Language"><option value="en">EN</option><option value="pt">PT</option></select></nav></header>';
+    '<nav class="topo__titulos" aria-label="Games">' + MENU.map(function (x, i) { return bola(x, i, MENU) + '<a href="' + x.href + '"' + (x.id === page ? ' aria-current="page"' : '') + '>' + x.curto + '</a>'; }).join('') + '</nav>' +
+    '<nav class="topo__links" aria-label="More"><a class="topo__nov" href="index.html#news">News</a><details class="outros"><summary>Games</summary><div class="outros__lista">' +
+    MENU.map(function (x, i) { return bola(x, i, MENU) + item(x.href, x.capa, x.nome, x.estado); }).join('') + '</div></details><a class="topo__discord" data-discord>Discord</a><select class="topo__lingua" id="lingua" aria-label="Language"><option value="en">EN</option><option value="pt">PT</option></select></nav></header>';
   if ($('jogos')) $('jogos').innerHTML = ['Strategy', 'Adventure', 'Competition'].map(function (g) {
     var l = T.filter(function (x) { return x.grupo === g; });
     return '<section class="grupo" style="--n:' + l.length + '"><h2>' + g + '</h2><div class="grupo__lista">' + l.map(function (x) {

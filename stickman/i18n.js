@@ -51,11 +51,7 @@ window.HOC_PT = {
   'reqs.kicker': 'Requisitos',
   'reqs.word': 'do sistema',
   'reqs.note': 'Early Access: os requisitos podem mudar à medida que o jogo cresce.',
-  'games.enter': 'Entrar',
-  'games.here': 'Estás aqui',
-  'games.hoc': 'Estratégia',
-  'games.stickman': 'Luta',
-  'games.target': 'Battle royale',
-  'games.studio': 'Estúdio digital | Editora',
+  'games.diu': 'Batalha de Diu',
+  'games.desc': 'Descobrimentos',
   'games.note': 'Desenvolvido a solo desde 2021 — mais de 5 anos de trabalho.'
 };

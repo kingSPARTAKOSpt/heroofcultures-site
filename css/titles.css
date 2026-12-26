@@ -228,6 +228,7 @@ html { scroll-padding-top: var(--topo); }
 .topo__titulos a, .topo__links a, .topo summary { white-space: nowrap; }
 .bolinha { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
 .outros__lista .bolinha { margin: 8px auto; }
-@media (max-width: 1220px) { .outros__lista .bolinha.so-tel { display: block !important; } }
+.outros { display: none; }
+@media (max-width: 1220px) { .outros { display: block; } .outros__lista .bolinha { display: block; } }
 .cartaz:only-child { aspect-ratio: 21/9; }
 @media (max-width: 760px) { .cartaz:only-child { aspect-ratio: auto; } }
