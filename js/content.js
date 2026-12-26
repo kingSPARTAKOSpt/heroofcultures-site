@@ -28,18 +28,18 @@ window.HOC = {
   /* ---- News (newest first; the home page shows the first 3) ------------ */
   news: [
     {
+      date: '2026-12', link: 'hoc2.html#trailer',
+      tag: { en: 'Hero of Cultures II', pt: 'Hero of Cultures II' },
+      title: { en: 'Battles on land and at sea', pt: 'Batalhas em terra e no mar' },
+      text: { en: 'The new trailer shows armies, whole fleets and soldiers landing on the beach.', pt: 'O trailer novo mostra exércitos, frotas inteiras e soldados a desembarcar na praia.' },
+      image: 'img/titles/hoc2-real-frotas-ao-longe.webp'
+    },
+    {
       date: '2026-12', link: 'spartakos.html#trailer',
       tag: { en: 'Spartakos', pt: 'Spartakos' },
       title: { en: 'See Spartakos in action', pt: 'Vê o Spartakos em ação' },
       text: { en: 'The first trailer: the ludus of Batiatus, a duel in the yard and the old arena of Capua.', pt: 'O primeiro trailer: o ludus de Batiatus, um duelo no pátio e a velha arena de Cápua.' },
       image: 'img/spartakos/jogo-duelo.webp'
-    },
-    {
-      date: '2026-12', link: 'hoc.html#trailer',
-      tag: { en: 'HoC Mobile', pt: 'HoC Mobile' },
-      title: { en: 'Watch the new trailer', pt: 'Vê o trailer novo' },
-      text: { en: 'One minute of 2D battles: whole groups of soldiers, five looks, ships and a map of countries.', pt: 'Um minuto de batalhas em 2D: grupos inteiros de soldados, cinco aspetos, navios e um mapa de países.' },
-      image: 'img/titles/jogo-batalha-de-perto.webp'
     },
     {
       date: '2026-10', link: 'hoc2.html',
@@ -52,11 +52,11 @@ window.HOC = {
       image: 'img/shots/shot_03.webp'
     },
     {
-      date: '2026-12', link: 'hoc2.html#trailer',
-      tag: { en: 'Hero of Cultures II', pt: 'Hero of Cultures II' },
-      title: { en: 'Battles on land and at sea', pt: 'Batalhas em terra e no mar' },
-      text: { en: 'Watch the new trailer, recorded in the version in development.', pt: 'Vê o trailer novo, gravado na versão em desenvolvimento.' },
-      image: 'img/titles/hoc2-real-batalha-3d.webp'
+      date: '2026-12', link: 'hoc.html#trailer',
+      tag: { en: 'HoC Mobile', pt: 'HoC Mobile' },
+      title: { en: 'Watch the new trailer', pt: 'Vê o trailer novo' },
+      text: { en: 'One minute of 2D battles: whole groups of soldiers, five looks, ships and a map of countries.', pt: 'Um minuto de batalhas em 2D: grupos inteiros de soldados, cinco aspetos, navios e um mapa de países.' },
+      image: 'img/titles/jogo-batalha-de-perto.webp'
     }
   ],
 
