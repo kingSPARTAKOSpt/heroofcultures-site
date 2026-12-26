@@ -24,10 +24,10 @@ window.HOC = {
   moreGames: [
     {
       title: 'Hero of Cultures',
-      genre: { en: 'Historical strategy', pt: 'Estratégia histórica' },
+      genre: { en: 'Strategy and adventure', pt: 'Estratégia e aventura' },
       platforms: 'PC · Android soon',
       status: { en: 'Early Access', pt: 'Early Access' },
-      text: { en: 'Command armies, shape history - and fight as the hero in third person.', pt: 'Comanda exércitos, muda a história - e luta como o herói na terceira pessoa.' },
+      text: { en: 'Quick 2D battles, great armies in real time and the adventure of Spartakos.', pt: 'Batalhas rápidas em 2D, grandes exércitos em tempo real e a aventura de Spartakos.' },
       link: '../',
       image: '../img/hero-keyart.webp'
     },

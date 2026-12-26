@@ -21,44 +21,70 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20261012m">
-<link rel="stylesheet" href="css/titles.css?v=20261226b">
+<link rel="stylesheet" href="css/titles.css?v=20261226g">
 </head>
 <body data-page="hoc2">
 <div id="topo"></div>
 <main>
 <section class="titulo">
-  <div class="titulo__fundo titulo__fundo--capa" style="background-image:url('img/cover.webp')"></div>
+  <div class="titulo__fundo" style="background-image:url('img/titles/hoc2-batalha.webp')"></div>
   <div class="titulo__dentro">
     <img class="titulo__capa" src="img/cover.webp" alt="Hero of Cultures II cover" width="600" height="800">
     <div>
       <p class="titulo__nome">Hero of Cultures II</p>
       <h1>Command armies. <em>Shape history.</em></h1>
       <p class="titulo__texto">Real-time strategy with heroes, armies and eras.</p>
-      <div class="titulo__botoes"><a class="btn btn--gold btn--lg" data-epic>Wishlist it on the Epic Games Store</a><a class="btn btn--outline btn--lg" data-discord>Discord</a></div>
+      <div class="titulo__botoes"><a class="btn btn--gold btn--lg" data-epic>Wishlist it on the Epic Games Store</a><a class="btn btn--outline btn--lg" href="#filme">See the new look</a><a class="btn btn--outline btn--lg" data-discord>Discord</a></div>
       <p class="titulo__estado">Early Access on PC in 2027. Android coming soon.</p>
     </div>
   </div>
 </section>
+<section class="bloco" id="filme">
+  <h2>The new look, on land and at sea</h2>
+  <video class="filme" controls playsinline preload="none" width="1280" height="720" poster="video/hoc2-novo-aspeto-en.jpg" src="video/hoc2-novo-aspeto-en.mp4" aria-label="The new look of Hero of Cultures II"></video>
+  <p class="nota">Animated art sample of the look we are working on. It is not gameplay yet.</p>
+</section>
+<section class="bloco" id="imagens">
+  <h2>Soldiers, cities and ships</h2>
+  <div class="galeria galeria--6">
+    <figure><img src="img/titles/hoc2-batalha.webp" alt="" width="1600" height="900" loading="lazy"><figcaption aria-live="polite"><strong>Armies at the city gates</strong><span>Hoplites and legionaries meet below the temple.</span></figcaption></figure>
+    <div class="galeria__mini"><button aria-label="Armies at the city gates" aria-pressed="true" data-t="Armies at the city gates" data-d="Hoplites and legionaries meet below the temple."><img src="img/titles/hoc2-batalha.webp" alt="" width="1600" height="900" loading="lazy"></button><button aria-label="Shield against shield" aria-pressed="false" data-t="Shield against shield" data-d="Every soldier keeps his place in the formation."><img src="img/titles/hoc2-de-perto.webp" alt="" width="1600" height="900" loading="lazy"></button><button aria-label="The field from above" aria-pressed="false" data-t="The field from above" data-d="The same battle, seen straight down."><img src="img/titles/hoc2-de-cima.webp" alt="" width="1600" height="900" loading="lazy"></button><button aria-label="Rome and Carthage at sea" aria-pressed="false" data-t="Rome and Carthage at sea" data-d="Quinqueremes with archers, rams and rows of oars."><img src="img/titles/hoc2-quinquerremes.webp" alt="" width="1600" height="900" loading="lazy"></button><button aria-label="The caravel" aria-pressed="false" data-t="The caravel" data-d="Fast and light, with the red cross on its sails."><img src="img/titles/hoc2-caravela.webp" alt="" width="1600" height="900" loading="lazy"></button><button aria-label="The Spanish carrack" aria-pressed="false" data-t="The Spanish carrack" data-d="High castles, heavy cannons and a crew on deck."><img src="img/titles/hoc2-nau.webp" alt="" width="1600" height="900" loading="lazy"></button></div>
+  </div>
+  <p class="nota">Art samples made with our own models. Naval battles are in development.</p>
+</section>
 <section class="faixa">
   <img src="img/shots/shot_05.webp" alt="Screenshot: two armies in combat" width="1280" height="720">
-  <div><h2>Lead your armies</h2><p>Hundreds of soldiers move and fight as formed groups. Hold a line of pikes, flank with cavalry and rain arrows from behind the shield wall.</p></div>
+  <div><h2>Lead your armies</h2><p>Hundreds of soldiers move and fight as formed groups. Hold a line of pikes, flank with cavalry and rain arrows from behind the shield wall.</p><p class="nota">Screenshot of the current version, before the new look.</p></div>
 </section>
 <section class="faixa faixa--mapa">
   <img src="img/hero-map.webp" alt="The battlefield seen as a map" width="1920" height="1080">
   <div><h2>See the whole war</h2><p>Zoom out and the battlefield becomes a living map of rivers, towns and armies. Zoom back in for the clash of steel.</p></div>
 </section>
 <section class="bloco">
+  <h2>Command like a general</h2>
+  <div class="tres">
+    <div><h3>Real formations</h3><p>Your hero orders a battle line or a square, and the army takes its places around him.</p></div>
+    <div><h3>Draw your orders</h3><p>Drag the path, rotate the formation and choose where every group ends up.</p></div>
+    <div><h3>Fog and forests</h3><p>You only see what your soldiers see. Woods hide an army, but slow it down.</p></div>
+  </div>
+</section>
+<section class="bloco">
   <h2>Three eras in every match</h2>
   <ol class="eras2"><li><strong>Origins</strong><span>Villagers, gathering and building. Found your people.</span></li><li><strong>Kingdoms</strong><span>Infantry, archers, cavalry and siege.</span></li><li><strong>Empires</strong><span>Your hero rises and your army improves.</span></li></ol>
 </section>
+<section class="pergaminho"><div class="bloco pergaminho__arvore">
+  <h2>From ancient Greece to the Age of Discovery</h2>
+  <p>See the cultures, soldiers and ships we are preparing, and how each one leads to the next.</p>
+  <p class="pergaminho__mais"><a class="btn btn--gold btn--lg" href="tech-tree/">See the technology tree</a></p>
+</div></section>
 <section class="chamada"><h2>Be there from day one</h2><a class="btn btn--gold btn--lg" data-epic>Wishlist it on the Epic Games Store</a>
   <p>AI-generated art is used only during Early Access and will be fully replaced for the official release.</p></section>
 <section class="bloco"><details class="reqs2"><summary>System requirements</summary><div id="requisitos"></div></details></section>
 <div id="irmaos"></div>
 </main>
 <div id="pe"></div>
-<script src="js/content.js?v=20261226b"></script>
-<script src="js/titles-pt.js?v=20261226f"></script>
-<script src="js/titles.js?v=20261226f"></script>
+<script src="js/content.js?v=20261226g"></script>
+<script src="js/titles-pt.js?v=20261226g"></script>
+<script src="js/titles.js?v=20261226g"></script>
 </body>
 </html>

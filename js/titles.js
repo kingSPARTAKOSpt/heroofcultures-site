@@ -39,8 +39,8 @@ var NOME_2D = 'HoC\u00a0Mobile';
   if ($('cartazes')) $('cartazes').innerHTML = C.moreGames.map(function (g) {
     return '<a class="cartaz" href="' + g.link + '"><img src="' + (ARTE[g.title] || g.image) + '" alt=""><span><strong>' + g.title + '</strong><span>' + t(g.text) + '</span></span></a>';
   }).join('');
-  if ($('noticia')) $('noticia').innerHTML = C.news.slice(0, 1).map(function (n) {
-    return '<article class="noticia"><img src="' + n.image + '" alt=""><div><small>' + t(n.tag) + '</small><h3>' + t(n.title) + '</h3><p>' + t(n.text) + '</p></div></article>';
+  if ($('noticia')) $('noticia').innerHTML = C.news.slice(0, 3).map(function (n) {
+    return '<a class="noticia" href="' + n.link + '"><img src="' + n.image + '" alt=""><div><small>' + t(n.tag) + '</small><h3>' + t(n.title) + '</h3><p>' + t(n.text) + '</p></div></a>';
   }).join('');
   if ($('requisitos')) $('requisitos').innerHTML = C.requirements.map(function (r) {
     return '<div><h3>' + t(r.title) + '</h3><dl>' + r.rows.map(function (w) { return '<dt>' + t(w[0]) + '</dt><dd>' + t(w[1]) + '</dd>'; }).join('') + '</dl></div>';

@@ -28,7 +28,21 @@ window.HOC = {
   /* ---- News (newest first; the home page shows the first 3) ------------ */
   news: [
     {
-      date: '2026-10',
+      date: '2026-12', link: 'hoc.html#trailer',
+      tag: { en: 'HoC Mobile', pt: 'HoC Mobile' },
+      title: { en: 'Watch the first trailer', pt: 'Vê o primeiro trailer' },
+      text: { en: 'One minute of 2D battles, with groups, formations and your hero.', pt: 'Um minuto de batalhas em 2D, com grupos, formações e o teu herói.' },
+      image: 'img/titles/jogo-batalha-de-perto.webp'
+    },
+    {
+      date: '2026-12', link: 'hoc2.html#filme',
+      tag: { en: 'Hero of Cultures II', pt: 'Hero of Cultures II' },
+      title: { en: 'A new look, on land and at sea', pt: 'Um novo aspeto, em terra e no mar' },
+      text: { en: 'See the first art samples of the new soldiers, cities and ships.', pt: 'Vê as primeiras amostras dos novos soldados, cidades e navios.' },
+      image: 'img/titles/hoc2-quinquerremes.webp'
+    },
+    {
+      date: '2026-10', link: 'hoc2.html',
       tag: { en: 'Hero of Cultures II', pt: 'Hero of Cultures II' },
       title: { en: 'Coming to the Epic Games Store in 2027', pt: 'Na Epic Games Store em 2027' },
       text: {
@@ -71,46 +85,6 @@ window.HOC = {
       },
       link: 'target/',
       image: 'target/img/keyart.webp'
-    }
-  ],
-
-  /* ---- Games in the series -------------------------------------------- */
-  games: [
-    {
-      title: 'HoC II',
-      genre: { en: 'Real-time strategy — base game', pt: 'Estratégia em tempo real — jogo base' },
-      platforms: 'PC · Android (coming soon)',
-      status: { en: 'Early Access — free demo', pt: 'Early Access — demo grátis' },
-      text: {
-        en: 'The RTS mode of Hero of Cultures: heroes, armies and historical battles — on PC now, on mobile soon.',
-        pt: 'O modo RTS do Hero of Cultures: heróis, exércitos e batalhas históricas — no PC agora, no telemóvel em breve.'
-      },
-      link: '#play',
-      image: 'img/cover.webp'
-    },
-    {
-      title: 'HoC: Spartakos',
-      genre: { en: 'Third-person action — base game', pt: 'Ação na terceira pessoa — jogo base' },
-      platforms: 'PC · Android',
-      status: { en: 'In development', pt: 'Em desenvolvimento' },
-      text: {
-        en: 'From the arena to freedom: fight as Spartakos, in the same game.',
-        pt: 'Da arena à liberdade: luta como Spartakos, no mesmo jogo.'
-      },
-      link: '#modes',
-      image: 'img/spartakos/ludus_arena_fight2.webp'
-    },
-    {
-      title: 'HoC: Discoveries',
-      genre: { en: 'DLC — third-person adventure + new RTS cultures', pt: 'DLC — aventura na terceira pessoa + novas culturas no RTS' },
-      platforms: 'PC · Android',
-      status: { en: 'Coming later', pt: 'Mais tarde' },
-      text: {
-        en: 'Sail beyond the known world: Portuguese, Spanish, English and French.',
-        pt: 'Navega além do mundo conhecido: Portugueses, Espanhóis, Ingleses e Franceses.'
-      },
-      link: '',
-      image: ''
     }
   ],
 
