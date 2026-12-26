@@ -35,7 +35,7 @@ var NOME_2D = 'Hero of Cultures';
   if ($('irmaos')) $('irmaos').outerHTML = '<section class="bloco irmaos"><h2>More Hero of Cultures</h2><div class="irmaos__lista">' + T.filter(function (x) { return x.id !== page; }).map(function (x) {
     return '<a class="irmao" href="' + x.href + '"><img src="' + x.capa + '" alt="" width="600" height="800"><span><strong>' + x.nome + '</strong><span>' + x.linha + '</span><small>' + x.estado + '</small></span></a>';
   }).join('') + '</div></section>';
-  $('pe').outerHTML = '<footer class="pe"><img src="img/praelialab.png" alt="PraeliaLab" width="120" height="80"><nav><a href="privacy.html">Privacy</a><a href="mailto:praelialab@gmail.com">Contact</a><a data-discord>Discord</a></nav><p>© 2026 PraeliaLab. <span>Hero of Cultures and HoC are trademarks of PraeliaLab. All rights reserved.</span></p></footer>';
+  $('pe').outerHTML = '<footer class="pe"><img src="img/praelialab.png?v=2" alt="PraeliaLab" width="120" height="80"><nav><a href="privacy.html">Privacy</a><a href="mailto:praelialab@gmail.com">Contact</a><a data-discord>Discord</a></nav><p>© 2026 PraeliaLab. <span>Hero of Cultures and HoC are trademarks of PraeliaLab. All rights reserved.</span></p></footer>';
   if ($('cartazes')) $('cartazes').innerHTML = C.moreGames.map(function (g) {
     return '<a class="cartaz" href="' + g.link + '"><img src="' + (ARTE[g.title] || g.image) + '" alt=""><span><strong>' + g.title + '</strong><span>' + t(g.text) + '</span></span></a>';
   }).join('');

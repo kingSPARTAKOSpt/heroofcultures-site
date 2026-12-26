@@ -64,7 +64,7 @@
   function linhaPreco(u) {
     var p = A.precos[u.id]; if (!p) return '';
     var q = p.quantos || 10;
-    return '<p class="prop"><strong>' + ui('proposta') + '</strong> ' + (p.custo ? preco(p.custo) + ' · ' + (q > 1 ? ui('grupoDe') + ' ' + q : ui('umaPeca')) : ui('gratisUm')) + (p.onde ? ' · ' + t(edDe(p.onde).nome) + ' · ' + ui('era') + ' ' + ROM[p.era] : '') + '</p>';
+    return '<p class="prop"><strong>' + ui('proposta') + '</strong> ' + (p.custo ? preco(p.custo) + ' · ' + (q > 1 ? ui('grupoDe') + ' ' + q : ui(u.navio ? 'umNavio' : 'umaPeca')) : ui('gratisUm')) + (p.onde ? ' · ' + t(edDe(p.onde).nome) + ' · ' + ui('era') + ' ' + ROM[p.era] : '') + '</p>';
   }
   function desenharEconomia() {
     var todas = Object.keys(U).map(function (k) { return U[k]; });
@@ -102,7 +102,7 @@
     $('arvore').innerHTML = '<div class="grelha" style="grid-template-columns:' + larg.join(' ') + '">' + h + '</div>' +
       A.ramos.filter(function (r) { return r.navios; }).map(function (r) {   /* os navios têm uma linha só para eles, por baixo */
         return '<div class="grelha grelha--navios" style="grid-template-columns:repeat(' + r.unidades.length + ',var(--c))"><h2 style="grid-area:1/1/2/-1">' + t(r.nome) + '</h2>' + r.unidades.map(function (u) {
-          return '<button type="button" class="un un--so" data-u="' + u.id + '"><span class="q"><img alt=""></span><span class="nome"></span></button>';
+          return '<button type="button" class="un un--so" data-u="' + u.id + '"><span class="q"><img alt=""></span>' + (A.precos[u.id] ? '<span class="era">' + ROM[A.precos[u.id].era] + '</span>' : '') + '<span class="nome"></span></button>';
         }).join('') + '</div>';
       }).join('');
     $('arvore').scrollLeft = x;
