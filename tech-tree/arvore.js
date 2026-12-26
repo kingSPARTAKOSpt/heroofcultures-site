@@ -204,7 +204,7 @@
       h += '<h3>' + t(e.nome) + (un.proposta ? ' <small>(' + ui('proposta').toLowerCase() + ')</small>' : '') + '</h3><ul>' + ef(e.bom, '+') + ef(e.mau, '−') + '</ul><p class="tempo"><span style="flex:' + e.dura + '">' + ui('dura') + ' ' + e.dura + ' s</span><span style="flex:' + e.recarga + '">' + ui('recarga') + ' ' + e.recarga + ' s</span></p>';
     } else if (ver === 'forma') h += '<h3>' + t(formaDe(forma).nome) + '</h3><p>' + ui('semRecarga') + '</p>';
     else if (un.especiais.length) h += '<p>' + ui('especiais') + ': ' + un.especiais.filter(function (x) { return !tem(un.id) || temEsp(un.id, x); }).map(function (x) { return t(A.especiais[x].nome); }).join(', ') + '.</p>';
-    else h += un.navio ? '<p>' + t(un.texto) + ' ' + ui('navioUm') + '</p>' : '<p>' + ui('semGrupo') + '</p>';
+    else h += un.navio ? '<p>' + t(un.texto) + ' ' + ui(JOGO === 'hoc2' ? 'navioUm2' : 'navioUm') + '</p>' : '<p>' + ui('semGrupo') + '</p>';
     $('fichaTxt').innerHTML = h;
     duas(function (o) { return imgUn(un, o); });
   }

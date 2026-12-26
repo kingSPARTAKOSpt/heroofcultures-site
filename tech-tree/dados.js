@@ -261,7 +261,8 @@ window.ARVORE = {
     especiais: { pt: 'Formações especiais', en: 'Special formations' },
     habilidades:{ pt: 'Habilidade', en: 'Skill' },
     semRecarga:{ pt: 'Forma normal, para todos os grupos de soldados. Sem recarga.', en: 'Normal shape, for all soldier groups. No recharge.' },
-    navioUm:   { pt: 'Cada navio comanda-se sozinho, sem grupo.', en: 'Each ship is commanded on its own, not in a group.' },
+    navioUm:   { pt: 'Cada navio comanda-se sozinho, sem grupo. Pode disparar enquanto navega.', en: 'Each ship is commanded on its own, not in a group. It can fire while sailing.' },
+    navioUm2:  { pt: 'Comandas um navio, os do mesmo tipo ou a frota inteira. Pode disparar enquanto navega.', en: 'Command one ship, all of the same type or the whole fleet. It can fire while sailing.' },   /* HoC II: folha NavalRules */
     navioEst:  { pt: 'Em desenvolvimento', en: 'In development' },
     semNavio:  { pt: 'Os navios desta cultura ficam para mais tarde.', en: 'Ships for this culture will come later.' },
     semGrupo:  { pt: 'Sem formações especiais.', en: 'No special formations.' },
