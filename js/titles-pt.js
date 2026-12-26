@@ -86,6 +86,7 @@ window.TEXTOS_PT = {
  "Screenshot: the battle seen from above": "Captura: a batalha vista de cima",
  "Zoom out to see the whole battlefield from above, with its forests and armies. Zoom back in for the clash of steel.": "Afasta a câmara para veres de cima todo o campo de batalha, com as florestas e os exércitos. Aproxima-a para o choque do aço.",
  "Carracks and an oared warship in battle": "Naus e um navio de guerra a remos em batalha",
+ "Stickman Ultimate logo: a white stickman powering up in a golden aura": "Logótipo do Stickman Ultimate: um stickman branco a carregar energia numa aura dourada",
  "Coming to Early Access": "Em breve em Early Access",
  "Coming to Early Access on PC": "Em breve em Early Access no PC",
  "Eras, villagers and gathering are in development.": "As eras, os aldeões e a recolha de recursos estão em desenvolvimento.",

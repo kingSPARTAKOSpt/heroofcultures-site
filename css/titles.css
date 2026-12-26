@@ -256,3 +256,5 @@ html { scroll-padding-top: var(--topo); }
 @media (max-width: 760px) { .titulo__capa--larga { width: min(100%, 320px); } }
 .chamada .titulo__botoes { justify-content: center; margin-top: 22px; }
 [data-page=eleven] { --topo: 56px; }
+.letreiro { background: #000; }
+.letreiro img { display: block; width: min(100%, 900px); height: auto; margin: auto; }
