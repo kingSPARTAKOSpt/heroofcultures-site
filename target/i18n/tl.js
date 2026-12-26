@@ -36,7 +36,7 @@ window.HOC_L.tl = {
   "play.lead": "Darating ang Hero of Cultures TARGET sa Early Access sa PC (itch.io), libre. Android at consoles sa susunod.",
   "play.soon": "itch.io - parating na",
   "play.discord": "Sumali sa aming Discord",
-  "play.note": "Windows 64-bit. Concept art ang art sa page na ito, hindi in-game screenshots.",
+  "play.note": "Windows 64-bit. Concept art ang background at ang larawan ng mga pader. Ang ibang larawan ay screenshots mula sa bersyong ginagawa pa.",
   "reqs.kicker": "System",
   "reqs.word": "Requirements",
   "reqs.note": "Early Access: puwedeng magbago ang requirements habang lumalaki ang laro.",

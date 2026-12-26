@@ -36,7 +36,7 @@ window.HOC_L.zh = {
   "play.lead": "Hero of Cultures TARGET 即将在 PC（itch.io）上免费开启抢先体验。Android 与主机版稍后推出。",
   "play.soon": "itch.io - 即将推出",
   "play.discord": "加入我们的 Discord",
-  "play.note": "Windows 64 位。本页美术为概念图，并非游戏内截图。",
+  "play.note": "Windows 64 位。背景和墙壁图片为概念图，其他图片为开发中版本的截图。",
   "reqs.kicker": "系统",
   "reqs.word": "配置需求",
   "reqs.note": "抢先体验：配置需求可能随游戏开发而变化。",

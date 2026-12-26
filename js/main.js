@@ -188,7 +188,7 @@
   function loadLang(l, done) {
     if (l === 'en' || l === 'pt' || L[l]) return done();
     var s = document.createElement('script');
-    s.src = i18nBase() + l + '.js?v=20261012';
+    s.src = i18nBase() + l + '.js?v=20261226j';
     s.onload = done;
     s.onerror = function () { done(); };
     document.head.appendChild(s);

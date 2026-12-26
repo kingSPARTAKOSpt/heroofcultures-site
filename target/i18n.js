@@ -31,7 +31,7 @@ window.HOC_PT = {
   'play.lead': 'Hero of Cultures TARGET chega em Early Access ao PC (itch.io), grátis. Android e consolas mais tarde.',
   'play.discord': 'Entra no nosso Discord',
   'play.soon': 'itch.io - em breve',
-  'play.note': 'Windows 64-bit. A arte desta página é arte conceptual, não são capturas do jogo.',
+  'play.note': 'Windows 64-bit. O fundo e a imagem das paredes são arte conceptual. As outras imagens são capturas da versão em desenvolvimento.',
   'footer.privacy': 'Privacidade',
   'footer.contact': 'Contacto',
   'footer.rights': 'Todos os direitos reservados.',
