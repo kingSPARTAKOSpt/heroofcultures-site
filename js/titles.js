@@ -98,7 +98,7 @@ var NOME_2D = 'HoC\u00a0Mobile';
   });
   /* Trailers que ainda não chegaram. Pôr video/<página>-trailer-en e -pt (.mp4 e .jpg) e mudar pronto para true; até lá não aparece nada. */
   var TRAILERS = {
-    spartakos: { pronto: false, titulo: 'Watch the trailer', nota: 'Recorded in the version in development.' },
+    spartakos: { pronto: true, titulo: 'Watch the trailer', nota: 'Recorded in the version in development.' },
     target: { pronto: false, titulo: 'Watch the trailer', nota: 'Recorded in the version in development.' },
     diu: { pronto: false, titulo: 'Concept preview', nota: 'This video is a concept preview. The game is not playable yet.' },
     descobrimentos: { pronto: true, titulo: 'Concept preview', nota: 'This video is a concept preview. The game is not playable yet.' }
