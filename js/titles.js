@@ -68,6 +68,7 @@ var NOME_2D = 'Hero of Cultures';
       ['alt', 'aria-label', 'data-t', 'data-d'].forEach(function (a) { var x = e.hasAttribute(a) && traduz(e.getAttribute(a)); if (x) e.setAttribute(a, x); });
     });
     document.querySelectorAll('img[src*="-en.webp"]').forEach(function (i) { i.src = i.getAttribute('src').replace('-en.webp', '.webp'); });   /* capas com letras em português */
+    document.querySelectorAll('video[src*="-en.mp4"]').forEach(function (v) { v.poster = v.getAttribute('poster').replace('-en.', '-pt.'); v.src = v.getAttribute('src').replace('-en.', '-pt.'); });
     document.documentElement.lang = 'pt-PT';
   }
   $('lingua').value = lingua;
