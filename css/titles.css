@@ -265,5 +265,5 @@ html { scroll-padding-top: var(--topo); }
 .lojas li { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-top: 1px solid rgba(255,255,255,.12); }
 .lojas span { color: var(--muted); }
 .lojas__titulo { margin: 36px 0 18px; font-size: 1.3rem; }
-.eras2 em { display: inline-block; margin-top: 10px; padding: 3px 10px; border-radius: 3px; background: var(--gold); color: #1a1206; font: 700 .85rem/1.4 var(--f-body); }
+.eras2 em { display: block; width: fit-content; font-style: normal; margin-top: 10px; padding: 3px 10px; border-radius: 3px; background: var(--gold); color: #1a1206; font: 700 .85rem/1.4 var(--f-body); }
 @media (min-width: 761px) { .eras2--seis { row-gap: 34px; } }
