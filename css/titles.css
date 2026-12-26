@@ -1,8 +1,8 @@
 /* Páginas dos títulos Hero of Cultures. Cores, letras e botões vêm de css/style.css. */
-:root { --topo: 56px; }
+:root { --barra: 56px; --topo: 80px; }
 html { scroll-padding-top: var(--topo); }
 .so-tel { display: none !important; }
-.topo { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--topo); padding: 0 max(var(--gutter), calc((100% - var(--wrap)) / 2)); display: flex; align-items: center; gap: 32px; background: rgba(11,15,26,.92); }
+.topo { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--barra); padding: 0 max(var(--gutter), calc((100% - var(--wrap)) / 2)); display: flex; align-items: center; gap: 32px; background: rgba(11,15,26,.92); }
 .topo a, .topo summary { color: var(--text); text-decoration: none; font: 700 .95rem/1 var(--f-body); cursor: pointer; padding: 14px 0; }
 .topo a:hover, .topo summary:hover { color: var(--gold-hi); }
 .topo a.topo__marca { padding: 0; }
@@ -249,3 +249,5 @@ html { scroll-padding-top: var(--topo); }
 @media (min-width: 1221px) and (max-width: 1420px) { .topo { gap: 18px; } .topo__titulos { gap: 15px; } .topo__links { gap: 18px; } .topo a, .topo summary { font-size: .9rem; } }
 @media (min-width: 761px) { .grupo { display: flex; flex-direction: column; } .grupo__lista { flex: 1; } .jogo .btn { padding-inline: 8px; white-space: nowrap; font-size: .92rem; } }
 .topo .hoc-target, .outros__lista .hoc-target { vertical-align: middle; }
+/* frase dos anos de trabalho, por baixo do menu em todas as páginas */
+.gamesnote { top: var(--barra); z-index: 49; height: auto; min-height: 24px; padding: 4px 12px; background: rgba(11,15,26,.97); color: #c3c6d0; font: 600 .78rem/1.25 var(--f-body); letter-spacing: .04em; }
