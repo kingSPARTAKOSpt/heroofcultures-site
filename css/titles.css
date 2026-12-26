@@ -258,3 +258,10 @@ html { scroll-padding-top: var(--topo); }
 [data-page=eleven] { --topo: 56px; }
 .letreiro { background: #000; }
 .letreiro img { display: block; width: min(100%, 900px); height: auto; margin: auto; }
+/* lojas previstas */
+.lojas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px clamp(24px, 5vw, 64px); }
+.lojas h3 { color: var(--gold-hi); font-size: 1.15rem; margin-bottom: 8px; }
+.lojas ul { list-style: none; margin: 0; padding: 0; }
+.lojas li { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-top: 1px solid rgba(255,255,255,.12); }
+.lojas span { color: var(--muted); }
+.lojas__titulo { margin: 36px 0 18px; font-size: 1.3rem; }
