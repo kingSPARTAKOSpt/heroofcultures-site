@@ -33,7 +33,7 @@ window.HOC_L.fr = {
   "map.lead": "Travail en cours depuis l’éditeur : zones, itinéraires et la ville qui prend forme.",
   "play.kicker": "Rejoignez",
   "play.word": "l’arène",
-  "play.lead": "Hero of Cultures TARGET arrive en Early Access sur PC (itch.io), gratuitement. Android et consoles plus tard.",
+  "play.lead": "Hero of Cultures TARGET arrive en Early Access sur PC (itch.io), gratuitement.",
   "play.soon": "itch.io - bientôt",
   "play.discord": "Rejoignez notre Discord",
   "play.note": "Windows 64 bits. Le fond est un concept art. Les autres images sont des captures de la version en développement.",

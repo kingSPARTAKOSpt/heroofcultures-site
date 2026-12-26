@@ -33,7 +33,7 @@ window.HOC_L.tl = {
   "map.lead": "Work in progress mula sa editor: mga zone, ruta at ang lungsod na nabubuo.",
   "play.kicker": "Sumali sa",
   "play.word": "Battleground",
-  "play.lead": "Darating ang Hero of Cultures TARGET sa Early Access sa PC (itch.io), libre. Android at consoles sa susunod.",
+  "play.lead": "Darating ang Hero of Cultures TARGET sa Early Access sa PC (itch.io), libre.",
   "play.soon": "itch.io - parating na",
   "play.discord": "Sumali sa aming Discord",
   "play.note": "Windows 64-bit. Concept art ang background. Ang ibang larawan ay screenshots mula sa bersyong ginagawa pa.",

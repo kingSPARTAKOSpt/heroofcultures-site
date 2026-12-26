@@ -33,7 +33,7 @@ window.HOC_L.tr = {
   "map.lead": "Editörden devam eden çalışma: bölgeler, rotalar ve şekillenen şehir.",
   "play.kicker": "Katıl:",
   "play.word": "Savaş alanına",
-  "play.lead": "Hero of Cultures TARGET PC'de (itch.io) ücretsiz olarak Early Access'e geliyor. Android ve konsollar daha sonra.",
+  "play.lead": "Hero of Cultures TARGET PC'de (itch.io) ücretsiz olarak Early Access'e geliyor.",
   "play.soon": "itch.io - çok yakında",
   "play.discord": "Discord'umuza katıl",
   "play.note": "Windows 64-bit. Arka plan konsept çalışmasıdır. Diğer görseller, geliştirilen sürümden ekran görüntüleridir.",

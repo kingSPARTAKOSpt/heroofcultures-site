@@ -46,8 +46,8 @@ window.HOC = {
       tag: { en: 'Hero of Cultures II', pt: 'Hero of Cultures II' },
       title: { en: 'Coming to the Epic Games Store in 2027', pt: 'Na Epic Games Store em 2027' },
       text: {
-        en: 'Hero of Cultures II arrives on the Epic Games Store in Early Access. Add it to your wishlist to follow it. Matches between PC and Android are coming soon.',
-        pt: 'O Hero of Cultures II chega à Epic Games Store em Early Access. Põe-no na lista de desejos para o seguires. As partidas entre PC e Android vêm em breve.'
+        en: 'Hero of Cultures II arrives on the Epic Games Store in Early Access. Add it to your wishlist to follow it. Coming soon to Android. When it arrives, it will be cross-platform: PC against phone.',
+        pt: 'O Hero of Cultures II chega à Epic Games Store em Early Access. Põe-no na lista de desejos para o seguires. Em breve no Android. Quando chegar, será multiplataforma: PC contra telemóvel.'
       },
       image: 'img/shots/shot_03.webp'
     }

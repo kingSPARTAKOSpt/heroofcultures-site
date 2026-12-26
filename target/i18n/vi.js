@@ -33,7 +33,7 @@ window.HOC_L.vi = {
   "map.lead": "Đang hoàn thiện ngay trong editor: các khu vực, lộ trình và thành phố đang dần thành hình.",
   "play.kicker": "Tham gia",
   "play.word": "Chiến trường",
-  "play.lead": "Hero of Cultures TARGET sắp ra mắt Early Access trên PC (itch.io), miễn phí. Android và console sau đó.",
+  "play.lead": "Hero of Cultures TARGET sắp ra mắt Early Access trên PC (itch.io), miễn phí.",
   "play.soon": "itch.io - sắp ra mắt",
   "play.discord": "Tham gia Discord",
   "play.note": "Windows 64-bit. Hình nền là concept art. Các hình còn lại là ảnh chụp từ phiên bản đang phát triển.",

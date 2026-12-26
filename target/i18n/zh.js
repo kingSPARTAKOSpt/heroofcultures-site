@@ -33,7 +33,7 @@ window.HOC_L.zh = {
   "map.lead": "来自编辑器的开发进度：区域、路线与城市正逐渐成形。",
   "play.kicker": "加入",
   "play.word": "战场",
-  "play.lead": "Hero of Cultures TARGET 即将在 PC（itch.io）上免费开启抢先体验。Android 与主机版稍后推出。",
+  "play.lead": "Hero of Cultures TARGET 即将在 PC（itch.io）上免费开启抢先体验。",
   "play.soon": "itch.io - 即将推出",
   "play.discord": "加入我们的 Discord",
   "play.note": "Windows 64 位。背景为概念图，其他图片为开发中版本的截图。",

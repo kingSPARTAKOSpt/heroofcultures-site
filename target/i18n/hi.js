@@ -33,7 +33,7 @@ window.HOC_L.hi = {
   "map.lead": "एडिटर से चल रहा काम: ज़ोन, रास्ते और आकार लेता शहर।",
   "play.kicker": "शामिल हों",
   "play.word": "रणभूमि में",
-  "play.lead": "Hero of Cultures TARGET, PC (itch.io) पर Early Access में मुफ़्त आ रहा है। Android और कंसोल बाद में।",
+  "play.lead": "Hero of Cultures TARGET, PC (itch.io) पर Early Access में मुफ़्त आ रहा है।",
   "play.soon": "itch.io - जल्द आ रहा है",
   "play.discord": "हमारे Discord से जुड़ें",
   "play.note": "Windows 64-bit। बैकग्राउंड कॉन्सेप्ट आर्ट है। बाकी तस्वीरें विकास में चल रहे संस्करण के स्क्रीनशॉट हैं।",

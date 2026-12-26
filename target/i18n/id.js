@@ -33,7 +33,7 @@ window.HOC_L.id = {
   "map.lead": "Masih dikerjakan langsung dari editor: zona, rute, dan kota yang mulai terbentuk.",
   "play.kicker": "Bergabunglah dalam",
   "play.word": "Medan Laga",
-  "play.lead": "Hero of Cultures TARGET akan hadir dalam Early Access di PC (itch.io), gratis. Android dan konsol menyusul.",
+  "play.lead": "Hero of Cultures TARGET akan hadir dalam Early Access di PC (itch.io), gratis.",
   "play.soon": "itch.io - segera hadir",
   "play.discord": "Gabung Discord kami",
   "play.note": "Windows 64-bit. Latar belakang adalah concept art. Gambar lainnya adalah tangkapan layar dari versi yang sedang dikembangkan.",
