@@ -149,6 +149,7 @@ window.TEXTOS_PT = {
  "Countries as an old map": "Países em mapa antigo",
  "Illustration of the look we are preparing for the countries map.": "Ilustração do aspeto que estamos a preparar para o mapa dos países.",
  "Coming later. The pictures at the top are concept art: there is no gameplay yet.": "Mais tarde. As imagens do topo são arte de conceito: ainda não há jogo para mostrar.",
+ "Some covers, logos and illustrations on this page are AI-generated art. Screenshots come from the games.": "Algumas capas, logótipos e ilustrações desta página são arte gerada por IA. As capturas de ecrã são dos jogos.",
  "Hero of Cultures II trailer": "Trailer do Hero of Cultures II",
  "Isometric or from above, with the look you like best.": "Vista isométrica ou de cima, com o aspeto de que mais gostas.",
  "Up close": "De perto",
