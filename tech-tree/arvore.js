@@ -1,0 +1,249 @@
+(function () {
+  var A = window.ARVORE, $ = function (id) { return document.getElementById(id); };
+  var guardar = function (v) { try { if (v) localStorage.setItem('hoc-lang', v); v = localStorage.getItem('hoc-lang'); return v && (/^(pt|br)$/.test(v) ? 'pt' : 'en'); } catch (e) { return v; } };
+  var lang = guardar() || (/^pt/i.test(navigator.language) ? 'pt' : 'en');
+  /* escolha actual: unidade, forma do grupo e o que a ficha explica (unidade, forma, especial ou habilidade) */
+  var olhar = 'lado';   /* vista do jogo: 'cima' ou 'lado' (isométrica) */
+  var vista = 'unidades', ed = A.edificios[0], edCult = A.culturas[0].id;
+  var ano = null;       /* data escolhida na linha do tempo; null = todas */
+  var cultura = null, forma = 'falange', ver = 'especial', hab = null;
+  var U = {}; A.ramos.forEach(function (r) { r.unidades.forEach(function (u) { U[u.id] = u; }); });
+  var un = U.hoplita;
+  var t = function (o) { return o[lang] || o.pt; }, ui = function (k) { return t(A.ui[k]); };
+  var icone = function (f) { return '<img src="img/T_HoC_HUDIcon_' + f.icone + '.png" alt="">'; };
+  var formaDe = function (id) { return A.especiais[id] || A.formas.filter(function (f) { return f.id === id; })[0]; };
+  /* culturas à vista: a escolhida, as que existem na data escolhida, ou todas */
+  var vivas = function () { return A.culturas.filter(function (c) { return cultura ? c.id === cultura : ano == null || (c.anos[0] <= ano && ano <= c.anos[1]); }); };
+  var aCultura = function () { var v = vivas(); return v.length === 1 ? v[0] : null; };
+  var tem = function (id) { return cultura == null && ano == null || vivas().some(function (c) { return !c.unidades || c.unidades.indexOf(id) >= 0; }); };
+
+  /* imagem e nome da unidade na cultura escolhida */
+  function sufixo(u) {
+    var d = u.desenhos || ['vermelho'];
+    var c = cultura == null && ano == null ? null : vivas().filter(function (c) { return d.indexOf(c.desenhos) >= 0 && (!c.unidades || c.unidades.indexOf(u.id) >= 0); })[0];
+    return c ? c.desenhos : d[0];
+  }
+  function imgUn(u, o) { return 'img/' + u.id + '_' + o + '_' + sufixo(u) + '.png'; }
+  function nome(u) { var c = aCultura(); return t(c && c.nomes && c.nomes[u.id] || u.nome); }
+  var imgEd = function (e, c, o) { return 'img/' + ((o || olhar) === 'cima' ? 'edc_' : 'ed_') + e.id + '_' + c.id + '.png'; };
+
+  /* linha do tempo: uma barra por cultura e um cursor para escolher a data */
+  var T = A.tempo, pos = function (a) { return ((a - T.de) / (T.ate - T.de) * 100).toFixed(2) + '%'; };
+  function data(a) { return a < 0 ? -a + (lang === 'pt' ? ' a.C.' : ' BC') : Math.max(a, 1) + (a < 1000 ? (lang === 'pt' ? ' d.C.' : ' AD') : ''); }
+  function desenharCulturas() {
+    $('culturas').innerHTML = A.culturas.map(function (c) {
+      return '<button type="button" class="lt" data-c="' + c.id + '"><b>' + t(c.nome) + (A.mostrarAcesso ? '<small class="' + c.acesso + '">' + ui(c.acesso) + '</small>' : '') + '</b><span class="via"><i style="left:' + pos(c.anos[0]) + ';right:calc(100% - ' + pos(c.anos[1]) + ')"></i></span><span class="so-leitor">' + data(c.anos[0]) + ' – ' + data(c.anos[1]) + '</span></button>';
+    }).join('') + '<div class="lt lt--eixo"><button type="button" class="todas" data-c="">' + ui('todas') + '</button><div class="via"><input type="range" id="ano" min="' + T.de + '" max="' + T.ate + '" step="25" value="' + (ano == null ? 100 : ano) + '" aria-label="' + ui('linha') + '">' +
+      T.marcas.map(function (m) { return '<em style="left:' + pos(m) + '">' + data(m) + '</em>'; }).join('') + '</div></div><div class="fio"><u id="fio"></u></div><p class="quando" id="quando"></p>';
+  }
+  function marcarTempo() {
+    var v = vivas();
+    document.querySelectorAll('.lt[data-c]').forEach(function (b) { b.classList.toggle('apagada', !v.some(function (c) { return c.id === b.dataset.c; })); });
+    $('fio').style.left = pos(ano || 0); $('fio').hidden = ano == null;
+    $('ano').setAttribute('aria-valuetext', data(+$('ano').value));
+    var c = cultura && aCultura();
+    $('quando').innerHTML = c ? '<b>' + t(c.nome) + '</b>: ' + data(c.anos[0]) + ' – ' + data(c.anos[1]) + (A.mostrarAcesso ? ' · ' + ui(c.acesso) + ' (' + ui('provavel') + ')' : '')
+      : ano == null ? ui('arrasta') : '<b>' + data(ano) + '</b>: ' + (v.map(function (c) { return t(c.nome); }).join(', ') || ui('ninguem'));
+  }
+
+  /* proposta de economia */
+  var DES = {
+    c: '<path d="M10 18V8" stroke="#2f1c10" stroke-width="2"/><path d="M10 9Q4 9 4 3Q10 3 10 9Q10 3 16 3Q16 9 10 9ZM10 15Q4 15 4 9Q10 9 10 15Q10 9 16 9Q16 15 10 15Z" fill="#e3b13f" stroke="#2f1c10" stroke-width="1.4"/>',
+    m: '<path d="M6 5H17V15H6Z" fill="#8a5a32" stroke="#2f1c10" stroke-width="1.5"/><ellipse cx="6" cy="10" rx="3.6" ry="5" fill="#dcb27a" stroke="#2f1c10" stroke-width="1.5"/><ellipse cx="6" cy="10" rx="1.3" ry="2" fill="none" stroke="#2f1c10"/>',
+    o: '<circle cx="10" cy="10" r="7.5" fill="#f0c040" stroke="#2f1c10" stroke-width="1.6"/><circle cx="10" cy="10" r="4.4" fill="none" stroke="#a8781c" stroke-width="1.4"/>'
+  };
+  var ROM = ['', 'I', 'II', 'III'];
+  function rec(id) { return '<svg class="rec" viewBox="0 0 20 20" aria-hidden="true">' + DES[id] + '</svg>'; }
+  function preco(c) { return '<span class="preco">' + A.recursos.filter(function (r) { return c[r.id]; }).map(function (r) { return '<span>' + c[r.id] + rec(r.id) + '<span class="so-leitor">' + t(r.nome) + '</span></span>'; }).join('') + '</span>'; }
+  function edDe(id) { return A.edificios.filter(function (e) { return e.id === id; })[0]; }
+  function linhaPreco(u) {
+    var p = A.precos[u.id]; if (!p) return '';
+    var q = p.quantos || 10;
+    return '<p class="prop"><strong>' + ui('proposta') + '</strong> ' + (p.custo ? preco(p.custo) + ' · ' + (q > 1 ? ui('grupoDe') + ' ' + q : ui('umaPeca')) : ui('gratisUm')) + (p.onde ? ' · ' + t(edDe(p.onde).nome) + ' · ' + ui('era') + ' ' + ROM[p.era] : '') + '</p>';
+  }
+  function desenharEconomia() {
+    var todas = Object.keys(U).map(function (k) { return U[k]; });
+    $('arvore').innerHTML = '<div class="eco"><section><h2>' + ui('recursos') + '</h2><p>' + ui('apanham') + '</p><ul class="recs">' + A.recursos.map(function (r) { return '<li>' + rec(r.id) + '<b>' + t(r.nome) + '</b> ' + t(r.de) + '</li>'; }).join('') + '</ul></section>' +
+      '<section><h2>' + ui('melhorias') + '</h2><p>' + ui('niveis') + '</p><ul class="recs">' + A.melhorias.map(function (m) { return '<li><b>' + t(m.nome) + '</b> ' + t(m.efeito) + ' ' + preco(m.custo) + '</li>'; }).join('') + '</ul></section>' +
+      '<section class="eco__eras"><h2>' + ui('eras') + '</h2><p>' + ui('erasTxt') + '</p><ol>' + A.eras.map(function (e, i) {
+        return '<li><h3>' + ROM[i + 1] + '. ' + t(e.nome) + ' ' + (e.custo ? preco(e.custo) : '<small>' + ui('inicio') + '</small>') + '</h3><div class="minis">' +
+          A.edificios.filter(function (x) { return x.era === i + 1; }).map(function (x) { return '<span><img src="img/ed_' + x.id + '_romanos.png" alt="">' + t(x.nome) + '</span>'; }).join('') + '</div><div class="minis minis--un">' +
+          todas.filter(function (u) { return A.precos[u.id] && A.precos[u.id].era === i + 1; }).map(function (u) { return '<span><img src="img/' + u.id + '_lado_' + (u.desenhos || ['vermelho'])[0] + '.png" alt="">' + t(u.nome) + '</span>'; }).join('') + '</div></li>';
+      }).join('') + '</ol></section></div>';
+  }
+
+  function desenharArvore() {
+    if (vista === 'economia') return desenharEconomia();
+    if (vista === 'edificios') return desenharEdificios();
+    var x = $('arvore').scrollLeft, larg = [], col = 0, h = '', nSold = 0;
+    A.ramos.forEach(function (r, ri) {
+      if (ri) larg.push('6px'); r.unidades.forEach(function () { larg.push('var(--c)'); });
+      var ini = col + 1 + ri;                                   /* +ri: coluna estreita entre ramos */
+      h += '<h2 style="grid-area:1/' + ini + '/2/span ' + r.unidades.length + '">' + t(r.nome) + '</h2>';
+      r.unidades.forEach(function (u) {
+        var c = col + 1 + ri; col++;
+        if (u.soldado) nSold = c;
+        h += '<button type="button" class="un' + (u.soldado ? '' : ' un--so') + '" data-u="' + u.id + '" style="grid-area:2/' + c + '"><span class="q"><img alt=""></span>' + (A.precos[u.id] ? '<span class="era">' + ROM[A.precos[u.id].era] + '</span>' : '') + '<span class="nome"></span></button>';
+        if (u.especiais.length) h += '<div class="esps" data-de="' + u.id + '" style="grid-area:4/' + c + '">' + u.especiais.map(function (e) {
+          return '<button type="button" class="esp" data-u="' + u.id + '" data-e="' + e + '" title="' + t(A.especiais[e].nome) + '" aria-label="' + t(u.nome) + ': ' + t(A.especiais[e].nome) + '">' + icone(A.especiais[e]) + '</button>';
+        }).join('') + '</div>';
+      });
+    });
+    h += '<div class="todos" style="grid-area:3/1/4/' + (nSold + 1) + '"><span class="rot">' + ui('formas') + '</span>' + A.formas.map(function (f) {
+      return '<button type="button" class="fm" data-f="' + f.id + '">' + icone(f) + '<span>' + t(f.nome) + '</span></button>';
+    }).join('') + '<span class="rot rot--hab">' + ui('habilidades') + '</span>' + A.habilidades.map(function (s) {
+      return '<button type="button" class="fm fm--hab" data-h="' + s.id + '">' + t(s.nome) + '</button>';
+    }).join('') + '</div>';
+    $('arvore').innerHTML = '<div class="grelha" style="grid-template-columns:' + larg.join(' ') + '">' + h + '</div>';
+    $('arvore').scrollLeft = x;
+  }
+
+  function desenharEdificios() {
+    var cs = vivas(), uma = cs.length === 1;
+    $('arvore').innerHTML = '<div class="eds' + (uma ? ' eds--uma' : '') + '"><div class="eds__l eds__l--topo">' + A.edificios.map(function (e) { return '<h2><span>' + t(e.nome) + '</span><small>' + ROM[e.era] + ' · ' + (e.custo ? preco(e.custo) : ui('inicio')) + '</small></h2>'; }).join('') + '</div>' +
+      cs.map(function (c) {
+        return '<div class="eds__l">' + (uma ? '' : '<p class="eds__c">' + t(c.nome) + '</p>') + A.edificios.map(function (e) {
+          var fora = c.edificios && c.edificios.indexOf(e.id) < 0;
+          return '<button type="button" class="ed' + (fora ? ' fora' : '') + '" data-b="' + e.id + '" data-bc="' + c.id + '" aria-label="' + t(e.nome) + ': ' + t(c.nome) + '"><img src="' + imgEd(e, c) + '" alt=""></button>';
+        }).join('') + '</div>';
+      }).join('') + '</div>';
+  }
+
+  /* lugares dos 10 homens; unidades relativas ao tamanho do desenho */
+  function filas(l, gx, gy) {
+    var p = []; l.forEach(function (n, r) { for (var i = 0; i < n; i++) p.push([(i - (n - 1) / 2) * gx, (r - (l.length - 1) / 2) * gy, 0]); }); return p;
+  }
+  function lugares(f, cav) {
+    var x = cav ? .4 : .46, y = cav ? .88 : .62;
+    switch (f) {
+      case 'linha': return filas([10], x, 0);
+      case 'retangulo': return filas([5, 5], x, y);
+      case 'triangulo': return filas([1, 2, 3, 4], x, cav ? .84 : y);
+      /* especiais: filas e distâncias do código do jogo (distância em relação à normal) */
+      case 'falange': return filas([3, 3, 3, 1], x * .85, y * .85);
+      case 'tartaruga': return filas([4, 4, 2], x * .8, y * .8);
+      case 'escudos': return filas([5, 5], x * .85, y * .85);
+      case 'cunha': return filas([1, 2, 3, 4], x, y);
+      case 'aberta': return filas([3, 3, 3, 1], x * 1.7, y * 1.7).map(function (p, i) { return [p[0] + (Math.floor(i / 3) % 2 ? .25 : -.25) * x * 1.7, p[1], 0]; });
+      case 'oco': return [[-1, -1.5, 0], [0, -1.5, 0], [1, -1.5, 0], [1.6, -.5, 90], [1.6, .5, 90], [1, 1.5, 180], [0, 1.5, 180], [-1, 1.5, 180], [-1.6, .5, -90], [-1.6, -.5, -90]].map(function (p) { return [p[0] * x * .9, p[1] * y * .9, p[2]]; });
+      default: return filas([4, 3, 3], x, y);
+    }
+  }
+  /* os mesmos lugares na vista isométrica: câmara a 35 graus (a profundidade encolhe para .57), grupo virado para a direita
+     e para baixo, os de trás primeiro. No jogo cada homem só tem dois desenhos: virado para a direita ou para a esquerda. */
+  function isometrica(L) {
+    return L.map(function (p, i) { return [-p[1] * .82 - p[0] * .57, (p[0] * .82 - p[1] * .57) * .57, 0, p[2] > 0 ? -1 : 1, i]; }).sort(function (a, b) { return a[1] - b[1]; });
+  }
+  var desenhado = null;
+  function desenharCampo() {
+    var iso = olhar === 'lado', img = imgUn(un, olhar), quem = img;
+    var S = un.soldado ? 112 : 270, svg = $('campo');
+    if (desenhado !== quem) {
+      var h = '<ellipse cx="300" cy="210" rx="288" ry="198" fill="#c3bd79"/><g class="tudo">';
+      for (var i = 0; i < (un.soldado ? 10 : 1); i++) h += '<g><image href="' + img + '" x="' + -S / 2 + '" y="' + -S / 2 + '" width="' + S + '" height="' + S + '"/></g>';
+      h += '<g class="tectos" style="opacity:0">';
+      if (un.especiais.indexOf('tartaruga') >= 0) lugares('tartaruga').forEach(function (p) {
+        h += '<g transform="translate(' + p[0] * S + ' ' + p[1] * S + ')"><rect x="-18" y="-20" width="36" height="40" rx="5" fill="#b8301f" stroke="#2f1c10" stroke-width="3"/><path d="M0-17V17M-15 0H15" stroke="#dba63a" stroke-width="2.5"/><circle r="5.5" fill="#dba63a" stroke="#2f1c10" stroke-width="2"/></g>';
+      });
+      svg.innerHTML = h + '</g></g>'; desenhado = quem;
+    }
+    var g = svg.querySelectorAll('.tudo > g:not(.tectos)'), L = un.soldado ? lugares(forma, un.cavalo) : [[0, 0, 0]];
+    if (iso) L = isometrica(L);
+    /* aproxima os grupos pequenos para encherem o campo */
+    var mx = 0, my = 0; L.forEach(function (p) { mx = Math.max(mx, Math.abs(p[0])); my = Math.max(my, Math.abs(p[1])); });
+    var k = un.soldado ? Math.min(1.7, 530 / ((mx * 2 + (iso ? .95 : .6)) * S), 380 / ((my * 2 + (un.cavalo ? 1 : .85)) * S)) : 1;
+    svg.querySelector('.tudo').style.transform = 'translate(300px,210px) scale(' + k + ')';
+    /* tartaruga isométrica: a primeira fila com o escudo à frente, as outras com ele por cima da cabeça */
+    var tecto = iso && un.soldado && (A.especiais[forma] || {}).tecto;
+    L.forEach(function (p, i) { g[i].firstChild.setAttribute('href', tecto && p[4] > 3 ? 'img/' + tecto + '.png' : img); });
+    L.forEach(function (p, i) { g[i].style.transform = 'translate(' + p[0] * S + 'px,' + p[1] * S + 'px) rotate(' + p[2] + 'deg) scale(' + (p[3] || 1) + ',1)'; });
+    svg.querySelector('.tectos').style.opacity = forma === 'tartaruga' && !iso ? 1 : 0;
+    svg.setAttribute('aria-label', nome(un) + (un.soldado ? ': ' + t(formaDe(forma).nome) : ''));
+  }
+
+  function duas(img) {
+    $('duas').innerHTML = ['cima', 'lado'].map(function (o) { return '<button type="button" data-o="' + o + '"><img src="' + img(o) + '" alt=""><span>' + ui(o) + '</span></button>'; }).join('');
+  }
+  function feitas(c) {
+    var l = c.unidades.filter(function (id) { return A.precos[id] && A.precos[id].onde === ed.id; });
+    return l.length ? '<p>' + ui('fazAqui') + ': ' + l.map(function (id) { return t(c.nomes && c.nomes[id] || U[id].nome).replace(/\u00ad/g, ''); }).join(', ') + '.</p>' : '';
+  }
+  function fichaEdificio() {
+    var c = A.culturas.filter(function (x) { return x.id === edCult; })[0];
+    $('edGrande').src = imgEd(ed, c); $('edGrande').className = olhar; duas(function (o) { return imgEd(ed, c, o); });
+    $('fichaTxt').innerHTML = '<h2>' + t(ed.nome) + '</h2><h3>' + t(c.nome) + '</h3><p>' + t(ed.faz) + '</p><p class="prop"><strong>' + ui('proposta') + '</strong> ' + (ed.custo ? preco(ed.custo) : ui('jaTens')) + ' · ' + ui('era') + ' ' + ROM[ed.era] + '</p>' + feitas(c) + '<p class="outras__t">' + ui('edOutras') + '</p><div class="outras">' +
+      A.culturas.filter(function (x) { return x !== c; }).map(function (x) { return '<button type="button" data-b="' + ed.id + '" data-bc="' + x.id + '"><img src="' + imgEd(ed, x) + '" alt=""><span>' + t(x.nome) + '</span></button>'; }).join('') + '</div>';
+  }
+  function desenharFicha() {
+    var h = '<h2>' + nome(un).replace(/\u00ad/g, '') + '</h2>' + linhaPreco(un), e = A.especiais[forma];
+    if (!tem(un.id)) h += '<p class="nao-tem">' + ui(ano == null ? 'naoTem' : 'naoTemAno') + '</p>';
+    if (ver === 'habilidade') h += '<h3>' + t(hab.nome) + '</h3><p>' + t(hab.texto) + '</p>';
+    else if (ver === 'especial') {
+      var ef = function (l, s) { return l.map(function (x) { return '<li>' + s + ' ' + t(x) + '</li>'; }).join(''); };
+      h += '<h3>' + t(e.nome) + (un.proposta ? ' <small>(' + ui('proposta').toLowerCase() + ')</small>' : '') + '</h3><ul>' + ef(e.bom, '+') + ef(e.mau, '−') + '</ul><p class="tempo"><span style="flex:' + e.dura + '">' + ui('dura') + ' ' + e.dura + ' s</span><span style="flex:' + e.recarga + '">' + ui('recarga') + ' ' + e.recarga + ' s</span></p>';
+    } else if (ver === 'forma') h += '<h3>' + t(formaDe(forma).nome) + '</h3><p>' + ui('semRecarga') + '</p>';
+    else if (un.especiais.length) h += '<p>' + ui('especiais') + ': ' + un.especiais.map(function (x) { return t(A.especiais[x].nome); }).join(', ') + '.</p>';
+    else h += '<p>' + ui('semGrupo') + '</p>';
+    $('fichaTxt').innerHTML = h;
+    duas(function (o) { return imgUn(un, o); });
+  }
+
+  function marcar() {
+    var on = function (b, v) { b.setAttribute('aria-pressed', !!v); };
+    document.querySelectorAll('.un').forEach(function (b) { on(b, b.dataset.u === un.id); b.classList.toggle('fora', !tem(b.dataset.u));
+      var u = U[b.dataset.u], src = imgUn(u, olhar), im = b.querySelector('img');
+      if (im.getAttribute('src') !== src) im.src = src;
+      b.querySelector('.nome').textContent = nome(u); });
+    $('arvore').classList.toggle('de-cima', olhar === 'cima');
+    document.querySelectorAll('[data-o]').forEach(function (b) { on(b, b.dataset.o === olhar); });
+    document.querySelectorAll('.ed').forEach(function (b) { on(b, b.dataset.b === ed.id && b.dataset.bc === edCult); });
+    document.querySelectorAll('[data-v]').forEach(function (b) { on(b, b.dataset.v === vista); });
+    document.querySelectorAll('.esps').forEach(function (d) { d.classList.toggle('fora', !tem(d.dataset.de)); });
+    document.querySelectorAll('.esp').forEach(function (b) { on(b, b.dataset.u === un.id && b.dataset.e === forma); });
+    document.querySelectorAll('.fm').forEach(function (b) { b.disabled = !un.soldado; on(b, b.dataset.h ? ver === 'habilidade' : un.soldado && b.dataset.f === forma); });
+    document.querySelectorAll('[data-c]').forEach(function (b) { on(b, b.dataset.c ? b.dataset.c === cultura : cultura == null && ano == null); });
+  }
+  function ficha() {
+    var e = vista === 'edificios';
+    document.querySelector('.quadro').classList.toggle('so-eco', vista === 'economia');
+    if (vista === 'economia') { $('aviso').textContent = ui('avisoEd'); return marcar(); }
+    $('campo').style.display = e ? 'none' : ''; $('edGrande').hidden = !e; $('aviso').textContent = ui(e ? 'avisoEd' : 'aviso');
+    marcarTempo();
+    if (e) fichaEdificio(); else { desenharFicha(); desenharCampo(); }
+    marcar();
+  }
+  function tudo() {
+    document.documentElement.lang = lang === 'pt' ? 'pt-PT' : 'en';
+    document.querySelectorAll('[data-ui]').forEach(function (e) { e.textContent = ui(e.dataset.ui); });
+    document.querySelectorAll('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === lang); });
+    $('arvore').setAttribute('aria-label', ui('titulo')); $('culturas').setAttribute('aria-label', ui('cultura'));
+    desenharCulturas(); desenharArvore(); ficha();
+  }
+
+  /* depois de mudar de cultura ou de data: o edifício escolhido tem de ser de uma cultura à vista */
+  function acertar() {
+    var v = vivas(); if (v.length && !v.some(function (c) { return c.id === edCult; })) edCult = v[0].id;
+    desenharArvore();
+  }
+  document.addEventListener('input', function (ev) {
+    if (ev.target.id !== 'ano') return;
+    ano = +ev.target.value; cultura = null; if (vista === 'edificios') acertar(); ficha();
+  });
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'), d = b && b.dataset; if (!b) return;
+    if (d.lang) { lang = d.lang; guardar(lang); return tudo(); }
+    if (d.o) { olhar = d.o; if (vista === 'edificios') desenharArvore(); }
+    else if (d.v) { vista = d.v; acertar(); }
+    else if (d.b) {
+      ed = A.edificios.filter(function (x) { return x.id === d.b; })[0]; edCult = d.bc;
+      if (cultura && cultura !== edCult) { cultura = edCult; desenharArvore(); }
+    }
+    else if (d.c != null) { cultura = d.c || null; ano = null; acertar(); }
+    else if (d.e) { un = U[d.u]; forma = d.e; ver = 'especial'; }
+    else if (d.u) { un = U[d.u]; forma = 'quadrado'; ver = 'unidade'; }
+    else if (d.f) { forma = d.f; ver = 'forma'; }
+    else if (d.h) { hab = A.habilidades.filter(function (s) { return s.id === d.h; })[0]; ver = 'habilidade'; }
+    ficha();
+  });
+  tudo();
+})();

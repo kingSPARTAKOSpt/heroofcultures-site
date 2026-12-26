@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero of Cultures: 2D strategy battles</title>
+<meta name="description" content="Command ten groups and a hero in short 2D battles. PC against phone in the same match. In development for PC and Android.">
+<link rel="canonical" href="https://heroofcultures.com/hoc.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hero of Cultures: 2D strategy battles">
+<meta property="og:description" content="Command ten groups and a hero in short 2D battles. PC against phone in the same match. In development for PC and Android.">
+<meta property="og:url" content="https://heroofcultures.com/hoc.html">
+<meta property="og:image" content="https://heroofcultures.com/img/og-logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0f1a">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261012m">
+<link rel="stylesheet" href="css/titles.css?v=20261226a">
+</head>
+<body data-page="hoc">
+<div id="topo"></div>
+<main>
+<section class="titulo">
+  <div class="titulo__fundo" style="background-image:url('img/titles/cerco.webp')"></div>
+  <div class="titulo__dentro">
+    <img class="titulo__capa" src="img/titles/capa-hoc-en.webp" alt="Hero of Cultures cover" width="600" height="800">
+    <div>
+      <p class="titulo__nome" data-nome2d></p>
+      <h1>Command groups, <em>not loose soldiers.</em></h1>
+      <p class="titulo__texto">Strategy battles in 2D. You have a hundred ancient soldiers, ten groups and a hero.</p>
+      <div class="titulo__botoes"><a class="btn btn--gold btn--lg" href="#experimenta">Try it here</a><a class="btn btn--outline btn--lg" data-discord>Discord</a></div>
+      <p class="titulo__estado">In development for PC and Android</p>
+    </div>
+  </div>
+</section>
+<section class="bloco" id="imagens">
+  <h2>Choose how you see the battle</h2>
+  <p class="intro">Isometric or from above. Switch in the game options.</p>
+  <div class="galeria galeria--4">
+    <figure><img src="img/titles/jogo-isometrica_perto.webp" alt="" width="1920" height="1080"><figcaption aria-live="polite"><strong>Isometric view</strong><span>Soldiers standing, facing the enemy.</span></figcaption></figure>
+    <div class="galeria__mini"><button aria-label="Isometric view" aria-pressed="true" data-t="Isometric view" data-d="Soldiers standing, facing the enemy."><img src="img/titles/jogo-isometrica_perto.webp" alt="" width="1920" height="1080"></button><button aria-label="The whole battle" aria-pressed="false" data-t="The whole battle" data-d="Both armies and both heroes on the field."><img src="img/titles/jogo-isometrica_2.webp" alt="" width="1920" height="1080"></button><button aria-label="View from above" aria-pressed="false" data-t="View from above" data-d="The same game, seen straight down over the field."><img src="img/titles/jogo-de_cima_perto.webp" alt="" width="1920" height="1080"></button><button aria-label="Groups on the field" aria-pressed="false" data-t="Groups on the field" data-d="Each block is a group of soldiers."><img src="img/titles/jogo-de_cima_1.webp" alt="" width="1920" height="1080"></button></div>
+  </div>
+  <p class="nota">Screenshots from the version in development.</p>
+</section>
+<section class="bloco" id="experimenta">
+  <h2>Give an order</h2>
+  <p class="intro">Tap a group to select it, then tap the ground to send it there.</p>
+  <div class="demo">
+    <canvas id="mapa" role="img" aria-label="Map with three groups of soldiers moving in formation"></canvas>
+    <div class="demo__barra">
+      <div role="group" aria-label="Formation"><button data-forma="linha">Line</button><button data-forma="retangulo">Rectangle</button><button data-forma="quadrado">Square</button><button data-forma="triangulo">Triangle</button></div>
+      <div role="group" aria-label="Camera"><button data-zoom="perto">Close</button><button data-zoom="longe">Far</button></div>
+    </div>
+  </div>
+  <p class="nota">A movement demo made for this page. From far away, each group becomes a geometric shape, as in the game.</p>
+</section>
+<section class="pergaminho"><div class="bloco">
+  <h2>Your army</h2>
+  <ul class="unidades"><li><img src="img/titles/u-espadachim.webp" alt="" width="256" height="256"><strong>Swordsman</strong><span>Good against infantry</span></li><li><img src="img/titles/u-piqueiro.webp" alt="" width="256" height="256"><strong>Pikeman</strong><span>Good against cavalry</span></li><li><img src="img/titles/u-arqueiro.webp" alt="" width="256" height="256"><strong>Archer</strong><span>Good against slow infantry</span></li><li><img src="img/titles/u-escaramucador.webp" alt="" width="256" height="256"><strong>Skirmisher</strong><span>Good against archers</span></li><li><img src="img/titles/u-ligeira.webp" alt="" width="256" height="256"><strong>Light cavalry</strong><span>Good against ranged units</span></li><li><img src="img/titles/u-pesada.webp" alt="" width="256" height="256"><strong>Heavy cavalry</strong><span>Good against almost everything but pikes</span></li><li class=heroi><img src="img/titles/u-heroi.webp" alt="" width="256" height="256"><strong>Hero</strong><span>Fights beside your groups</span></li></ul>
+  <p class="pergaminho__mais"><a class="btn btn--gold btn--lg" href="tech-tree/">See the technology tree</a></p>
+</div></section>
+<section class="bloco factos">
+  <div><h2>Short battles</h2><p>Fifteen seconds to prepare and ten minutes of fighting at most. Defeat the enemy army, or have more men left when time runs out.</p></div>
+  <div><h2>PC against phone</h2><p>Both in the same match, with the same rules. You can also play against the computer.</p></div>
+</section>
+<div id="irmaos"></div>
+</main>
+<div id="pe"></div>
+<script src="js/content.js?v=20261226a"></script>
+<script src="js/titles-pt.js?v=20261226a"></script>
+<script src="js/titles.js?v=20261226a"></script>
+<script src="js/demo.js?v=20261226a"></script>
+</body>
+</html>

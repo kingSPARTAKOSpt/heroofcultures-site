@@ -29,11 +29,11 @@ window.HOC = {
   news: [
     {
       date: '2026-10',
-      tag: { en: 'News', pt: 'Novidades' },
+      tag: { en: 'Hero of Cultures II', pt: 'Hero of Cultures II' },
       title: { en: 'Free demo and crossplatform on the way', pt: 'Demo grátis e crossplatform a caminho' },
       text: {
-        en: 'Hero of Cultures is coming to the Epic Games Store as a full game with a free demo. PC and Android crossplatform play is coming soon - one game, the same battles on desktop and mobile.',
-        pt: 'O Hero of Cultures chega à Epic Games Store como jogo completo, com uma demo grátis. O jogo crossplatform entre PC e Android vem em breve - um só jogo, as mesmas batalhas no computador e no telemóvel.'
+        en: 'Hero of Cultures II is coming to the Epic Games Store as a full game with a free demo. Matches between PC and Android are coming soon.',
+        pt: 'O Hero of Cultures II chega à Epic Games Store como jogo completo, com uma demo grátis. As partidas entre PC e Android vêm em breve.'
       },
       image: 'img/shots/shot_03.webp'
     }

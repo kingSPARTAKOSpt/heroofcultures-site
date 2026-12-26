@@ -1,4 +1,4 @@
-# Hero of Cultures II — website
+# Hero of Cultures — website
 
 Static site (HTML + CSS + JS, no build step). Open `index.html` in a browser to preview.
 
@@ -8,7 +8,11 @@ Static site (HTML + CSS + JS, no build step). Open `index.html` in a browser to 
 |---|---|
 | News, eras, games in the series, download links, social links | `js/content.js` |
 | Portuguese text for the fixed page copy | `js/i18n.js` (English is in `index.html`) |
-| Page structure / sections | `index.html` |
+| Page structure / sections | `index.html`, `hoc.html`, `hoc2.html`, `spartakos.html`, `diu.html`, `discoveries.html` |
+| List of titles, header, footer, name of the 2D game | `js/titles.js` |
+| Portuguese for those pages (key = English text) | `js/titles-pt.js` |
+| Technology tree (texts and data) | `tech-tree/dados.js` |
+| Style of the title pages | `css/titles.css` |
 | Colours, fonts, spacing | `css/style.css` (tokens at the top, `:root`) |
 
 - A link left as `''` in `content.js` hides its button / icon.

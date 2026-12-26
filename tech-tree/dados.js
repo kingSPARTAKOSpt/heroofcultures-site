@@ -1,0 +1,203 @@
+/*
+ * ÁRVORE DE TECNOLOGIAS: todo o conteúdo está neste ficheiro.
+ * Textos em { pt, en }.
+ * Tempos em segundos. São os da versão de teste, não os finais.
+ */
+window.ARVORE = {
+
+  /* mostrar ao público o que é grátis e o que é DLC? Fica desligado até estar decidido. */
+  mostrarAcesso: false,
+
+  /* linha do tempo: primeiro e último ano, e os anos escritos por baixo. Antes de Cristo = negativo. EXEMPLO. */
+  tempo: { de: -1600, ate: 1700, marcas: [-1600, -1200, -800, -400, 1, 400, 800, 1200, 1600] },
+
+  /* EXEMPLO, só para mostrar como a árvore funciona. Nada disto está decidido.
+     acesso: 'gratis' ou 'pago' (DLC). Provável, por confirmar.
+     anos: primeiro e último ano da cultura na linha do tempo.
+     unidades: as que tem; as outras ficam a cinzento. edificios: null = todos.
+     desenhos: final do nome das imagens próprias (img/..._pt.png). nomes: nomes próprios de unidades comuns. */
+  culturas: [
+    { id: 'egipcios', acesso: 'gratis', nome: { pt: 'Egípcios', en: 'Egyptians' }, anos: [-1550, -30], desenhos: 'eg', edificios: null,
+      unidades: ['lanceiro', 'arqueiro', 'carro', 'heroi', 'aldeao'],
+      nomes: { heroi: { pt: 'Faraó', en: 'Pharaoh' } } },
+    { id: 'gregos', acesso: 'gratis',  nome: { pt: 'Gregos',  en: 'Greeks' }, anos: [-800, -146], desenhos: 'gr', edificios: null,
+      unidades: ['hoplita', 'arqueiro', 'peltasta', 'cavalaria_ligeira', 'heroi', 'aldeao'] },
+    { id: 'romanos', acesso: 'gratis', nome: { pt: 'Romanos', en: 'Romans' }, anos: [-509, 476], desenhos: 'ro', edificios: null,
+      unidades: ['legionario', 'arqueiro', 'cavalaria_ligeira', 'cavalaria_pesada', 'heroi', 'aldeao'] },
+    { id: 'portugueses', acesso: 'pago', nome: { pt: 'Portugueses', en: 'Portuguese' }, anos: [1415, 1600], desenhos: 'pt', edificios: null,
+      unidades: ['piqueiro', 'rodeleiro', 'besteiro', 'espingardeiro', 'cavalaria_ligeira', 'cavalaria_pesada', 'canhao', 'heroi', 'aldeao'],
+      nomes: { cavalaria_ligeira: { pt: 'Ginete', en: 'Jinete' }, cavalaria_pesada: { pt: 'Cavaleiro', en: 'Knight' }, canhao: { pt: 'Falcão', en: 'Falconet' }, heroi: { pt: 'Capitão', en: 'Captain' } } },
+    { id: 'espanhois', acesso: 'pago', nome: { pt: 'Espanhóis', en: 'Spanish' }, anos: [1469, 1600], desenhos: 'es', edificios: null,
+      unidades: ['piqueiro', 'rodeleiro', 'besteiro', 'espingardeiro', 'cavalaria_ligeira', 'cavalaria_pesada', 'canhao', 'heroi', 'aldeao'],
+      nomes: { espingardeiro: { pt: 'Arca\u00adbuceiro', en: 'Arque\u00adbusier' }, cavalaria_ligeira: { pt: 'Ginete', en: 'Jinete' }, cavalaria_pesada: { pt: 'Homem de armas', en: 'Man-at-arms' }, canhao: { pt: 'Lombarda', en: 'Lombard' }, heroi: { pt: 'Capitão', en: 'Captain' } } }
+  ],
+
+  /* PROPOSTA de economia, por aprovar. O jogo ainda não a tem. c = comida, m = madeira, o = ouro. */
+  recursos: [
+    { id: 'c', nome: { pt: 'Comida', en: 'Food' },   de: { pt: 'Vem das quintas.', en: 'Comes from farms.' } },
+    { id: 'm', nome: { pt: 'Madeira', en: 'Wood' },  de: { pt: 'Entrega-se no armazém.', en: 'Delivered to the storehouse.' } },
+    { id: 'o', nome: { pt: 'Ouro', en: 'Gold' },     de: { pt: 'Entrega-se no armazém.', en: 'Delivered to the storehouse.' } }
+  ],
+  eras: [
+    { nome: { pt: 'Aldeia', en: 'Village' }, custo: null },
+    { nome: { pt: 'Cidade', en: 'City' },    custo: { c: 500 } },
+    { nome: { pt: 'Império', en: 'Empire' }, custo: { c: 800, o: 400 } }
+  ],
+  /* cada melhoria tem dois níveis: um na era II e outro na era III; o custo é por nível */
+  melhorias: [
+    { nome: { pt: 'Armas', en: 'Weapons' },            efeito: { pt: '+10% de dano por nível', en: '+10% damage per level' }, custo: { c: 300, o: 200 } },
+    { nome: { pt: 'Escudos', en: 'Shields' },          efeito: { pt: '−10% de dano sofrido por nível', en: '−10% damage taken per level' }, custo: { c: 300, o: 200 } },
+    { nome: { pt: 'Arcos e pólvora', en: 'Bows and gunpowder' }, efeito: { pt: '+10% de dano à distância por nível', en: '+10% ranged damage per level' }, custo: { m: 200, o: 200 } }
+  ],
+  /* unidades: era, edifício onde se fazem, custo do grupo inteiro e quantos vêm (10 se não disser) */
+  precos: {
+    hoplita:    { era: 1, onde: 'quartel', custo: { c: 400, o: 100 } },
+    lanceiro:   { era: 1, onde: 'quartel', custo: { c: 300, m: 100 } },
+    legionario: { era: 1, onde: 'quartel', custo: { c: 400, o: 200 } },
+    piqueiro:   { era: 1, onde: 'quartel', custo: { c: 350, m: 100 } },
+    rodeleiro:  { era: 1, onde: 'quartel', custo: { c: 400, o: 200 } },
+    arqueiro:   { era: 2, onde: 'tiro', custo: { m: 250, o: 200 } },
+    peltasta:   { era: 2, onde: 'tiro', custo: { c: 200, m: 250 } },
+    besteiro:   { era: 2, onde: 'tiro', custo: { m: 250, o: 300 } },
+    espingardeiro: { era: 3, onde: 'tiro', custo: { c: 300, o: 450 } },
+    cavalaria_ligeira: { era: 2, onde: 'estabulo', custo: { c: 600 } },
+    cavalaria_pesada:  { era: 3, onde: 'estabulo', custo: { c: 500, o: 500 } },
+    carro:      { era: 2, onde: 'estabulo', custo: { m: 200, o: 150 }, quantos: 1 },
+    canhao:     { era: 3, onde: 'tiro', custo: { m: 300, o: 400 }, quantos: 1 },
+    heroi:      { era: 1, onde: null, custo: null, quantos: 1 },
+    aldeao:     { era: 1, onde: 'centro', custo: { c: 200 }, quantos: 5 }
+  },
+
+  /* PROPOSTA de edifícios. Imagens: img/ed_<id>_<cultura>.png de lado e img/edc_... de cima (feitas por ferramentas/gerar.py) */
+  edificios: [
+    { id: 'centro', era: 1, custo: null, nome: { pt: 'Centro da cidade', en: 'Town center' },
+      faz: { pt: 'Faz aldeões e passa à era seguinte. Já lá está no início.', en: 'Makes villagers and moves to the next age. You start with it.' } },
+    { id: 'casa', era: 1, custo: { m: 100 }, nome: { pt: 'Casa', en: 'House' },
+      faz: { pt: 'Dá lugar a mais 20 pessoas.', en: 'Room for 20 more people.' } },
+    { id: 'quinta', era: 1, custo: { m: 100 }, nome: { pt: 'Quinta', en: 'Farm' },
+      faz: { pt: 'Dá comida.', en: 'Gives food.' } },
+    { id: 'armazem', era: 1, custo: { m: 100 }, nome: { pt: 'Armazém', en: 'Storehouse' },
+      faz: { pt: 'É aqui que se entrega a madeira e o ouro.', en: 'Wood and gold are delivered here.' } },
+    { id: 'quartel', era: 1, custo: { m: 200 }, nome: { pt: 'Quartel', en: 'Barracks' },
+      faz: { pt: 'Faz infantaria.', en: 'Makes infantry.' } },
+    { id: 'muralha', era: 1, custo: { m: 10 }, nome: { pt: 'Muralha', en: 'Wall' },
+      faz: { pt: 'Fecha o caminho ao inimigo. Preço por peça.', en: 'Blocks the enemy. Price per piece.' } },
+    { id: 'portao', era: 1, custo: { m: 50 }, nome: { pt: 'Portão', en: 'Gate' },
+      faz: { pt: 'Deixa passar os teus homens pela muralha.', en: 'Lets your men through the wall.' } },
+    { id: 'tiro', era: 2, custo: { m: 200 }, nome: { pt: 'Campo de tiro', en: 'Shooting range' },
+      faz: { pt: 'Faz atiradores e canhões.', en: 'Makes ranged units and cannons.' } },
+    { id: 'estabulo', era: 2, custo: { m: 250 }, nome: { pt: 'Estábulo', en: 'Stable' },
+      faz: { pt: 'Faz cavalaria.', en: 'Makes cavalry.' } },
+    { id: 'ferreiro', era: 2, custo: { m: 200 }, nome: { pt: 'Ferreiro', en: 'Blacksmith' },
+      faz: { pt: 'Faz as melhorias do exército.', en: 'Makes the army upgrades.' } },
+    { id: 'torre', era: 2, custo: { m: 200, o: 100 }, nome: { pt: 'Torre', en: 'Tower' },
+      faz: { pt: 'Dispara e vê ao longe.', en: 'Shoots and sees far.' } }
+  ],
+
+  /* formas normais: todos os grupos de soldados, sem recarga */
+  formas: [
+    { id: 'quadrado',   icone: 'ShapeSquare',    nome: { pt: 'Quadrado',   en: 'Square' } },
+    { id: 'linha',      icone: 'ShapeLine',      nome: { pt: 'Linha',      en: 'Line' } },
+    { id: 'retangulo',  icone: 'ShapeRectangle', nome: { pt: 'Retângulo',  en: 'Rectangle' } },
+    { id: 'triangulo',  icone: 'ShapeTriangle',  nome: { pt: 'Triângulo',  en: 'Triangle' } }
+  ],
+
+  /* formações especiais: bom = pontos fortes, mau = pontos fracos */
+  especiais: {
+    falange:  { icone: 'FormPhalanx', dura: 15, recarga: 30, nome: { pt: 'Falange', en: 'Phalanx' },
+      bom: [{ pt: 'Muito forte de frente', en: 'Very strong in front' }, { pt: 'Muito forte contra cavalaria', en: 'Very strong against cavalry' }],
+      mau: [{ pt: 'Fraca de lado e por trás', en: 'Weak at the side and back' }, { pt: 'Lenta', en: 'Slow' }] },
+    oco:      { icone: 'FormHollowSquare', dura: 20, recarga: 30, nome: { pt: 'Quadrado oco', en: 'Hollow square' },
+      bom: [{ pt: 'Não tem lado fraco', en: 'No weak side' }, { pt: 'Forte contra cavalaria', en: 'Strong against cavalry' }],
+      mau: [{ pt: 'Muito lento', en: 'Very slow' }, { pt: 'As flechas fazem um pouco mais de dano', en: 'Arrows hurt slightly more' }] },
+    tartaruga: { icone: 'FormTestudo', tecto: 'legionario_tecto_vermelho', dura: 15, recarga: 30, nome: { pt: 'Tartaruga', en: 'Testudo' },
+      bom: [{ pt: 'As flechas quase não fazem dano', en: 'Arrows hardly hurt' }],
+      mau: [{ pt: 'Causa menos dano', en: 'Hits less hard' }, { pt: 'Lenta', en: 'Slow' }] },
+    escudos:  { icone: 'FormShieldWall', dura: 15, recarga: 30, nome: { pt: 'Parede de escudos', en: 'Shield wall' },
+      bom: [{ pt: 'Aguenta a posição', en: 'Holds its ground' }, { pt: 'Forte de frente', en: 'Strong in front' }, { pt: 'As flechas fazem menos dano', en: 'Arrows hurt less' }],
+      mau: [{ pt: 'Muito lenta', en: 'Very slow' }] },
+    cunha:    { icone: 'FormWedge', dura: 12, recarga: 30, nome: { pt: 'Cunha', en: 'Wedge' },
+      bom: [{ pt: 'Mais rápida', en: 'Faster' }, { pt: 'Causa mais dano', en: 'Hits harder' }],
+      mau: [{ pt: 'Não protege os lados nem as costas', en: 'Does not protect the sides or back' }] },
+    aberta:   { icone: 'FormLoose', dura: 15, recarga: 25, nome: { pt: 'Ordem aberta', en: 'Loose order' },
+      bom: [{ pt: 'As flechas fazem metade do dano', en: 'Arrows hurt half as much' }, { pt: 'Um pouco mais rápida', en: 'Slightly faster' }],
+      mau: [{ pt: 'Um pouco mais fraca corpo a corpo', en: 'A little weaker in close combat' }] }
+  },
+
+  /* habilidades de todos os grupos de soldados */
+  habilidades: [
+    { id: 'acelerar', nome: { pt: 'Acelerar', en: 'Speed boost' }, texto: { pt: 'O grupo anda mais depressa durante algum tempo. Também funciona numa formação especial.', en: 'The group moves faster for a while. Also works during a special formation.' } }
+  ],
+
+  /* PROPOSTA POR CONFIRMAR: que formações especiais tem cada unidade.
+     soldado: true = tem grupo, formas normais e habilidades. proposta: true = a formação ainda não está no jogo.
+     desenhos: imagens que existem (vermelho, eg, gr, ro, pt, es); sem isto, só a vermelha. */
+  ramos: [
+    { nome: { pt: 'Infantaria', en: 'Infantry' }, unidades: [
+      { id: 'hoplita',    nome: { pt: 'Hoplita', en: 'Hoplite' },        soldado: true, especiais: ['falange', 'oco'] },
+      { id: 'lanceiro',   nome: { pt: 'Lanceiro', en: 'Spearman' },     soldado: true, especiais: ['escudos'], proposta: true, desenhos: ['eg'] },
+      { id: 'legionario', nome: { pt: 'Legionário', en: 'Legionary' },   soldado: true, especiais: ['tartaruga', 'escudos'] },
+      { id: 'piqueiro',   nome: { pt: 'Piqueiro', en: 'Pikeman' },       soldado: true, especiais: ['oco'], proposta: true, desenhos: ['pt', 'es'] },
+      { id: 'rodeleiro',  nome: { pt: 'Rodeleiro', en: 'Rodelero' },     soldado: true, especiais: ['escudos'], proposta: true, desenhos: ['pt', 'es'] } ] },
+    { nome: { pt: 'Atiradores', en: 'Ranged' }, unidades: [
+      { id: 'arqueiro',   nome: { pt: 'Arqueiro', en: 'Archer' },        soldado: true, especiais: ['aberta'], desenhos: ['vermelho', 'gr', 'ro', 'eg'] },
+      { id: 'peltasta',   nome: { pt: 'Peltasta', en: 'Peltast' },       soldado: true, especiais: ['aberta'] },
+      { id: 'besteiro',   nome: { pt: 'Besteiro', en: 'Crossbow\u00adman' }, soldado: true, especiais: ['aberta'], proposta: true, desenhos: ['pt', 'es'] },
+      { id: 'espingardeiro', nome: { pt: 'Espin\u00adgardeiro', en: 'Hand\u00adgunner' }, soldado: true, especiais: ['aberta'], proposta: true, desenhos: ['pt', 'es'] } ] },
+    { nome: { pt: 'Cavalaria', en: 'Cavalry' }, unidades: [
+      { id: 'cavalaria_ligeira', nome: { pt: 'Cavalaria ligeira', en: 'Light cavalry' }, soldado: true, cavalo: true, especiais: ['aberta'], desenhos: ['vermelho', 'gr', 'ro', 'pt', 'es'] },
+      { id: 'cavalaria_pesada',  nome: { pt: 'Cavalaria pesada', en: 'Heavy cavalry' },  soldado: true, cavalo: true, especiais: ['cunha'], desenhos: ['vermelho', 'ro', 'pt', 'es'] },
+      { id: 'carro',      nome: { pt: 'Carro de guerra', en: 'War chariot' }, soldado: false, especiais: [], desenhos: ['eg'] } ] },
+    { nome: { pt: 'Artilharia', en: 'Artillery' }, unidades: [
+      { id: 'canhao',     nome: { pt: 'Canhão', en: 'Cannon' },          soldado: false, especiais: [], desenhos: ['pt', 'es'] } ] },
+    { nome: { pt: 'Outros', en: 'Others' }, unidades: [
+      { id: 'heroi',      nome: { pt: 'Herói', en: 'Hero' },             soldado: false, especiais: [], desenhos: ['vermelho', 'ro', 'eg', 'pt', 'es'] },
+      { id: 'aldeao',     nome: { pt: 'Aldeão', en: 'Villager' },        soldado: false, especiais: [], desenhos: ['vermelho', 'ro', 'eg', 'pt', 'es'] } ] }
+  ],
+
+  /* textos fixos da página */
+  ui: {
+    titulo:    { pt: 'Árvore de tecnologias', en: 'Technology tree' },
+    rascunho:  { pt: 'Em desenvolvimento', en: 'In development' },
+    aviso:     { pt: 'As culturas, os edifícios e a economia são propostas. Podem mudar e ainda não estão todos no jogo.', en: 'Cultures, buildings and the economy are proposals. They may change and are not all in the game yet.' },
+    avisoEd:   { pt: 'Os edifícios, os preços e as funções são uma proposta. O jogo ainda não tem economia.', en: 'Buildings, prices and purposes are a proposal. The game has no economy yet.' },
+    unidades:  { pt: 'Unidades', en: 'Units' },
+    edificios: { pt: 'Edifícios', en: 'Buildings' },
+    vista:     { pt: 'Vista', en: 'View' },
+    cima:      { pt: 'De cima', en: 'From above' },
+    lado:      { pt: 'Isométrica', en: 'Isometric' },
+    economia:  { pt: 'Economia', en: 'Economy' },
+    proposta:  { pt: 'Proposta', en: 'Proposal' },
+    recursos:  { pt: 'Recursos', en: 'Resources' },
+    apanham:   { pt: 'Os aldeões apanham-nos em grupos de 5.', en: 'Villagers gather them in groups of 5.' },
+    eras:      { pt: 'Eras de uma partida', en: 'Ages of a match' },
+    erasTxt:   { pt: 'Todas as culturas passam pelas três.', en: 'Every culture plays all three.' },
+    era:       { pt: 'Era', en: 'Age' },
+    inicio:    { pt: 'no início', en: 'at the start' },
+    gratisUm:  { pt: 'grátis, um por jogador', en: 'free, one per player' },
+    jaTens:    { pt: 'já o tens', en: 'you start with it' },
+    grupoDe:   { pt: 'grupo de', en: 'group of' },
+    umaPeca:   { pt: 'uma peça', en: 'one piece' },
+    fazAqui:   { pt: 'Unidades', en: 'Units' },
+    melhorias: { pt: 'Melhorias do ferreiro', en: 'Blacksmith upgrades' },
+    niveis:    { pt: 'Dois níveis cada: um na era II, outro na era III. Preço por nível.', en: 'Two levels each: one in age II, one in age III. Price per level.' },
+    edOutras:  { pt: 'O mesmo edifício noutras culturas', en: 'The same building in other cultures' },
+    cultura:   { pt: 'Cultura', en: 'Culture' },
+    gratis:    { pt: 'grátis', en: 'free' },
+    pago:      { pt: 'DLC', en: 'DLC' },
+    provavel:  { pt: 'provável', en: 'likely' },
+    linha:     { pt: 'Linha do tempo', en: 'Timeline' },
+    arrasta:   { pt: 'Arrasta para escolher uma data, ou carrega numa cultura.', en: 'Drag to pick a date, or choose a culture.' },
+    ninguem:   { pt: 'ainda sem culturas nesta altura', en: 'no cultures at this time yet' },
+    naoTemAno: { pt: 'Nenhuma cultura desta altura tem esta unidade.', en: 'No culture of this time has this unit.' },
+    todas:     { pt: 'Todas', en: 'All' },
+    naoTem:    { pt: 'Esta cultura não tem esta unidade.', en: 'This culture does not have this unit.' },
+    formas:    { pt: 'Formas de grupo', en: 'Group shapes' },
+    especiais: { pt: 'Formações especiais', en: 'Special formations' },
+    habilidades:{ pt: 'Habilidade', en: 'Skill' },
+    semRecarga:{ pt: 'Forma normal, para todos os grupos de soldados. Sem recarga.', en: 'Normal shape, for all soldier groups. No recharge.' },
+    semGrupo:  { pt: 'Sem formações especiais.', en: 'No special formations.' },
+    dura:      { pt: 'dura', en: 'lasts' },
+    recarga:   { pt: 'recarga', en: 'recharge' }
+  }
+};
