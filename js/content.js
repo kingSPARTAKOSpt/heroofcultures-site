@@ -35,7 +35,7 @@ window.HOC = {
       image: 'img/titles/jogo-batalha-de-perto.webp'
     },
     {
-      date: '2026-12', link: 'hoc2.html#filme',
+      date: '2026-12', link: 'hoc2.html#trailer',
       tag: { en: 'Hero of Cultures II', pt: 'Hero of Cultures II' },
       title: { en: 'First naval battles', pt: 'As primeiras batalhas navais' },
       text: { en: 'See ships ram each other and fire their cannons in the version in development.', pt: 'Vê navios a abalroar e a disparar os canhões na versão em desenvolvimento.' },
