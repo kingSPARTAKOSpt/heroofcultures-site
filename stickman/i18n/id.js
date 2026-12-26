@@ -60,7 +60,7 @@ window.HOC_L.id = {
   "Modes": "Mode",
   "VS AI, watch AI vs AI, online Quick Match and LAN.": "VS AI, tonton AI vs AI, Quick Match online dan LAN.",
   "Your powers": "Kekuatanmu",
-  "10 stickman colours, touch controls on mobile, keyboard and mouse on PC.": "10 warna stickman, kontrol sentuh di ponsel, keyboard dan mouse di PC.",
+  "Charged ki balls, beams, a force shield, parry, dash and flight. Shape your fighter with sliders and choose one of 10 colours.": "Bola ki yang diisi, sinar, perisai energi, parry, dash dan terbang. Bentuk petarungmu dengan slider dan pilih satu dari 10 warna.",
   "More to come": "Masih banyak lagi",
   "More powers, fighters and maps during Early Access.": "Lebih banyak kekuatan, petarung dan peta selama Early Access.",
   "Historical strategy": "Strategi sejarah",

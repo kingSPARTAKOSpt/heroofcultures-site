@@ -60,7 +60,7 @@ window.HOC_L.ru = {
   "Modes": "Режимы",
   "VS AI, watch AI vs AI, online Quick Match and LAN.": "Против ИИ, наблюдение ИИ против ИИ, онлайн Быстрый матч и LAN.",
   "Your powers": "Твои силы",
-  "10 stickman colours, touch controls on mobile, keyboard and mouse on PC.": "10 цветов стикмена, сенсорное управление на мобильных, клавиатура и мышь на PC.",
+  "Charged ki balls, beams, a force shield, parry, dash and flight. Shape your fighter with sliders and choose one of 10 colours.": "Заряженные шары ки, лучи, силовой щит, парирование, рывок и полёт. Настрой бойца ползунками и выбери один из 10 цветов.",
   "More to come": "Это не всё",
   "More powers, fighters and maps during Early Access.": "Новые силы, бойцы и карты в ходе Early Access.",
   "Historical strategy": "Историческая стратегия",

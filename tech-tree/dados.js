@@ -200,9 +200,27 @@ window.ARVORE = {
       { id: 'galeao', nome: { pt: 'Galeão', en: 'Galleon' }, navio: true, soldado: false, especiais: [], desenhos: ['es'], texto: { pt: 'Forte e lento.', en: 'Strong and slow.' } } ] }
   ],
 
+  /* temas de cada jogo; o primeiro é o normal */
+  temas: {
+    hoc: [
+      { id: 'desenhado', nome: { pt: 'Desenhado', en: 'Drawn' }, img: 'img/hoplita_lado_vermelho.png' },
+      { id: 'mapa', nome: { pt: 'Mapa antigo', en: 'Old map' }, img: 'img/tema/mapa/hoplita_lado_vermelho.webp' },
+      { id: 'blocos', nome: { pt: 'Blocos', en: 'Blocks' }, img: 'img/tema/blocos/hoplita_lado.webp' },
+      { id: 'geo', nome: { pt: 'Geométrico', en: 'Geometric' }, img: 'img/tema/geo/hoplita_cima.webp' },
+      { id: 'guerra', nome: { pt: 'Mapa militar', en: 'Military map' }, img: 'img/tema/guerra/hoplita_cima.webp' }
+    ],
+    hoc2: [
+      { id: 'soldados', nome: { pt: 'Soldados', en: 'Soldiers' }, img: 'img/tema/soldados/hoplita_cima.webp' },
+      { id: 'geo', nome: { pt: 'Formas geométricas', en: 'Geometric shapes' }, img: 'img/tema/geo/hoplita_cima.webp' }
+    ]
+  },
+
   /* textos fixos da página */
   ui: {
     titulo:    { pt: 'Árvore de tecnologias', en: 'Technology tree' },
+    tema:      { pt: 'Tema', en: 'Theme' },
+    semTema:   { pt: 'Ainda não tem desenho neste tema. Vês o desenho normal.', en: 'No picture in this theme yet. You see the normal drawing.' },
+    semTemaEd: { pt: 'Os edifícios ainda não têm desenho neste tema.', en: 'Buildings have no picture in this theme yet.' },
     rascunho:  { pt: 'Em desenvolvimento', en: 'In development' },
     aviso:     { pt: 'As culturas, as datas, as unidades, os edifícios e a economia são propostas. Podem mudar e ainda não estão todos no jogo.', en: 'Cultures, dates, units, buildings and the economy are proposals. They may change and are not all in the game yet.' },
     avisoEd:   { pt: 'Os edifícios, os preços e as funções são uma proposta. O jogo ainda não tem economia.', en: 'Buildings, prices and purposes are a proposal. The game has no economy yet.' },

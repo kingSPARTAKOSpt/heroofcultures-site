@@ -60,7 +60,7 @@ window.HOC_L.pl = {
   "Modes": "Tryby",
   "VS AI, watch AI vs AI, online Quick Match and LAN.": "Walka z AI, oglądanie AI kontra AI, szybki mecz online i LAN.",
   "Your powers": "Twoje moce",
-  "10 stickman colours, touch controls on mobile, keyboard and mouse on PC.": "10 kolorów stickmana, sterowanie dotykowe na telefonie, klawiatura i mysz na PC.",
+  "Charged ki balls, beams, a force shield, parry, dash and flight. Shape your fighter with sliders and choose one of 10 colours.": "Ładowane kule ki, promienie, tarcza mocy, parowanie, dash i lot. Ukształtuj wojownika suwakami i wybierz jeden z 10 kolorów.",
   "More to come": "Więcej w drodze",
   "More powers, fighters and maps during Early Access.": "Więcej mocy, wojowników i map w trakcie Early Access.",
   "Historical strategy": "Strategia historyczna",

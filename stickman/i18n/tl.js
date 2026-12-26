@@ -60,7 +60,7 @@ window.HOC_L.tl = {
   "Modes": "Modes",
   "VS AI, watch AI vs AI, online Quick Match and LAN.": "VS AI, panoorin ang AI vs AI, online Quick Match at LAN.",
   "Your powers": "Ang iyong powers",
-  "10 stickman colours, touch controls on mobile, keyboard and mouse on PC.": "10 kulay ng stickman, touch controls sa mobile, keyboard at mouse sa PC.",
+  "Charged ki balls, beams, a force shield, parry, dash and flight. Shape your fighter with sliders and choose one of 10 colours.": "Charged ki balls, beams, force shield, parry, dash at paglipad. Hubugin ang iyong fighter gamit ang sliders at pumili ng isa sa 10 kulay.",
   "More to come": "Marami pang darating",
   "More powers, fighters and maps during Early Access.": "Dagdag na powers, fighters at maps habang Early Access.",
   "Historical strategy": "Historical strategy",

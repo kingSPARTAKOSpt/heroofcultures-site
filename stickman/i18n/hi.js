@@ -60,7 +60,7 @@ window.HOC_L.hi = {
   "Modes": "मोड",
   "VS AI, watch AI vs AI, online Quick Match and LAN.": "VS AI, AI vs AI देखें, ऑनलाइन Quick Match और LAN।",
   "Your powers": "आपकी शक्तियाँ",
-  "10 stickman colours, touch controls on mobile, keyboard and mouse on PC.": "10 स्टिकमैन रंग, मोबाइल पर टच कंट्रोल, PC पर कीबोर्ड और माउस।",
+  "Charged ki balls, beams, a force shield, parry, dash and flight. Shape your fighter with sliders and choose one of 10 colours.": "चार्ज किए गए ki गोले, बीम, फ़ोर्स शील्ड, पैरी, डैश और उड़ान। स्लाइडर से अपने फ़ाइटर को आकार दें और 10 रंगों में से एक चुनें।",
   "More to come": "और भी आ रहा है",
   "More powers, fighters and maps during Early Access.": "Early Access के दौरान और शक्तियाँ, फ़ाइटर और मैप।",
   "Historical strategy": "ऐतिहासिक स्ट्रैटेजी",

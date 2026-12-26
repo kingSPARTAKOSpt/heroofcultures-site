@@ -3,34 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <title>HoC Mobile: technology tree</title>
-  <meta name="description" content="Cultures, units and formations of the 2D strategy game HoC Mobile, in development.">
+  <meta name="color-scheme" content="dark">
+  <meta name="darkreader-lock">
+  <title>Hero of Cultures: technology tree</title>
+  <meta name="description" content="Cultures, units, ships and formations of the Hero of Cultures strategy games, in development.">
   <link rel="canonical" href="https://heroofcultures.com/tech-tree/">
-  <meta property="og:title" content="HoC Mobile: technology tree">
+  <meta property="og:title" content="Hero of Cultures: technology tree">
   <meta property="og:image" content="https://heroofcultures.com/img/og-logo.jpg">
+  <meta name="theme-color" content="#0b0f1a">
   <link rel="icon" type="image/png" href="../img/favicon.png">
-  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="arvore.css?v=26">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Oswald:wght@700&family=Lato:ital,wght@0,400;0,700;1,400&family=Alegreya:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=20261226m">
+  <link rel="stylesheet" href="../css/titles.css?v=20261226m">
+  <link rel="stylesheet" href="arvore.css?v=30">
 </head>
-<body>
-<div class="mapa">
-  <header class="topo">
-    <a href="../hoc.html"><img src="../img/logo.webp" alt="Hero of Cultures" width="40" height="41"></a>
-    <h1 data-ui="titulo"></h1>
-    <a class="voltar" href="../hoc.html">HoC Mobile</a>
-    <div class="lingua" role="group" aria-label="Língua / Language"><button type="button" data-lang="pt" lang="pt">PT</button><button type="button" data-lang="en" lang="en">EN</button></div>
-  </header>
+<body data-page="hoc" data-raiz="../" data-linguas="2">
+<script>if (/[?&]jogo=hoc2\b/.test(location.search)) document.body.dataset.page = 'hoc2';</script>
+<div id="topo"></div>
+<section class="arv"><div class="arv__dentro">
+  <a class="arv__volta" id="volta" href="../hoc.html"></a>
+  <h1 data-ui="titulo"></h1>
+</div></section>
+<div class="mapa"><div class="mapa__dentro">
   <p class="aviso"><strong data-ui="rascunho"></strong> <span id="aviso"></span></p>
   <main class="quadro">
+    <div class="temas" id="temas" role="group"></div>
     <div class="abas" role="group"><button type="button" data-v="unidades" data-ui="unidades"></button><button type="button" data-v="edificios" data-ui="edificios"></button><button type="button" data-v="economia" data-ui="economia"></button>
       <div class="vista" id="vista" role="group" aria-labelledby="vistaRot"><span id="vistaRot" data-ui="vista"></span><button type="button" data-o="cima" data-ui="cima"></button><button type="button" data-o="lado" data-ui="lado"></button></div></div>
     <div class="tempo-linha" id="culturas" role="group"></div>
     <div class="arvore" id="arvore" role="group"></div>
     <section class="ficha" aria-live="polite"><svg id="campo" viewBox="0 0 600 420" role="img"></svg><img id="edGrande" alt="" hidden><div id="fichaTxt"></div><div class="duas" id="duas"></div></section>
   </main>
-</div>
-<script src="dados.js?v=26"></script>
-<script src="arvore.js?v=26"></script>
+</div></div>
+<div id="pe"></div>
+<script src="../js/content.js?v=20261226h"></script>
+<script src="../js/titles-pt.js?v=20261226m"></script>
+<script src="../js/titles.js?v=20261226m"></script>
+<script>(function () { var x = TITULOS.filter(function (t) { return t.id === document.body.dataset.page; })[0], a = document.getElementById('volta'); a.href = x.href; a.textContent = x.nome; })();</script>
+<script src="dados.js?v=30"></script>
+<script src="temas.js?v=30"></script>
+<script src="arvore.js?v=30"></script>
 </body>
 </html>

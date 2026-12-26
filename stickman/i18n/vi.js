@@ -60,7 +60,7 @@ window.HOC_L.vi = {
   "Modes": "Chế độ",
   "VS AI, watch AI vs AI, online Quick Match and LAN.": "VS AI, xem AI đấu AI, Quick Match online và LAN.",
   "Your powers": "Sức mạnh của bạn",
-  "10 stickman colours, touch controls on mobile, keyboard and mouse on PC.": "10 màu stickman, điều khiển cảm ứng trên di động, bàn phím và chuột trên PC.",
+  "Charged ki balls, beams, a force shield, parry, dash and flight. Shape your fighter with sliders and choose one of 10 colours.": "Cầu ki tích năng lượng, tia năng lượng, khiên lực, đỡ đòn, lướt và bay. Tạo hình võ sĩ bằng thanh trượt và chọn một trong 10 màu.",
   "More to come": "Còn nhiều nữa",
   "More powers, fighters and maps during Early Access.": "Thêm sức mạnh, võ sĩ và bản đồ trong Early Access.",
   "Historical strategy": "Chiến thuật lịch sử",

@@ -60,7 +60,7 @@ window.HOC_L.zh = {
   "Modes": "模式",
   "VS AI, watch AI vs AI, online Quick Match and LAN.": "对战 AI、观看 AI 对战 AI、在线快速匹配与 LAN。",
   "Your powers": "你的能力",
-  "10 stickman colours, touch controls on mobile, keyboard and mouse on PC.": "10 种火柴人配色，移动端触屏操作，PC 端键鼠操作。",
+  "Charged ki balls, beams, a force shield, parry, dash and flight. Shape your fighter with sliders and choose one of 10 colours.": "蓄力 ki 球、光束、能量护盾、格挡、冲刺与飞行。用滑块塑造你的斗士，并从 10 种颜色中选择。",
   "More to come": "更多内容即将到来",
   "More powers, fighters and maps during Early Access.": "抢先体验期间将加入更多能力、斗士与地图。",
   "Historical strategy": "历史策略",

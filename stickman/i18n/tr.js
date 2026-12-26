@@ -60,7 +60,7 @@ window.HOC_L.tr = {
   "Modes": "Modlar",
   "VS AI, watch AI vs AI, online Quick Match and LAN.": "Yapay zekâya karşı, yapay zekâ vs yapay zekâ izle, çevrimiçi Hızlı Maç ve LAN.",
   "Your powers": "Güçlerin",
-  "10 stickman colours, touch controls on mobile, keyboard and mouse on PC.": "10 stickman rengi, mobilde dokunmatik kontroller, PC'de klavye ve fare.",
+  "Charged ki balls, beams, a force shield, parry, dash and flight. Shape your fighter with sliders and choose one of 10 colours.": "Yüklenen ki topları, ışınlar, güç kalkanı, savuşturma, dash ve uçuş. Dövüşçünü kaydırıcılarla şekillendir ve 10 renkten birini seç.",
   "More to come": "Daha fazlası geliyor",
   "More powers, fighters and maps during Early Access.": "Early Access boyunca daha fazla güç, dövüşçü ve harita.",
   "Historical strategy": "Tarihi strateji",
