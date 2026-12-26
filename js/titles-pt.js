@@ -146,6 +146,8 @@ window.TEXTOS_PT = {
  "Trailer": "Trailer",
  "Watch the trailer": "Vê o trailer",
  "HoC Mobile trailer": "Trailer do HoC Mobile",
+ "Countries as an old map": "Países em mapa antigo",
+ "Illustration of the look we are preparing for the countries map.": "Ilustração do aspeto que estamos a preparar para o mapa dos países.",
  "Hero of Cultures II trailer": "Trailer do Hero of Cultures II",
  "Isometric or from above, with the look you like best.": "Vista isométrica ou de cima, com o aspeto de que mais gostas.",
  "Up close": "De perto",

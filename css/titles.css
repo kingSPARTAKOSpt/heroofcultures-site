@@ -161,6 +161,7 @@ html { scroll-padding-top: var(--topo); }
 .galeria__mini img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; }
 
 .galeria--4 .galeria__mini { grid-template-columns: repeat(4, 1fr); }
+.galeria--5 .galeria__mini { grid-template-columns: repeat(5, 1fr); }
 .galeria--3 .galeria__mini { grid-template-columns: repeat(3, 1fr); }
 .filme { display: block; width: 100%; height: auto; aspect-ratio: 16/9; border-radius: 6px; background: #000; }
 .irmaos__lista { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
