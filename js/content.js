@@ -30,16 +30,16 @@ window.HOC = {
     {
       date: '2026-12', link: 'hoc.html#trailer',
       tag: { en: 'HoC Mobile', pt: 'HoC Mobile' },
-      title: { en: 'Watch the first trailer', pt: 'Vê o primeiro trailer' },
-      text: { en: 'One minute of 2D battles, with groups, formations and your hero.', pt: 'Um minuto de batalhas em 2D, com grupos, formações e o teu herói.' },
+      title: { en: 'Watch the new trailer', pt: 'Vê o trailer novo' },
+      text: { en: 'One minute of 2D battles: whole groups of soldiers, five looks, ships and a map of countries.', pt: 'Um minuto de batalhas em 2D: grupos inteiros de soldados, cinco aspetos, navios e um mapa de países.' },
       image: 'img/titles/jogo-batalha-de-perto.webp'
     },
     {
       date: '2026-12', link: 'hoc2.html#trailer',
       tag: { en: 'Hero of Cultures II', pt: 'Hero of Cultures II' },
-      title: { en: 'First naval battles', pt: 'As primeiras batalhas navais' },
-      text: { en: 'See ships ram each other and fire their cannons in the version in development.', pt: 'Vê navios a abalroar e a disparar os canhões na versão em desenvolvimento.' },
-      image: 'img/titles/hoc2-real-abalroar.webp'
+      title: { en: 'Battles on land and at sea', pt: 'Batalhas em terra e no mar' },
+      text: { en: 'Watch the new trailer, recorded in the version in development.', pt: 'Vê o trailer novo, gravado na versão em desenvolvimento.' },
+      image: 'img/titles/hoc2-real-batalha-3d.webp'
     },
     {
       date: '2026-10', link: 'hoc2.html',
