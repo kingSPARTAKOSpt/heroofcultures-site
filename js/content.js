@@ -31,7 +31,7 @@ window.HOC = {
       date: '2026-12', link: 'hoc2.html#trailer',
       tag: { en: 'Hero of Cultures II', pt: 'Hero of Cultures II' },
       title: { en: 'Battles on land and at sea', pt: 'Batalhas em terra e no mar' },
-      text: { en: 'The new trailer shows armies, whole fleets and soldiers landing on the beach.', pt: 'O trailer novo mostra exércitos, frotas inteiras e soldados a desembarcar na praia.' },
+      text: { en: 'The new trailer shows armies, whole fleets and a beach landing, still in development.', pt: 'O trailer novo mostra exércitos, frotas inteiras e um desembarque na praia, ainda em desenvolvimento.' },
       image: 'img/titles/hoc2-real-frotas-ao-longe.webp'
     },
     {

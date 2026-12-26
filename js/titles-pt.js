@@ -164,7 +164,7 @@ window.TEXTOS_PT = {
  "The end of the duel": "O fim do duelo",
  "The whole ludus is watching.": "Todo o ludus está a ver.",
  "Land your soldiers": "Desembarca os teus soldados",
- "The ships reach the beach and your troops go ashore.": "Os navios chegam à praia e as tropas saltam para terra.",
+ "New, in development: the ships reach the beach and your troops go ashore.": "Novidade em desenvolvimento: os navios chegam à praia e as tropas saltam para terra.",
  "Portuguese caravels with the cross of the Order of Christ": "Caravelas portuguesas com a cruz da Ordem de Cristo",
  "Portuguese caravels in Hero of Cultures II, in development.": "Caravelas portuguesas no Hero of Cultures II, em desenvolvimento.",
  "Hero of Cultures II trailer": "Trailer do Hero of Cultures II",
