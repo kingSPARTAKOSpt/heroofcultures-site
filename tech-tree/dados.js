@@ -37,10 +37,10 @@ window.ARVORE = {
       unidades: ['legionario', 'arqueiro', 'cavalaria_ligeira', 'cavalaria_pesada', 'heroi', 'aldeao'],
       nomes: { heroi: { pt: 'Imperador', en: 'Emperor' } } },
     { id: 'portugueses', regiao: 'iberia', acesso: null, nome: { pt: 'Portugueses', en: 'Portuguese' }, anos: [1415, 1600], desenhos: ['pt'], casas: 'portugueses', especiais: { piqueiro: ['oco'] }, edificios: null,
-      unidades: ['piqueiro', 'rodeleiro', 'besteiro', 'espingardeiro', 'cavalaria_ligeira', 'cavalaria_pesada', 'canhao', 'heroi', 'aldeao'],
+      unidades: ['piqueiro', 'rodeleiro', 'besteiro', 'espingardeiro', 'cavalaria_ligeira', 'cavalaria_pesada', 'canhao', 'heroi', 'aldeao', 'nau', 'caravela', 'fusta'],
       nomes: { cavalaria_ligeira: { pt: 'Ginete', en: 'Jinete' }, cavalaria_pesada: { pt: 'Cavaleiro', en: 'Knight' }, canhao: { pt: 'Falcão', en: 'Falconet' }, heroi: { pt: 'Capitão', en: 'Captain' } } },
     { id: 'espanhois', regiao: 'iberia', acesso: null, nome: { pt: 'Espanhóis', en: 'Spanish' }, anos: [1469, 1600], desenhos: ['es'], casas: 'espanhois', especiais: { piqueiro: ['oco'] }, edificios: null,
-      unidades: ['piqueiro', 'rodeleiro', 'besteiro', 'espingardeiro', 'cavalaria_ligeira', 'cavalaria_pesada', 'canhao', 'heroi', 'aldeao'],
+      unidades: ['piqueiro', 'rodeleiro', 'besteiro', 'espingardeiro', 'cavalaria_ligeira', 'cavalaria_pesada', 'canhao', 'heroi', 'aldeao', 'nau', 'caravela', 'galeao'],
       nomes: { espingardeiro: { pt: 'Arca\u00adbuceiro', en: 'Arque\u00adbusier' }, cavalaria_ligeira: { pt: 'Ginete', en: 'Jinete' }, cavalaria_pesada: { pt: 'Homem de armas', en: 'Man-at-arms' }, canhao: { pt: 'Lombarda', en: 'Lombard' }, heroi: { pt: 'Capitão', en: 'Captain' } } }
   ],
 
@@ -164,7 +164,14 @@ window.ARVORE = {
       { id: 'canhao',     nome: { pt: 'Canhão', en: 'Cannon' },          soldado: false, especiais: [], desenhos: ['pt', 'es'] } ] },
     { nome: { pt: 'Outros', en: 'Others' }, unidades: [
       { id: 'heroi',      nome: { pt: 'Herói', en: 'Hero' },             soldado: false, especiais: [], desenhos: ['vermelho', 'ro', 'eg', 'pt', 'es'] },
-      { id: 'aldeao',     nome: { pt: 'Aldeão', en: 'Villager' },        soldado: false, especiais: [], desenhos: ['vermelho', 'ro', 'eg', 'pt', 'es'] } ] }
+      { id: 'aldeao',     nome: { pt: 'Aldeão', en: 'Villager' },        soldado: false, especiais: [], desenhos: ['vermelho', 'ro', 'eg', 'pt', 'es'] } ] },
+    /* navios: comandam-se um a um. O combate naval ainda é uma versão de teste. Sem preços nem era: ainda não estão decididos.
+       As outras culturas ainda não têm navios desenhados. */
+    { nome: { pt: 'Navios', en: 'Ships' }, navios: true, unidades: [
+      { id: 'nau',        nome: { pt: 'Nau', en: 'Carrack' },            navio: true, soldado: false, especiais: [], desenhos: ['pt', 'es'], texto: { pt: 'Forte e lenta.', en: 'Strong and slow.' } },
+      { id: 'galeao',     nome: { pt: 'Galeão', en: 'Galleon' },         navio: true, soldado: false, especiais: [], desenhos: ['es'], texto: { pt: 'Forte e lento.', en: 'Strong and slow.' } },
+      { id: 'caravela',   nome: { pt: 'Caravela', en: 'Caravel' },       navio: true, soldado: false, especiais: [], desenhos: ['pt', 'es'], texto: { pt: 'Rápida.', en: 'Fast.' } },
+      { id: 'fusta',      nome: { pt: 'Fusta', en: 'Fusta' },            navio: true, soldado: false, especiais: [], desenhos: ['pt'], texto: { pt: 'Anda a remos e abalroa os outros navios.', en: 'Rowed. Rams other ships.' } } ] }
   ],
 
   /* textos fixos da página */
@@ -209,6 +216,9 @@ window.ARVORE = {
     especiais: { pt: 'Formações especiais', en: 'Special formations' },
     habilidades:{ pt: 'Habilidade', en: 'Skill' },
     semRecarga:{ pt: 'Forma normal, para todos os grupos de soldados. Sem recarga.', en: 'Normal shape, for all soldier groups. No recharge.' },
+    navioUm:   { pt: 'Cada navio comanda-se sozinho, sem grupo.', en: 'Each ship is commanded on its own, not in a group.' },
+    navioEst:  { pt: 'Em desenvolvimento', en: 'In development' },
+    semNavio:  { pt: 'Os navios desta cultura ficam para mais tarde.', en: 'Ships for this culture will come later.' },
     semGrupo:  { pt: 'Sem formações especiais.', en: 'No special formations.' },
     dura:      { pt: 'dura', en: 'lasts' },
     recarga:   { pt: 'recarga', en: 'recharge' }

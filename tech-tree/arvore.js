@@ -81,7 +81,7 @@
     if (vista === 'economia') return desenharEconomia();
     if (vista === 'edificios') return desenharEdificios();
     var x = $('arvore').scrollLeft, larg = [], col = 0, h = '', nSold = 0;
-    A.ramos.forEach(function (r, ri) {
+    A.ramos.filter(function (r) { return !r.navios; }).forEach(function (r, ri) {
       if (ri) larg.push('6px'); r.unidades.forEach(function () { larg.push('var(--c)'); });
       var ini = col + 1 + ri;                                   /* +ri: coluna estreita entre ramos */
       h += '<h2 style="grid-area:1/' + ini + '/2/span ' + r.unidades.length + '">' + t(r.nome) + '</h2>';
@@ -99,7 +99,12 @@
     }).join('') + '<span class="rot rot--hab">' + ui('habilidades') + '</span>' + A.habilidades.map(function (s) {
       return '<button type="button" class="fm fm--hab" data-h="' + s.id + '">' + t(s.nome) + '</button>';
     }).join('') + '</div>';
-    $('arvore').innerHTML = '<div class="grelha" style="grid-template-columns:' + larg.join(' ') + '">' + h + '</div>';
+    $('arvore').innerHTML = '<div class="grelha" style="grid-template-columns:' + larg.join(' ') + '">' + h + '</div>' +
+      A.ramos.filter(function (r) { return r.navios; }).map(function (r) {   /* os navios têm uma linha só para eles, por baixo */
+        return '<div class="grelha grelha--navios" style="grid-template-columns:repeat(' + r.unidades.length + ',var(--c))"><h2 style="grid-area:1/1/2/-1">' + t(r.nome) + '</h2>' + r.unidades.map(function (u) {
+          return '<button type="button" class="un un--so" data-u="' + u.id + '"><span class="q"><img alt=""></span><span class="nome"></span></button>';
+        }).join('') + '</div>';
+      }).join('');
     $('arvore').scrollLeft = x;
   }
 
@@ -144,7 +149,7 @@
     var iso = olhar === 'lado', img = imgUn(un, olhar), quem = img;
     var S = un.soldado ? 112 : 270, svg = $('campo');
     if (desenhado !== quem) {
-      var h = '<ellipse cx="300" cy="210" rx="288" ry="198" fill="#c3bd79"/><g class="tudo">';
+      var h = '<ellipse cx="300" cy="210" rx="288" ry="198" fill="' + (un.navio ? '#8fb7bd' : '#c3bd79') + '"/><g class="tudo">';
       for (var i = 0; i < (un.soldado ? 10 : 1); i++) h += '<g><image href="' + img + '" x="' + -S / 2 + '" y="' + -S / 2 + '" width="' + S + '" height="' + S + '"/></g>';
       h += '<g class="tectos" style="opacity:0">';
       if (un.especiais.indexOf('tartaruga') >= 0) lugares('tartaruga').forEach(function (p) {
@@ -181,7 +186,9 @@
   }
   function desenharFicha() {
     var h = '<h2>' + nome(un).replace(/\u00ad/g, '') + '</h2>' + linhaPreco(un), e = A.especiais[forma];
-    if (!tem(un.id)) h += '<p class="nao-tem">' + ui(ano == null ? 'naoTem' : 'naoTemAno') + '</p>';
+    if (un.navio) h += '<p class="prop"><strong>' + ui('navioEst') + '</strong></p>';
+    if (!tem(un.id) && un.navio && aCultura() && !A.culturas.some(function (c) { return c === aCultura() && c.unidades.some(function (i) { return U[i].navio; }); })) h += '<p class="nao-tem">' + ui('semNavio') + '</p>';
+    else if (!tem(un.id)) h += '<p class="nao-tem">' + ui(ano == null ? 'naoTem' : 'naoTemAno') + '</p>';
     else if (ver === 'especial' && !temEsp(un.id, forma)) h += '<p class="nao-tem">' + ui('naoTemEsp') + '</p>';
     if (ver === 'habilidade') h += '<h3>' + t(hab.nome) + '</h3><p>' + t(hab.texto) + '</p>';
     else if (ver === 'especial') {
@@ -189,7 +196,7 @@
       h += '<h3>' + t(e.nome) + (un.proposta ? ' <small>(' + ui('proposta').toLowerCase() + ')</small>' : '') + '</h3><ul>' + ef(e.bom, '+') + ef(e.mau, '−') + '</ul><p class="tempo"><span style="flex:' + e.dura + '">' + ui('dura') + ' ' + e.dura + ' s</span><span style="flex:' + e.recarga + '">' + ui('recarga') + ' ' + e.recarga + ' s</span></p>';
     } else if (ver === 'forma') h += '<h3>' + t(formaDe(forma).nome) + '</h3><p>' + ui('semRecarga') + '</p>';
     else if (un.especiais.length) h += '<p>' + ui('especiais') + ': ' + un.especiais.filter(function (x) { return !tem(un.id) || temEsp(un.id, x); }).map(function (x) { return t(A.especiais[x].nome); }).join(', ') + '.</p>';
-    else h += '<p>' + ui('semGrupo') + '</p>';
+    else h += un.navio ? '<p>' + t(un.texto) + ' ' + ui('navioUm') + '</p>' : '<p>' + ui('semGrupo') + '</p>';
     $('fichaTxt').innerHTML = h;
     duas(function (o) { return imgUn(un, o); });
   }

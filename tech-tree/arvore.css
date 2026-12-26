@@ -163,5 +163,8 @@ button.lt:hover { background: var(--papel-claro); }
 }
 @media (prefers-reduced-motion: reduce) { .ficha svg g { transition: none; } }
 
+/* navios: linha própria por baixo das unidades; ficam à vista quando a árvore anda para o lado */
+.grelha--navios { margin-top: 14px; }
+@media (max-width: 1023px) { .grelha--navios { margin-left: 0; position: sticky; left: 0; } }
 
 .topo a { color: inherit; display: flex; } .voltar { font-weight: 700; text-decoration: none; padding: 8px 0; } .voltar:hover { text-decoration: underline; }
