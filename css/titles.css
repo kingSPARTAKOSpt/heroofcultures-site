@@ -252,3 +252,7 @@ html { scroll-padding-top: var(--topo); }
 /* frase dos anos de trabalho, por baixo do menu em todas as páginas */
 .gamesnote { top: var(--barra); z-index: 49; height: auto; min-height: 24px; padding: 4px 12px; background: rgba(11,15,26,.97); color: #c3c6d0; font: 600 .78rem/1.25 var(--f-body); letter-spacing: .04em; }
 @media (max-width: 760px) { :root { --topo: 84px; } .gamesnote { padding: 4px 6px; font-size: .7rem; letter-spacing: 0; } }
+.titulo__capa--larga { box-shadow: 0 26px 60px #000c; }
+@media (max-width: 760px) { .titulo__capa--larga { width: min(100%, 320px); } }
+.chamada .titulo__botoes { justify-content: center; margin-top: 22px; }
+[data-page=eleven] { --topo: 56px; }

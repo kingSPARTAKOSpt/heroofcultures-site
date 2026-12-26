@@ -73,6 +73,15 @@ window.HOC = {
       },
       link: 'stickman/',
       image: 'stickman/img/feature.webp'
+    },
+    {   /* não é nosso: do PlayIEC. Tirar este bloco, eleven.html e o item em titles.js se o autor não quiser */
+      title: 'Eleven',
+      genre: { en: 'Space combat', pt: 'Combate espacial' },
+      platforms: 'PC',
+      status: { en: 'Available', pt: 'Disponível' },
+      text: { en: 'Fast space battles. A game by PlayIEC.', pt: 'Batalhas rápidas no espaço. Um jogo do PlayIEC.' },
+      link: 'eleven.html',
+      image: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3813240/246108f3642e9a0fd8ec41c685baa9fe74858b18/header_alt_assets_1.jpg'
     }
   ],
 
