@@ -500,13 +500,3 @@ select.lang option { color: #111; background: #fff; }
 .hoc-target--rodape { font-size: 1.15rem; margin: 0; }
 @media (max-width: 1400px) { .gamesbar__studio { display: none; } }
 @media (min-width: 721px) { .gamecard .hoc-target i { margin-bottom: 3px; font-size: .74em; } .gamecard .hoc-target b { font-size: .84em; margin-bottom: 3px; } }
-
-/* menu de títulos nas páginas do Stickman e do TARGET: os mesmos nomes e a mesma ordem do menu de js/titles.js */
-.bolinha { flex: none; width: 6px; height: 6px; border-radius: 50%; background: #e8b85c; }
-:root { --games-h: 80px; }
-.gamesbar--titulos { gap: 24px; padding: 0 16px; justify-content: safe center; }
-.gamesbar--titulos a { flex: none; color: #e9eaee; text-decoration: none; white-space: nowrap; font: 700 .95rem/1 'Segoe UI', system-ui, sans-serif; padding: 14px 0; }
-.gamesbar--titulos a:hover { color: #ffd98a; }
-.gamesbar--titulos a[aria-current] { color: #e8b85c; box-shadow: inset 0 -2px #e8b85c; }
-.gamesbar__marca img { display: block; width: 36px; height: auto; }
-.gamesbar--titulos .gamesbar__marca { padding: 0; }

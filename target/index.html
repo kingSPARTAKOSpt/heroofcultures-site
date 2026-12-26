@@ -13,162 +13,67 @@
   <meta property="og:url" content="https://heroofcultures.com/target/">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#0a0a0c">
+  <meta name="theme-color" content="#0b0f1a">
   <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="canonical" href="https://heroofcultures.com/target/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Oswald:wght@500;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=20261226j">
-  <link rel="stylesheet" href="theme.css?v=20261226h">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Oswald:wght@700&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=20261226k">
+  <link rel="stylesheet" href="../css/titles.css?v=20261226k">
 </head>
-<body>
-
-<nav class="gamesbar gamesbar--titulos" aria-label="Games">
-  <a class="gamesbar__marca" href="../"><img src="../img/logo.webp" alt="Hero of Cultures: home" width="36" height="37"></a>
-  <a href="../hoc.html">HoC&nbsp;Mobile</a>
-  <a href="../hoc2.html">HoC&nbsp;II</a>
-  <i class="bolinha" aria-hidden="true"></i>
-  <a href="../spartakos.html">Spartakos</a>
-  <a href="../diu.html" data-i18n="games.diu">Battle of Diu</a>
-  <a href="../discoveries.html" data-i18n="games.desc">Discoveries</a>
-  <i class="bolinha" aria-hidden="true"></i>
-  <a href="../target/" aria-current="page"><span class="hoc-target"><b>TARGET</b></span></a>
-  <i class="bolinha" aria-hidden="true"></i>
-  <a href="../stickman/">Stickman</a>
-</nav>
-<script>(function () { var b = document.querySelector('.gamesbar--titulos'), a = b.querySelector('[aria-current]'), c = function () { b.scrollLeft = a.offsetLeft - (b.clientWidth - a.offsetWidth) / 2; }; c(); addEventListener('load', c); })();</script>
-<p class="gamesnote" data-i18n="games.note">Solo-developed since 2021 — over 5 years of work.</p>
-<header class="nav" id="nav">
-  <div class="nav__bar">
-    <a class="nav__brand" href="#top" aria-label="Hero of Cultures TARGET — home">
-      <strong class="hoc-target"><i>Hero of Cultures</i> <b>TARGET</b></strong>
-    </a>
-    <nav class="nav__links" id="navLinks" aria-label="Main">
-      <a href="#game" data-i18n="nav.game">The Game</a>
-      <a href="#road" data-i18n="nav.road">Road map</a>
-    </nav>
-    <div class="nav__actions">
-      <button class="lang" id="langBtn" type="button" aria-label="Mudar para português">PT</button>
-      <a class="btn btn--gold btn--sm" href="#play" data-i18n="cta.play">Play</a>
-      <button class="nav__burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
-        <span></span><span></span><span></span>
-      </button>
+<body data-page="target" data-raiz="../">
+<div id="topo"></div>
+<main>
+<section class="titulo">
+  <div class="titulo__fundo" style="background-image:url('img/keyart.webp')"></div>
+  <div class="titulo__dentro">
+    <img class="titulo__capa" src="../img/titles/capa-target.webp" alt="Hero of Cultures TARGET cover" width="600" height="800">
+    <div>
+      <p class="titulo__nome"><span class="hoc-target"><i>Hero of Cultures</i> <b>TARGET</b></span></p>
+      <h1 data-i18n="hero.headline">Peek.<br><em>Become the target.</em></h1>
+      <p class="titulo__texto" data-i18n="hero.lead">A 100-player first-person battle royale with shields and swords. Peek in third person - and everyone nearby sees you through the walls.</p>
+      <div class="titulo__botoes"><a class="btn btn--gold btn--lg" href="#imagens">See inside the game</a><a class="btn btn--outline btn--lg" data-discord>Discord</a></div>
+      <p class="titulo__estado">Early Access · PC</p>
     </div>
   </div>
-</header>
-
-<main id="top">
-
-<section class="hero">
-  <div class="hero__bg" style="background-image:url('img/keyart.webp')" aria-hidden="true"></div>
-  <div class="hero__shade" aria-hidden="true"></div>
-  <div class="hero__content">
-    <p class="hoc-target hoc-target--grande"><i>Hero of Cultures</i> <b>TARGET</b></p>
-    <span class="badge" data-i18n="hero.badge">Early Access · Free</span>
-    <h1 class="hero__headline" data-i18n="hero.headline">Peek.<br><em>Become the target.</em></h1>
-    <p class="hero__lead" data-i18n="hero.lead">A 100-player first-person battle royale with shields and swords. Peek in third person - and everyone nearby sees you through the walls.</p>
-    <a class="btn btn--gold btn--lg" href="#play" data-i18n="cta.get">Play the Early Access</a>
-    <div class="platforms">
-      <span class="platforms__label" data-i18n="hero.available">Available on</span>
-      <span class="platform" title="Windows PC">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
-        <span>PC</span>
-      </span>
-    </div>
-  </div>
-  <a class="hero__scroll" href="#game" aria-label="Scroll down"><span></span></a>
 </section>
-
-<section class="features" id="game">
-  <article class="feature reveal">
-    <div class="feature__text">
-      <p class="kicker" data-i18n="f1.kicker">Up to</p>
-      <h2 class="bigword" data-i18n="f1.word">100 players</h2>
-      <p data-i18n="f1.text">Drop in, gear up and be the last one standing. Dedicated servers for up to 100 players, open at scheduled play sessions.</p>
-    </div>
-    <figure class="slot"><img src="img/shot-street.webp" alt="Game screenshot: a street with concrete cover between houses and tower blocks" loading="lazy"></figure>
-  </article>
-  <article class="feature feature--flip reveal">
-    <div class="feature__text">
-      <p class="kicker" data-i18n="f2.kicker">Seen through</p>
-      <h2 class="bigword" data-i18n="f2.word">Walls</h2>
-      <p data-i18n="f2.text">Switch to third person to peek around corners and over cover - but near other players you get marked through the walls for everyone. Fun in third person, fair in close combat. Know when to peek.</p>
-    </div>
-    <figure class="slot"><img src="img/mechanic.webp" alt="Peek mechanic: enemies outlined in red through a broken wall" loading="lazy"></figure>
-  </article>
-  <article class="feature reveal">
-    <div class="feature__text">
-      <p class="kicker" data-i18n="f3.kicker">Peeking has a</p>
-      <h2 class="bigword" data-i18n="f3.word">Price</h2>
-      <p data-i18n="f3.text">Peek the cheap way up close and you light up through the walls. Peek inside the zone and the walls hide you - but the pulse radar still gives you away.</p>
-    </div>
-    <figure class="slot"><img src="img/shot-canal.webp" alt="Game screenshot: a canal and a wooden bridge in front of the houses" loading="lazy"></figure>
-  </article>
-</section>
-
-<section class="eras" id="road">
-  <div class="section-head reveal">
-    <p class="kicker" data-i18n="road.kicker">Early Access</p>
-    <h2 class="bigword" data-i18n="road.word">Road map</h2>
-    <p class="section-head__lead" data-i18n="road.lead">In development: expect bugs, and tell us what you think.</p>
+<section class="bloco" id="imagens">
+  <h2><span class="sobre" data-i18n="map.kicker">In development</span> <span data-i18n="map.word">The map</span></h2>
+  <div class="galeria">
+    <figure><img src="img/shot-canal.webp" alt="" width="1280" height="720"><figcaption aria-live="polite"><strong>The canal</strong><span>Open water between the two sides of the map.</span></figcaption></figure>
+    <div class="galeria__mini"><button aria-label="The canal" aria-pressed="true" data-t="The canal" data-d="Open water between the two sides of the map."><img src="img/shot-canal.webp" alt="" width="1280" height="720" loading="lazy"></button><button aria-label="Between the houses" aria-pressed="false" data-t="Between the houses" data-d="Low walls to hide behind, and tower blocks watching."><img src="img/shot-street.webp" alt="" width="1280" height="720" loading="lazy"></button><button aria-label="The wooden bridge" aria-pressed="false" data-t="The wooden bridge" data-d="The short way across, with nowhere to hide."><img src="img/shot-bridge.webp" alt="" width="1280" height="720" loading="lazy"></button><button aria-label="A house corner" aria-pressed="false" data-t="A house corner" data-d="The place to peek, or to be seen."><img src="img/shot-corner.webp" alt="" width="1280" height="720" loading="lazy"></button><button aria-label="From the rooftops" aria-pressed="false" data-t="From the rooftops" data-d="The high ground sees every street."><img src="img/shot-rooftops.webp" alt="" width="1280" height="720" loading="lazy"></button><button aria-label="The whole city" aria-pressed="false" data-t="The whole city" data-d="The city map seen from above, in the editor."><img src="img/map-3.webp" alt="" width="1280" height="720" loading="lazy"></button></div>
   </div>
-  <ol class="eras__row" id="erasRow"><!-- filled from content.js --></ol>
+  <p class="nota" data-i18n="play.note">Windows 64-bit. The background and the picture of the walls are concept art. The other pictures are screenshots from the version in development.</p>
 </section>
-
-<section class="mapstrip" id="map">
-  <div class="section-head reveal">
-    <p class="kicker" data-i18n="map.kicker">In development</p>
-    <h2 class="bigword" data-i18n="map.word">The map</h2>
-    <p class="section-head__lead" data-i18n="map.lead">Work in progress from the editor: zones, routes and the city taking shape.</p>
-  </div>
-  <div class="mapstrip__row reveal">
-    <figure class="mapstrip__item"><img class="zoomable" src="img/shot-bridge.webp" alt="Map in development: crossing the canal on a wooden bridge" loading="lazy"></figure>
-    <figure class="mapstrip__item"><img class="zoomable" src="img/shot-corner.webp" alt="Map in development: the corner of a house by a low wall" loading="lazy"></figure>
-    <figure class="mapstrip__item"><img class="zoomable" src="img/map-3.webp" alt="Map in development: The city map, untouched" loading="lazy"></figure>
-    <figure class="mapstrip__item"><img class="zoomable" src="img/shot-rooftops.webp" alt="Map in development: the houses seen from the rooftops" loading="lazy"></figure>
-  </div>
+<section class="faixa">
+  <img src="img/shot-street.webp" alt="Game screenshot: a street with concrete cover between houses and tower blocks" width="1600" height="900" loading="lazy">
+  <div><h2><span class="sobre" data-i18n="f1.kicker">Up to</span> <span data-i18n="f1.word">100 players</span></h2><p data-i18n="f1.text">Drop in, gear up and be the last one standing. Dedicated servers for up to 100 players, open at scheduled play sessions.</p></div>
 </section>
-
-<section class="play" id="play">
-  <div class="play__inner reveal">
-    <p class="kicker" data-i18n="play.kicker">Join the</p>
-    <h2 class="bigword" data-i18n="play.word">Battleground</h2>
-    <p class="section-head__lead" data-i18n="play.lead">Hero of Cultures TARGET is coming to Early Access on PC (itch.io), free. Android and consoles later.</p>
-    <div class="play__buttons">
-      <a class="btn btn--gold btn--lg" data-link="itch" href="#">itch.io</a>
-      <span class="btn btn--outline btn--lg is-soon" aria-disabled="true" data-i18n="play.soon">itch.io - coming soon</span>
-      <a class="btn btn--outline btn--lg btn--icon" data-link="discord" href="#"><span data-i18n="play.discord">Join our Discord</span></a>
-    </div>
-    <p class="play__note" data-i18n="play.note">Windows 64-bit. The background and the picture of the walls are concept art. The other pictures are screenshots from the version in development.</p>
-  </div>
+<section class="faixa faixa--mapa">
+  <img src="img/mechanic.webp" alt="Peek mechanic: enemies outlined in red through a broken wall" width="1600" height="900" loading="lazy">
+  <div><h2><span class="sobre" data-i18n="f2.kicker">Seen through</span> <span data-i18n="f2.word">Walls</span></h2><p data-i18n="f2.text">Switch to third person to peek around corners and over cover - but near other players you get marked through the walls for everyone. Fun in third person, fair in close combat. Know when to peek.</p></div>
 </section>
-
-<section class="reqs" id="reqs">
-  <div class="section-head reveal">
-    <p class="kicker" data-i18n="reqs.kicker">System</p>
-    <h2 class="bigword" data-i18n="reqs.word">Requirements</h2>
-  </div>
-  <div class="reqs__grid" id="reqsGrid"><!-- filled from content.js --></div>
-  <p class="reqs__note" data-i18n="reqs.note">Early Access: requirements may change as the game grows.</p>
+<section class="faixa">
+  <img src="img/shot-corner.webp" alt="Game screenshot: the corner of a house by a low wall" width="1600" height="900" loading="lazy">
+  <div><h2><span class="sobre" data-i18n="f3.kicker">Peeking has a</span> <span data-i18n="f3.word">Price</span></h2><p data-i18n="f3.text">Peek the cheap way up close and you light up through the walls. Peek inside the zone and the walls hide you - but the pulse radar still gives you away.</p></div>
 </section>
-
+<section class="bloco" id="road">
+  <h2><span class="sobre" data-i18n="road.kicker">Early Access</span> <span data-i18n="road.word">Road map</span></h2>
+  <p class="intro" data-i18n="road.lead">In development: expect bugs, and tell us what you think.</p>
+  <ol class="eras2" id="eras"></ol>
+</section>
+<section class="chamada" id="play"><h2><span class="sobre" data-i18n="play.kicker">Join the</span> <span data-i18n="play.word">Battleground</span></h2>
+  <p class="chamada__texto" data-i18n="play.lead">Hero of Cultures TARGET is coming to Early Access on PC (itch.io), free. Android and consoles later.</p>
+  <div class="chamada__botoes"><span class="btn btn--outline btn--lg is-soon" data-i18n="play.soon">itch.io - coming soon</span><a class="btn btn--gold btn--lg" data-discord data-i18n="play.discord">Join our Discord</a></div>
+</section>
+<section class="bloco"><details class="reqs2"><summary><span data-i18n="reqs.kicker">System</span> <span data-i18n="reqs.word">requirements</span></summary><div id="requisitos"></div></details></section>
+<div id="irmaos"></div>
 </main>
-
-<footer class="footer">
-  <p class="hoc-target hoc-target--rodape"><i>Hero of Cultures</i> <b>TARGET</b></p>
-  <div class="social" id="social"></div>
-  <nav class="footer__links" aria-label="Footer">
-    <a href="#game" data-i18n="nav.game">The Game</a>
-    <a href="../target-privacy.html" data-i18n="footer.privacy">Privacy</a>
-    <a href="mailto:praelialab@gmail.com" data-i18n="footer.contact">Contact</a>
-    <a href="../">Hero of Cultures</a>
-  </nav>
-  <img class="footer__studio" src="../img/praelialab.png?v=2" alt="PraeliaLab - In Battle's Heart" width="140" height="94" loading="lazy">
-  <p class="footer__copy">© <span id="year">2026</span> PraeliaLab. Hero of Cultures TARGET is a trademark of PraeliaLab. <span data-i18n="footer.rights">All rights reserved.</span></p>
-</footer>
-
-<script src="content.js?v=20261226h"></script>
+<div id="pe"></div>
+<script src="content.js?v=20261226k"></script>
 <script src="i18n.js?v=20261226k"></script>
-<script src="../js/main.js?v=20261226j"></script>
+<script src="../js/titles-pt.js?v=20261226k"></script>
+<script src="../js/titles.js?v=20261226k"></script>
 </body>
 </html>

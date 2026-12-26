@@ -15,11 +15,11 @@ window.HOC = {
   /* "Eras" row reused as the Early Access road map. */
   eras: [
     { en: 'Modes', pt: 'Modos',
-      d: { en: 'Solo side runner (Rage: beat the clock / Chill: explore and smash), VS AI, watch AI vs AI, online Quick Match and LAN.', pt: 'Corrida lateral a solo (Rage: contra o relógio / Chill: explora e destrói), VS IA, ver IA contra IA, partida rápida online e LAN.' } },
+      d: { en: 'VS AI, watch AI vs AI, online Quick Match and LAN.', pt: 'VS IA, ver IA contra IA, partida rápida online e LAN.' } },
     { en: 'Your powers', pt: 'Os teus poderes',
-      d: { en: 'Unlock ki powers and put them in your Q/R slots. 10 stickman colours, touch controls on mobile, keyboard and mouse on PC.', pt: 'Desbloqueia poderes de ki e põe-nos nos slots Q/R. 10 cores de stickman, controlos táteis no telemóvel, teclado e rato no PC.' } },
+      d: { en: '10 stickman colours, touch controls on mobile, keyboard and mouse on PC.', pt: '10 cores de stickman, controlos táteis no telemóvel, teclado e rato no PC.' } },
     { en: 'More to come', pt: 'E mais',
-      d: { en: 'Sliders to shape your fighter, more powers, fighters and maps during Early Access.', pt: 'Sliders para moldar o teu lutador, mais poderes, lutadores e mapas durante o Early Access.' } }
+      d: { en: 'More powers, fighters and maps during Early Access.', pt: 'Mais poderes, lutadores e mapas durante o Early Access.' } }
   ],
 
   /* Other PraeliaLab games at the bottom. */

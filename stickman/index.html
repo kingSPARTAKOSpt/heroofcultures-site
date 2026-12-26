@@ -13,185 +13,71 @@
   <meta property="og:url" content="https://heroofcultures.com/stickman/">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#07090f">
+  <meta name="theme-color" content="#0b0f1a">
   <link rel="icon" type="image/png" href="img/icon.png?v=2">
   <link rel="apple-touch-icon" href="img/icon.png?v=2">
+  <link rel="canonical" href="https://heroofcultures.com/stickman/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Oswald:wght@700&family=Bangers&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=20261226j">
-  <link rel="stylesheet" href="theme.css?v=20261011f">
-<style>
-  .testers { background: linear-gradient(180deg, rgba(255,196,64,.10), transparent 70%); border-top: 1px solid rgba(255,196,64,.35); border-bottom: 1px solid rgba(255,196,64,.35); }
-  .testers__steps { max-width: 560px; margin: 26px auto 0; text-align: left; line-height: 1.7; }
-</style>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Oswald:wght@700&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=20261226k">
+  <link rel="stylesheet" href="../css/titles.css?v=20261226k">
 </head>
-<body>
-
-<nav class="gamesbar gamesbar--titulos" aria-label="Games">
-  <a class="gamesbar__marca" href="../"><img src="../img/logo.webp" alt="Hero of Cultures: home" width="36" height="37"></a>
-  <a href="../hoc.html">HoC&nbsp;Mobile</a>
-  <a href="../hoc2.html">HoC&nbsp;II</a>
-  <i class="bolinha" aria-hidden="true"></i>
-  <a href="../spartakos.html">Spartakos</a>
-  <a href="../diu.html" data-i18n="games.diu">Battle of Diu</a>
-  <a href="../discoveries.html" data-i18n="games.desc">Discoveries</a>
-  <i class="bolinha" aria-hidden="true"></i>
-  <a href="../target/"><span class="hoc-target"><b>TARGET</b></span></a>
-  <i class="bolinha" aria-hidden="true"></i>
-  <a href="../stickman/" aria-current="page">Stickman</a>
-</nav>
-<script>(function () { var b = document.querySelector('.gamesbar--titulos'), a = b.querySelector('[aria-current]'), c = function () { b.scrollLeft = a.offsetLeft - (b.clientWidth - a.offsetWidth) / 2; }; c(); addEventListener('load', c); })();</script>
-<p class="gamesnote" data-i18n="games.note">Solo-developed since 2021 — over 5 years of work.</p>
-<header class="nav" id="nav">
-  <div class="nav__bar">
-    <a class="nav__brand" href="#top" aria-label="Stickman Ultimate — home">
-      <img src="img/icon.png?v=2" alt="" width="40" height="40">
-      <span>Stickman Ultimate</span>
-    </a>
-    <nav class="nav__links" id="navLinks" aria-label="Main">
-      <a href="#game" data-i18n="nav.game">The Game</a>
-      <a href="#road" data-i18n="nav.road">Road map</a>
-    </nav>
-    <div class="nav__actions">
-      <button class="lang" id="langBtn" type="button" aria-label="Mudar para português">PT</button>
-      <a class="btn btn--gold btn--sm" href="#play" data-i18n="cta.play">Play</a>
-      <button class="nav__burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
-        <span></span><span></span><span></span>
-      </button>
+<body data-page="stickman" data-raiz="../">
+<div id="topo"></div>
+<main>
+<section class="titulo">
+  <div class="titulo__fundo" style="background-image:url('img/hero.webp')"></div>
+  <div class="titulo__dentro">
+    <img class="titulo__capa" src="img/capa.webp" alt="Stickman Ultimate cover" width="600" height="800">
+    <div>
+      <p class="titulo__nome">Stickman Ultimate</p>
+      <h1 data-i18n="hero.headline">Fly. Dash.<br><em>Blast them all.</em></h1>
+      <p class="titulo__texto" data-i18n="hero.lead">Anime stickman fighting in a destructible city: combos, ki blasts and flight. Online crossplay and LAN on PC and Android.</p>
+      <div class="titulo__botoes"><a class="btn btn--gold btn--lg" data-itch data-i18n="play.itch">Play on itch.io</a><a class="btn btn--outline btn--lg" href="#filme"><span data-i18n="trailer.word">Trailer</span></a><a class="btn btn--outline btn--lg" data-discord>Discord</a></div>
+      <p class="titulo__estado">Early Access · PC</p>
     </div>
-  </div>
-</header>
-
-<main id="top">
-
-<section class="hero">
-  <div class="hero__bg" style="background-image:url('img/hero.webp?v=2')" aria-hidden="true"></div>
-  <div class="hero__shade" aria-hidden="true"></div>
-  <div class="hero__content">
-    <span class="badge" data-i18n="hero.badge">Early Access</span>
-    <h1 class="hero__headline" data-i18n="hero.headline">Fly. Dash.<br><em>Blast them all.</em></h1>
-    <p class="hero__lead" data-i18n="hero.lead">Anime stickman fighting in a destructible city: combos, ki blasts and flight. Online crossplay and LAN on PC and Android.</p>
-    <a class="btn btn--gold btn--lg" href="#play" data-i18n="cta.get">Play the Early Access</a>
-    <div class="platforms">
-      <span class="platforms__label" data-i18n="hero.available">Available on</span>
-      <span class="platform" title="Android">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9h12v8a1 1 0 0 1-1 1h-1v3h-2v-3h-4v3H8v-3H7a1 1 0 0 1-1-1zM4 9h1.5v6.5H4zM18.5 9H20v6.5h-1.5zM6.2 8a5.8 5.8 0 0 1 11.6 0zM9.5 5.5a.7.7 0 1 0 0 1.4.7.7 0 0 0 0-1.4m5 0a.7.7 0 1 0 0 1.4.7.7 0 0 0 0-1.4M7.6 2.3l1.3 2-.6.4-1.3-2zm8.8 0 .6.4-1.3 2-.6-.4z"/></svg>
-        <span>Android <small data-i18n="hero.test">· open test</small></span>
-      </span>
-      <span class="platform" title="Windows PC">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
-        <span>PC</span>
-      </span>
-    </div>
-  </div>
-  <a class="hero__scroll" href="#game" aria-label="Scroll down"><span></span></a>
-</section>
-
-<section class="play testers" id="testers">
-  <div class="play__inner reveal">
-    <p class="kicker" data-i18n="test.kicker">Android</p>
-    <h2 class="bigword" data-i18n="test.word">Testers wanted</h2>
-    <p class="section-head__lead" data-i18n="test.lead">Help us bring Stickman Ultimate to Google Play: join the free Android test, play and keep the game installed for 14 days. The most active testers get the Ultimate Starter free.</p>
-    <ol class="testers__steps">
-      <li data-i18n="test.s1">Join the testers group (with your Google account).</li>
-      <li data-i18n="test.s2">Open the test link, tap "Become a tester" and install from Google Play.</li>
-      <li data-i18n="test.s3">Play, tell us what you think on Discord - and keep it installed for 14 days.</li>
-    </ol>
-    <div class="play__buttons">
-      <a class="btn btn--gold btn--lg" href="https://groups.google.com/g/stickman-ultimate-testers" target="_blank" rel="noopener" data-i18n="test.b1">1 · Join the group</a>
-      <a class="btn btn--gold btn--lg" href="https://play.google.com/apps/testing/com.praelialab.stickman" target="_blank" rel="noopener" data-i18n="test.b2">2 · Become a tester</a>
-      <a class="btn btn--outline btn--lg" data-link="discord" href="#" data-i18n="test.b3">Discord</a>
-    </div>
-    <p class="play__note" data-i18n="test.codes">Want the Ultimate Starter? Ask on our Discord - limited free codes for testers and streamers.</p>
-    <p class="play__note" data-i18n="test.note">PC players: the free demo is on itch.io.</p>
   </div>
 </section>
-
-<section class="features" id="game">
-  <div class="trailer reveal">
-    <div class="section-head">
-      <p class="kicker" data-i18n="trailer.kicker">Watch</p>
-      <h2 class="bigword" data-i18n="trailer.word">Trailer</h2>
-    </div>
-    <figure class="slot slot--video"><video controls playsinline preload="metadata" poster="media/trailer_poster.jpg" src="media/trailer.mp4"></video></figure>
-  </div>
-  <article class="feature reveal">
-    <div class="feature__text">
-      <p class="kicker" data-i18n="f1.kicker">Fast</p>
-      <h2 class="bigword" data-i18n="f1.word">Fights</h2>
-      <p data-i18n="f1.text">Fast rounds, short matches. Smash your rival through buildings and finish with ki: charged fireballs, beams, a force shield, dash and flight - in a destructible 2.5D comic-style city.</p>
-    </div>
-    <figure class="slot"><img src="img/shot_shield.webp" alt="A stickman attacks while the other is protected by a force shield" loading="lazy"></figure>
-  </article>
-  <article class="feature feature--flip reveal">
-    <div class="feature__text">
-      <p class="kicker" data-i18n="f2.kicker">Play</p>
-      <h2 class="bigword" data-i18n="f2.word">Together</h2>
-      <p data-i18n="f2.text">Online Quick Match with players anywhere - PC and Android in the same match, and you can keep playing while it finds one - or LAN games on your local network.</p>
-    </div>
-    <figure class="slot"><img src="img/shot_together.webp" alt="A ki blast sends a car flying while a stickman charges in" loading="lazy"></figure>
-  </article>
-  <article class="feature reveal">
-    <div class="feature__text">
-      <p class="kicker" data-i18n="f3.kicker">Stickman</p>
-      <h2 class="bigword" data-i18n="f3.word">Ultimate</h2>
-      <p data-i18n="f3.text">Build your fighter, step into the city, and break everything in your way. Melee, ki, flight and pure destruction, all in one fight - more modes are coming, new ways to have fun. That's the Ultimate.</p>
-    </div>
-    <figure class="slot"><img src="img/shot_ultimate.webp" alt="Two stickmen fight on a street with smashed cars and smoke" loading="lazy"></figure>
-  </article>
+<section class="bloco" id="filme">
+  <h2><span class="sobre" data-i18n="trailer.kicker">Watch</span> <span data-i18n="trailer.word">Trailer</span></h2>
+  <video class="filme" controls playsinline preload="none" width="1280" height="720" poster="media/trailer_poster.jpg" src="media/trailer.mp4" aria-label="Trailer"></video>
 </section>
-
-<section class="eras" id="road">
-  <div class="section-head reveal">
-    <p class="kicker" data-i18n="road.kicker">Early Access</p>
-    <h2 class="bigword" data-i18n="road.word">Road map</h2>
-    <p class="section-head__lead" data-i18n="road.lead">What is in the game and what comes next.</p>
-  </div>
-  <ol class="eras__row" id="erasRow"><!-- filled from content.js --></ol>
+<section class="faixa">
+  <img src="img/shot_shield.webp" alt="A stickman attacks while the other is protected by a force shield" width="1600" height="900" loading="lazy">
+  <div><h2><span class="sobre" data-i18n="f1.kicker">Fast</span> <span data-i18n="f1.word">Fights</span></h2><p data-i18n="f1.text">Fast rounds, short matches. Smash your rival through buildings and finish with ki: charged fireballs, beams, a force shield, dash and flight - in a destructible 2.5D comic-style city.</p></div>
 </section>
-
-<section class="play" id="play">
-  <div class="play__inner reveal">
-    <p class="kicker" data-i18n="play.kicker">Join the</p>
-    <h2 class="bigword" data-i18n="play.word">Fight</h2>
-    <p class="section-head__lead" data-i18n="play.lead">Stickman Ultimate is in Early Access on PC - play it now on itch.io. Android (Google Play) comes next, after testing. Expect changes - and tell us what you think.</p>
-    <div class="play__buttons">
-      <a class="btn btn--gold btn--lg" data-link="googlePlay" href="#">Google Play</a>
-      <a class="btn btn--gold btn--lg" data-link="itch" href="#" data-i18n="play.itch">Play on itch.io</a>
-      <span class="btn btn--outline btn--lg is-soon" aria-disabled="true" data-i18n="play.soon">Google Play - coming soon</span>
-      <a class="btn btn--outline btn--lg btn--icon" data-link="discord" href="#"><span data-i18n="play.discord">Join our Discord</span></a>
-    </div>
-    <p class="play__note" data-i18n="play.note">Android and Windows 10/11 64-bit.</p>
-  </div>
+<section class="faixa faixa--mapa">
+  <img src="img/shot_together.webp" alt="A ki blast sends a car flying while a stickman charges in" width="1600" height="900" loading="lazy">
+  <div><h2><span class="sobre" data-i18n="f2.kicker">Play</span> <span data-i18n="f2.word">Together</span></h2><p data-i18n="f2.text">Online Quick Match with players anywhere - PC and Android in the same match, and you can keep playing while it finds one - or LAN games on your local network.</p></div>
 </section>
-
-<section class="reqs" id="reqs">
-  <div class="section-head reveal">
-    <p class="kicker" data-i18n="reqs.kicker">System</p>
-    <h2 class="bigword" data-i18n="reqs.word">Requirements</h2>
-  </div>
-  <div class="reqs__grid" id="reqsGrid"><!-- filled from content.js --></div>
-  <p class="reqs__note" data-i18n="reqs.note">Early Access: requirements may change as the game grows.</p>
+<section class="faixa">
+  <img src="img/shot_ultimate.webp" alt="Two stickmen fight on a street with smashed cars and smoke" width="1600" height="900" loading="lazy">
+  <div><h2><span class="sobre" data-i18n="f3.kicker">Stickman</span> <span data-i18n="f3.word">Ultimate</span></h2><p data-i18n="f3.text">Build your fighter, step into the city, and break everything in your way. Melee, ki, flight and pure destruction, all in one fight - more modes are coming, new ways to have fun. That's the Ultimate.</p></div>
 </section>
-
+<section class="bloco" id="road">
+  <h2><span class="sobre" data-i18n="road.kicker">Early Access</span> <span data-i18n="road.word">Road map</span></h2>
+  <p class="intro" data-i18n="road.lead">What is in the game and what comes next.</p>
+  <ol class="eras2" id="eras"></ol>
+</section>
+<section class="chamada" id="testers"><h2><span class="sobre" data-i18n="test.kicker">Android</span> <span data-i18n="test.word">Testers wanted</span></h2>
+  <p class="chamada__texto" data-i18n="test.lead">Help us bring Stickman Ultimate to Google Play: join the free Android test, play and keep the game installed for 14 days. The most active testers get the Ultimate Starter free.</p>
+  <ol class="passos"><li data-i18n="test.s1">Join the testers group (with your Google account).</li><li data-i18n="test.s2">Open the test link, tap "Become a tester" and install from Google Play.</li><li data-i18n="test.s3">Play, tell us what you think on Discord - and keep it installed for 14 days.</li></ol>
+  <div class="chamada__botoes"><a class="btn btn--gold btn--lg" href="https://groups.google.com/g/stickman-ultimate-testers" target="_blank" rel="noopener" data-i18n="test.b1">1 · Join the group</a><a class="btn btn--gold btn--lg" href="https://play.google.com/apps/testing/com.praelialab.stickman" target="_blank" rel="noopener" data-i18n="test.b2">2 · Become a tester</a><a class="btn btn--outline btn--lg" data-discord>Discord</a></div>
+  <p data-i18n="test.codes">Want the Ultimate Starter? Ask on our Discord - limited free codes for testers and streamers.</p>
+</section>
+<section class="chamada" id="play" style="background:none"><h2><span class="sobre" data-i18n="play.kicker">Join the</span> <span data-i18n="play.word">Fight</span></h2>
+  <p class="chamada__texto" data-i18n="play.lead">Stickman Ultimate is in Early Access on PC - play it now on itch.io. Android (Google Play) comes next, after testing. Expect changes - and tell us what you think.</p>
+  <div class="chamada__botoes"><a class="btn btn--gold btn--lg" data-itch data-i18n="play.itch">Play on itch.io</a><span class="btn btn--outline btn--lg is-soon" data-i18n="play.soon">Google Play - coming soon</span><a class="btn btn--outline btn--lg" data-discord data-i18n="play.discord">Join our Discord</a></div>
+  <p data-i18n="play.note">Android and Windows 10/11 64-bit.</p>
+</section>
+<section class="bloco"><details class="reqs2"><summary><span data-i18n="reqs.kicker">System</span> <span data-i18n="reqs.word">requirements</span></summary><div id="requisitos"></div></details></section>
+<div id="irmaos"></div>
 </main>
-
-<footer class="footer">
-  <img class="footer__logo" src="img/icon.png?v=2" alt="" width="56" height="56">
-  <div class="social" id="social"></div>
-  <nav class="footer__links" aria-label="Footer">
-    <a href="#game" data-i18n="nav.game">The Game</a>
-    <a href="../stickman-privacy.html" data-i18n="footer.privacy">Privacy</a>
-    <a href="mailto:praelialab@gmail.com" data-i18n="footer.contact">Contact</a>
-    <a href="../">Hero of Cultures</a>
-  </nav>
-  <img class="footer__studio" src="../img/praelialab.png?v=2" alt="PraeliaLab - In Battle's Heart" width="140" height="94" loading="lazy">
-  <p class="footer__copy">© <span id="year">2026</span> PraeliaLab. Stickman Ultimate is a trademark of PraeliaLab. <span data-i18n="footer.rights">All rights reserved.</span></p>
-</footer>
-
-<script src="content.js?v=20261226h"></script>
+<div id="pe"></div>
+<script src="content.js?v=20261226k"></script>
 <script src="i18n.js?v=20261226k"></script>
-<script src="../js/main.js?v=20261226j"></script>
+<script src="../js/titles-pt.js?v=20261226k"></script>
+<script src="../js/titles.js?v=20261226k"></script>
 </body>
 </html>
