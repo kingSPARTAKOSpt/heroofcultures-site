@@ -100,7 +100,7 @@ var NOME_2D = 'HoC\u00a0Mobile';
   var TRAILERS = {
     spartakos: { pronto: true, titulo: 'Watch the trailer', nota: 'Recorded in the version in development.' },
     target: { pronto: false, titulo: 'Watch the trailer', nota: 'Recorded in the version in development.', em: '#mobile' },
-    diu: { pronto: false, titulo: 'Concept preview', nota: 'This video is a concept preview. The game is not playable yet.' },
+    diu: { pronto: true, titulo: 'Concept preview', nota: 'This video is a concept preview. The game is not playable yet.' },
     descobrimentos: { pronto: true, titulo: 'Concept preview', nota: 'This video is a concept preview. The game is not playable yet.' }
   };
   var tr = TRAILERS[page], abre = document.querySelector(tr && tr.em || 'section.titulo');

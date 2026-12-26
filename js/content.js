@@ -28,6 +28,13 @@ window.HOC = {
   /* ---- News (newest first; the home page shows the first 3) ------------ */
   news: [
     {
+      date: '2026-12', link: 'diu.html#trailer',
+      tag: { en: 'Battle of Diu · Discoveries', pt: 'Batalha de Diu · Descobrimentos' },
+      title: { en: 'Two adventures at sea', pt: 'Duas aventuras no mar' },
+      text: { en: 'Concept previews of Battle of Diu and Discoveries. There is no gameplay yet.', pt: 'Antevisões de conceito da Batalha de Diu e dos Descobrimentos. Ainda não há jogo para mostrar.' },
+      image: 'img/titles/previa-diu-cena.webp'
+    },
+    {
       date: '2026-12', link: 'hoc2.html#trailer',
       tag: { en: 'Hero of Cultures II', pt: 'Hero of Cultures II' },
       title: { en: 'Battles on land and at sea', pt: 'Batalhas em terra e no mar' },
