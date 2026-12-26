@@ -1,7 +1,7 @@
 /* Cabeçalho, rodapé, listas e língua das páginas Hero of Cultures.
    O HTML está em inglês; as traduções estão em js/titles-pt.js, com o texto inglês como chave. */
-/* NOME DO JOGO 2D: muda só aqui (numeração romana, como na capa do Hero of Cultures II). As letras desenhadas na capa são uma imagem à parte. */
-var NOME_2D = 'Hero of Cultures\u00a0I';
+/* NOME DO JOGO 2D: muda só aqui (mudar também hoc.html, titles-pt.js, a capa e tech-tree). As letras desenhadas na capa são uma imagem à parte. */
+var NOME_2D = 'HoC\u00a0Mobile';
 
 (function () {
   var C = window.HOC, page = document.body.dataset.page;
@@ -12,7 +12,7 @@ var NOME_2D = 'Hero of Cultures\u00a0I';
   var t = function (f) { return f == null ? '' : typeof f === 'string' ? f : f[lingua] || f.en; };
   var $ = function (id) { return document.getElementById(id); };
   var T = window.TITULOS = [
-    { id: 'hoc', href: 'hoc.html', curto: 'HoC I', nome: NOME_2D, capa: 'img/titles/capa-hoc1-en.webp', grupo: 'Strategy', linha: 'Quick battles in 2D.', estado: 'In development' },
+    { id: 'hoc', href: 'hoc.html', curto: NOME_2D, nome: NOME_2D, capa: 'img/titles/capa-hoc-mobile.webp', grupo: 'Strategy', linha: 'Quick battles in 2D.', estado: 'In development' },
     { id: 'hoc2', href: 'hoc2.html', curto: 'HoC II', nome: 'Hero of Cultures\u00a0II', capa: 'img/cover.webp', grupo: 'Strategy', linha: 'Real-time strategy on PC.', estado: 'Early Access · 2027' },
     { id: 'spartakos', href: 'spartakos.html', curto: 'Spartakos', nome: 'Spartakos', capa: 'img/titles/capa-spartakos.webp', grupo: 'Adventure', linha: 'From the arena to freedom.', estado: 'In development' },
     { id: 'diu', href: 'diu.html', curto: 'Battle of Diu', nome: 'Battle of Diu', capa: 'img/titles/capa-diu-en.webp', grupo: 'Adventure', linha: 'The naval battle of 1509.', estado: 'Coming later' },
