@@ -161,6 +161,8 @@ window.TEXTOS_PT = {
  "Fire straight up": "Dispara para o céu",
  "Touch buttons for every attack, shield and dash.": "Botões de toque para cada ataque, o escudo e o impulso.",
  "Spartakos trains with sword and shield in the ludus": "Spartakos treina com espada e escudo no ludus",
+ "The end of the duel": "O fim do duelo",
+ "The whole ludus is watching.": "Todo o ludus está a ver.",
  "Hero of Cultures II trailer": "Trailer do Hero of Cultures II",
  "Isometric or from above, with the look you like best.": "Vista isométrica ou de cima, com o aspeto de que mais gostas.",
  "Up close": "De perto",
