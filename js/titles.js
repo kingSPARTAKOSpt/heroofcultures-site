@@ -13,7 +13,7 @@ var NOME_2D = 'Hero of Cultures';
   var $ = function (id) { return document.getElementById(id); };
   var T = window.TITULOS = [
     { id: 'hoc', href: 'hoc.html', curto: NOME_2D, nome: NOME_2D, capa: 'img/titles/capa-hoc-en.webp', grupo: 'Strategy', linha: 'Quick battles in 2D.', estado: 'In development' },
-    { id: 'hoc2', href: 'hoc2.html', curto: 'HoC II', nome: 'Hero of Cultures\u00a0II', capa: 'img/cover.webp', grupo: 'Strategy', linha: 'Real-time strategy on PC.', estado: 'Early Access · Free demo' },
+    { id: 'hoc2', href: 'hoc2.html', curto: 'HoC II', nome: 'Hero of Cultures\u00a0II', capa: 'img/cover.webp', grupo: 'Strategy', linha: 'Real-time strategy on PC.', estado: 'Early Access · 2027' },
     { id: 'spartakos', href: 'spartakos.html', curto: 'Spartakos', nome: 'Spartakos', capa: 'img/titles/capa-spartakos.webp', grupo: 'Adventure', linha: 'From the arena to freedom.', estado: 'In development' },
     { id: 'diu', href: 'diu.html', curto: 'Battle of Diu', nome: 'Battle of Diu', capa: 'img/titles/capa-diu-en.webp', grupo: 'Adventure', linha: 'The naval battle of 1509.', estado: 'Coming later' },
     { id: 'descobrimentos', href: 'discoveries.html', curto: 'Discoveries', nome: 'Discoveries', capa: 'img/titles/capa-descobrimentos-en.webp', grupo: 'Adventure', linha: 'Beyond the known world.', estado: 'Coming later' }

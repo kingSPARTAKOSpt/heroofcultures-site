@@ -8,7 +8,7 @@ window.HOC = {
   /* ---- Links ---------------------------------------------------------- */
   links: {
     // Epic Games Store page (works once the product is live on the store).
-    epicStore: 'https://store.epicgames.com/p/hoc-be3b3d',
+    epicStore: 'https://store.epicgames.com/p/hero-of-cultures-be3b3d',
     discord: 'https://discord.gg/EJ8BTv39P',
     googlePlay: '',   // Android: coming soon
     itch: ''
@@ -30,10 +30,10 @@ window.HOC = {
     {
       date: '2026-10',
       tag: { en: 'Hero of Cultures II', pt: 'Hero of Cultures II' },
-      title: { en: 'Free demo and crossplatform on the way', pt: 'Demo grátis e crossplatform a caminho' },
+      title: { en: 'Coming to the Epic Games Store in 2027', pt: 'Na Epic Games Store em 2027' },
       text: {
-        en: 'Hero of Cultures II is coming to the Epic Games Store as a full game with a free demo. Matches between PC and Android are coming soon.',
-        pt: 'O Hero of Cultures II chega à Epic Games Store como jogo completo, com uma demo grátis. As partidas entre PC e Android vêm em breve.'
+        en: 'Hero of Cultures II arrives on the Epic Games Store in Early Access. Add it to your wishlist to follow it. Matches between PC and Android are coming soon.',
+        pt: 'O Hero of Cultures II chega à Epic Games Store em Early Access. Põe-no na lista de desejos para o seguires. As partidas entre PC e Android vêm em breve.'
       },
       image: 'img/shots/shot_03.webp'
     }
