@@ -275,3 +275,13 @@ html { scroll-padding-top: var(--topo); }
 .conceito p { margin: 10px 0 0; color: #a9adb9; font-size: .95rem; }
 .faixa--regra.faixa--mapa .conceito { order: 1; }
 @media (max-width: 760px) { .faixa--regra .conceito { order: 0; } }
+/* símbolos das lojas */
+.selos { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.selos li { display: flex; align-items: center; gap: 11px; padding: 9px 16px 9px 12px; border: 1px solid rgba(255,255,255,.18); border-radius: 6px; background: rgba(11,15,26,.72); }
+.selos svg { fill: #e9ebf1; flex: none; }
+.selos strong { display: block; font: 700 .98rem/1.25 var(--f-body); }
+.selos small { display: block; font-size: .85rem; line-height: 1.3; color: #b9bdc9; }
+.titulo__dentro .selos + .titulo__estado { margin-top: 16px; }
+@media (max-width: 760px) { .titulo__dentro .selos { display: grid; grid-template-columns: 1fr 1fr; text-align: left; } .selos li { padding: 9px 10px; gap: 9px; } .selos li:only-child { grid-column: 1 / -1; justify-self: center; } .selos strong { font-size: .9rem; } .selos small { font-size: .78rem; } }
+@media (min-width: 761px) { .selos:has(li:nth-child(4)) { display: grid; grid-template-columns: repeat(2, max-content); } }
+@media (max-width: 760px) { .selos li { padding: 9px 7px; gap: 7px; } .selos svg { width: 21px; height: 21px; } .selos strong { font-size: .86rem; } .selos small { font-size: .73rem; } #mobile .selos { display: grid; grid-template-columns: 1fr 1fr; } }

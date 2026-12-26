@@ -191,6 +191,8 @@ window.TEXTOS_PT = {
  "See how it works": "Vê como funciona",
  "Concept art: rivals outlined in red behind a broken wall": "Arte conceptual: silhuetas vermelhas de adversários atrás de uma parede partida",
  "Concept art: a radar on the wrist shows where the rivals are": "Arte conceptual: um radar no pulso mostra onde estão os adversários",
+ "Real-time strategy in 3D.": "Estratégia em tempo real, em 3D.",
+ "Steam, Google Play and Epic Games Store are trademarks of their owners.": "Steam, Google Play e Epic Games Store são marcas dos respetivos donos.",
  "Hero of Cultures II trailer": "Trailer do Hero of Cultures II",
  "Isometric or from above, with the look you like best.": "Vista isométrica ou de cima, com o aspeto de que mais gostas.",
  "Up close": "De perto",
