@@ -2,7 +2,9 @@
 window.TEXTOS_PT = {
  "Command armies.": "Comanda exércitos.",
  "Shape history.": "Muda a história.",
- "One brand, many games: strategy, adventure and competition.": "Uma marca, vários jogos: estratégia, aventura e competição.",
+ "Become the hero": "Torna-te o herói",
+ "of every culture.": "de cada cultura.",
+ "The hero is you. Lead different peoples and live different ages, from great battles to third-person adventures.": "O herói és tu. Lidera povos diferentes e vive várias épocas, das grandes batalhas às aventuras na terceira pessoa.",
  "News": "Novidades",
  "Other games from PraeliaLab": "Outros jogos da PraeliaLab",
  "Other games": "Outros jogos",
