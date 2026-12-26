@@ -80,6 +80,16 @@ var NOME_2D = 'HoC\u00a0Mobile';
       f.querySelector('img').src = b.querySelector('img').src; f.querySelector('strong').textContent = b.dataset.t; f.querySelector('span').textContent = b.dataset.d;
     }; });
   });
+  /* Trailers que ainda não chegaram. Pôr video/<página>-trailer.mp4 e .jpg e mudar pronto para true; até lá não aparece nada. */
+  var TRAILERS = {
+    spartakos: { pronto: false, titulo: 'Watch the trailer', nota: 'Recorded in the version in development.' },
+    target: { pronto: false, titulo: 'Watch the trailer', nota: 'Recorded in the version in development.' },
+    diu: { pronto: false, titulo: 'Concept preview', nota: 'This video is a concept preview. The game is not playable yet.' },
+    discoveries: { pronto: false, titulo: 'Concept preview', nota: 'This video is a concept preview. The game is not playable yet.' }
+  };
+  var tr = TRAILERS[page], abre = document.querySelector('section.titulo');
+  if (tr && tr.pronto && abre) abre.insertAdjacentHTML('afterend', '<section class="bloco" id="trailer"><h2>' + tr.titulo + '</h2><video class="filme" controls playsinline preload="none" width="1280" height="720" poster="' + R + 'video/' + page + '-trailer.jpg" src="' + R + 'video/' + page + '-trailer.mp4" aria-label="' + tr.titulo + '"></video><p class="nota">' + tr.nota + '</p></section>');
+
   /* traduz todos os textos da página que estejam no dicionário */
   if (lingua === 'pt') {
     var P = window.TEXTOS_PT || {}, w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
