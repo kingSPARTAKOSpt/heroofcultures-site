@@ -220,6 +220,7 @@ window.ARVORE = {
     titulo:    { pt: 'Árvore de tecnologias', en: 'Technology tree' },
     tema:      { pt: 'Tema', en: 'Theme' },
     semTema:   { pt: 'Ainda não tem desenho neste tema. Vês o desenho normal.', en: 'No picture in this theme yet. You see the normal drawing.' },
+    semImg3D:  { pt: 'Ainda sem imagem do jogo.', en: 'No picture from the game yet.' },
     semTemaEd: { pt: 'Os edifícios ainda não têm desenho neste tema.', en: 'Buildings have no picture in this theme yet.' },
     rascunho:  { pt: 'Em desenvolvimento', en: 'In development' },
     aviso:     { pt: 'As culturas, as datas, as unidades, os edifícios e a economia são propostas. Podem mudar e ainda não estão todos no jogo.', en: 'Cultures, dates, units, buildings and the economy are proposals. They may change and are not all in the game yet.' },

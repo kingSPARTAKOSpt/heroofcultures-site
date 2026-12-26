@@ -184,3 +184,5 @@
 .mapa.so-de-cima .ficha { grid-template-columns: 250px minmax(0, 1fr); }
 .mapa.tema-soldados .q img { left: -11px; top: -11px; width: 72px; }
 @media (max-width: 760px) { .mapa .temas button { flex: 1 1 40%; font-size: .94rem; line-height: 1.1; text-align: left; } .mapa .temas > span { width: 100%; } .mapa.so-de-cima .ficha { grid-template-columns: 150px minmax(0, 1fr); } }
+.mapa .temas[hidden] { display: none; }
+.mapa.tema-jogo3d .q img { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }

@@ -4,6 +4,12 @@
   var lang = /^(pt|br)/i.test(guardar('hoc-lang') || navigator.language) ? 'pt' : 'en';   /* a língua escolhe-se no cabeçalho do site */
   /* o mesmo conteúdo serve os dois jogos: ?jogo=hoc2 muda os temas e a vista */
   var JOGO = document.body.dataset.page, TEMAS = A.temas[JOGO], F = window.TEMAS_IMG;
+  /* HoC II com as imagens do próprio jogo (temas.js) */
+  var D3 = JOGO === 'hoc2' && (IMG_HOC2.pronto || /[?&]previa=1/.test(location.search)) ? IMG_HOC2 : null;
+  if (D3) TEMAS = [{ id: 'jogo3d', nome: { pt: 'Imagens do jogo', en: 'Game pictures' }, img: '' }];
+  var tem3D = function (f) { return D3.tem.indexOf(f) >= 0; };
+  var SINAL = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M32 12l17 6v13c0 11-7 18-17 23-10-5-17-12-17-23V18z" fill="none" stroke="#6b5338" stroke-width="3" stroke-dasharray="5 4"/></svg>');
+  var img3D = function (f) { return tem3D(f) ? 'img/hoc2/' + f + '.webp' : SINAL; };
   var tema = guardar('hoc-tema-' + JOGO); if (!TEMAS.some(function (x) { return x.id === tema; })) tema = TEMAS[0].id;
   /* escolha actual: unidade, forma do grupo e o que a ficha explica (unidade, forma, especial ou habilidade) */
   var olhar = JOGO === 'hoc2' ? 'cima' : 'lado';   /* vista do jogo: 'cima' ou 'lado' (isométrica) */
@@ -31,11 +37,11 @@
     return cultura == null && ano == null || vivas().some(function (c) { return c.unidades.indexOf(u) >= 0 && (!c.especiais || !c.especiais[u] || c.especiais[u].indexOf(e) >= 0); });
   }
   /* desenho no tema escolhido; onde o tema ainda não tem, fica o desenho normal */
-  function temDesenho(u) { return tema === 'desenhado' || tema === 'mapa' || !!F[tema][u.id]; }
+  function temDesenho(u) { return D3 ? tem3D(u.id) : tema === 'desenhado' || tema === 'mapa' || !!F[tema][u.id]; }
   function base(f) { return tema === 'mapa' ? 'img/tema/mapa/' + f + '.webp' : 'img/' + f + '.png'; }
-  function imgUn(u, o) { return F[tema] && F[tema][u.id] ? 'img/tema/' + tema + '/' + u.id + '_' + o + '.' + F[tema][u.id] : base(u.id + '_' + o + '_' + sufixo(u)); }
+  function imgUn(u, o) { return D3 ? img3D(u.id) : F[tema] && F[tema][u.id] ? 'img/tema/' + tema + '/' + u.id + '_' + o + '.' + F[tema][u.id] : base(u.id + '_' + o + '_' + sufixo(u)); }
   function nome(u) { var c = aCultura(); return t(c && c.nomes && c.nomes[u.id] || u.nome); }
-  var imgEd = function (e, c, o) { return base(((o || olhar) === 'cima' ? 'edc_' : 'ed_') + e.id + '_' + c.casas); };
+  var imgEd = function (e, c, o) { return D3 ? img3D('ed_' + e.id) : base(((o || olhar) === 'cima' ? 'edc_' : 'ed_') + e.id + '_' + c.casas); };
 
   /* linha do tempo: uma barra por cultura e um cursor para escolher a data */
   var T = A.tempo, pos = function (a) { return ((a - T.de) / (T.ate - T.de) * 100).toFixed(2) + '%'; };
@@ -78,7 +84,7 @@
       '<section><h2>' + ui('melhorias') + '</h2><p>' + ui('niveis') + '</p><ul class="recs">' + A.melhorias.map(function (m) { return '<li><b>' + t(m.nome) + '</b> ' + t(m.efeito) + ' ' + preco(m.custo) + '</li>'; }).join('') + '</ul></section>' +
       '<section class="eco__eras"><h2>' + ui('eras') + '</h2><p>' + ui('erasTxt') + '</p><ol>' + A.eras.map(function (e, i) {
         return '<li><h3>' + ROM[i + 1] + '. ' + t(e.nome) + ' ' + (e.custo ? preco(e.custo) : '<small>' + ui('inicio') + '</small>') + '</h3><div class="minis">' +
-          A.edificios.filter(function (x) { return x.era === i + 1; }).map(function (x) { return '<span><img src="' + base('ed_' + x.id + '_romanos') + '" alt="">' + t(x.nome) + '</span>'; }).join('') + '</div><div class="minis minis--un">' +
+          A.edificios.filter(function (x) { return x.era === i + 1; }).map(function (x) { return '<span><img src="' + imgEd(x, { casas: 'romanos' }, 'lado') + '" alt="">' + t(x.nome) + '</span>'; }).join('') + '</div><div class="minis minis--un">' +
           todas.filter(function (u) { return A.precos[u.id] && A.precos[u.id].era === i + 1; }).map(function (u) { return '<span><img src="' + imgUn(u, olhar) + '" alt="">' + t(u.nome) + '</span>'; }).join('') + '</div></li>';
       }).join('') + '</ol></section></div>';
   }
@@ -158,7 +164,7 @@
       var h = '<ellipse cx="300" cy="210" rx="288" ry="198" fill="' + (tema === 'guerra' ? '#22303a' : un.navio ? '#8fb7bd' : '#c3bd79') + '"/><g class="tudo">';
       for (var i = 0; i < (un.soldado ? 10 : 1); i++) h += '<g><image href="' + img + '" x="' + -S / 2 + '" y="' + -S / 2 + '" width="' + S + '" height="' + S + '"/></g>';
       h += '<g class="tectos" style="opacity:0">';
-      if (un.especiais.indexOf('tartaruga') >= 0 && tema !== 'geo' && tema !== 'guerra') lugares('tartaruga').forEach(function (p) {
+      if (un.especiais.indexOf('tartaruga') >= 0 && !D3 && tema !== 'geo' && tema !== 'guerra') lugares('tartaruga').forEach(function (p) {
         h += '<g transform="translate(' + p[0] * S + ' ' + p[1] * S + ')"><rect x="-18" y="-20" width="36" height="40" rx="5" fill="#b8301f" stroke="#2f1c10" stroke-width="3"/><path d="M0-17V17M-15 0H15" stroke="#dba63a" stroke-width="2.5"/><circle r="5.5" fill="#dba63a" stroke="#2f1c10" stroke-width="2"/></g>';
       });
       svg.innerHTML = h + '</g></g>'; desenhado = quem;
@@ -171,7 +177,7 @@
     svg.querySelector('.tudo').style.transform = 'translate(300px,210px) scale(' + k + ')';
     /* tartaruga isométrica: a primeira fila com o escudo à frente, as outras com ele por cima da cabeça */
     var tecto = iso && un.soldado && (A.especiais[forma] || {}).tecto;
-    L.forEach(function (p, i) { g[i].firstChild.setAttribute('href', tecto && p[4] > 3 ? (F[tema] ? 'img/tema/' + tema + '/legionario_tecto.webp' : base(tecto)) : img); });
+    L.forEach(function (p, i) { g[i].firstChild.setAttribute('href', tecto && !D3 && p[4] > 3 ? (F[tema] ? 'img/tema/' + tema + '/legionario_tecto.webp' : base(tecto)) : img); });
     L.forEach(function (p, i) { g[i].style.transform = 'translate(' + p[0] * S + 'px,' + p[1] * S + 'px) rotate(' + p[2] + 'deg) scale(' + (p[3] || 1) + ',1)'; });
     svg.querySelector('.tectos').style.opacity = forma === 'tartaruga' && !iso ? 1 : 0;
     svg.setAttribute('aria-label', nome(un) + (un.soldado ? ': ' + t(formaDe(forma).nome) : ''));
@@ -188,12 +194,12 @@
   function fichaEdificio() {
     var c = A.culturas.filter(function (x) { return x.id === edCult; })[0];
     $('edGrande').src = imgEd(ed, c); $('edGrande').className = olhar; duas(function (o) { return imgEd(ed, c, o); });
-    $('fichaTxt').innerHTML = '<h2>' + t(ed.nome) + '</h2><h3>' + t(c.nome) + '</h3><p>' + t(ed.faz) + '</p><p class="prop"><strong>' + ui('proposta') + '</strong> ' + (ed.custo ? preco(ed.custo) : ui('jaTens')) + ' · ' + ui('era') + ' ' + ROM[ed.era] + '</p>' + (tema === 'desenhado' || tema === 'mapa' ? '' : '<p class="prop">' + ui('semTemaEd') + '</p>') + feitas(c) + '<p class="outras__t">' + ui('edOutras') + '</p><div class="outras">' +
+    $('fichaTxt').innerHTML = '<h2>' + t(ed.nome) + '</h2><h3>' + t(c.nome) + '</h3><p>' + t(ed.faz) + '</p><p class="prop"><strong>' + ui('proposta') + '</strong> ' + (ed.custo ? preco(ed.custo) : ui('jaTens')) + ' · ' + ui('era') + ' ' + ROM[ed.era] + '</p>' + (tema === 'desenhado' || tema === 'mapa' || D3 && tem3D('ed_' + ed.id) ? '' : '<p class="prop">' + ui(D3 ? 'semImg3D' : 'semTemaEd') + '</p>') + feitas(c) + '<p class="outras__t">' + ui('edOutras') + '</p><div class="outras">' +
       A.culturas.filter(function (x) { return x !== c; }).map(function (x) { return '<button type="button" data-b="' + ed.id + '" data-bc="' + x.id + '"><img src="' + imgEd(ed, x) + '" alt=""><span>' + t(x.nome) + '</span></button>'; }).join('') + '</div>';
   }
   function desenharFicha() {
     var h = '<h2>' + nome(un).replace(/\u00ad/g, '') + '</h2>' + linhaPreco(un), e = A.especiais[forma];
-    if (!temDesenho(un)) h += '<p class="prop"><strong>' + ui('proposta') + '</strong> ' + ui('semTema') + '</p>';
+    if (!temDesenho(un)) h += '<p class="prop"><strong>' + ui(D3 ? 'navioEst' : 'proposta') + '</strong> ' + ui(D3 ? 'semImg3D' : 'semTema') + '</p>';
     if (un.navio) h += '<p class="prop"><strong>' + ui('navioEst') + '</strong></p>';
     if (!tem(un.id) && un.navio && aCultura() && !A.culturas.some(function (c) { return c === aCultura() && c.unidades.some(function (i) { return U[i].navio; }); })) h += '<p class="nao-tem">' + ui('semNavio') + '</p>';
     else if (!tem(un.id)) h += '<p class="nao-tem">' + ui(ano == null ? 'naoTem' : 'naoTemAno') + '</p>';
@@ -238,7 +244,8 @@
     document.documentElement.lang = lang === 'pt' ? 'pt-PT' : 'en';
     document.querySelectorAll('[data-ui]').forEach(function (e) { e.textContent = ui(e.dataset.ui); });
     $('arvore').setAttribute('aria-label', ui('titulo')); $('culturas').setAttribute('aria-label', ui('cultura'));
-    $('temas').innerHTML = '<span>' + ui('tema') + '</span>' + TEMAS.map(function (x) { return '<button type="button" data-t="' + x.id + '"><img src="' + x.img + '" alt="">' + t(x.nome) + '</button>'; }).join('');
+    $('temas').hidden = TEMAS.length < 2;
+    $('temas').innerHTML = '<span>' + ui('tema') + '</span>' + TEMAS.map(function (x) { return '<button type="button" data-t="' + x.id + '">' + (x.img ? '<img src="' + x.img + '" alt="">' : '') + t(x.nome) + '</button>'; }).join('');
     vestir(); desenharCulturas(); desenharArvore(); ficha();
   }
   function vestir() { document.querySelector('.mapa').className = 'mapa tema-' + tema + (JOGO === 'hoc2' ? ' so-de-cima' : ''); }
