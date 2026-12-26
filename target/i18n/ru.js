@@ -33,7 +33,7 @@ window.HOC_L.ru = {
   "map.lead": "Работа в процессе прямо из редактора: зоны, маршруты и город, который обретает форму.",
   "play.kicker": "Вступай в",
   "play.word": "бой",
-  "play.lead": "Target выходит в Early Access на PC (itch.io) бесплатно. Android и консоли — позже.",
+  "play.lead": "Hero of Cultures TARGET выходит в Early Access на PC (itch.io) бесплатно. Android и консоли — позже.",
   "play.soon": "itch.io - скоро",
   "play.discord": "Заходи в наш Discord",
   "play.note": "Windows 64-bit. Изображения на этой странице — концепт-арт, а не скриншоты из игры.",

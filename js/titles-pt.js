@@ -2,7 +2,7 @@
 window.TEXTOS_PT = {
  "Command armies.": "Comanda exércitos.",
  "Shape history.": "Muda a história.",
- "One brand, many games: 2D strategy, real time and adventure.": "Uma marca, vários jogos: estratégia em 2D, tempo real e aventura.",
+ "One brand, many games: strategy, adventure and competition.": "Uma marca, vários jogos: estratégia, aventura e competição.",
  "News": "Novidades",
  "Other games from PraeliaLab": "Outros jogos da PraeliaLab",
  "Other games": "Outros jogos",
@@ -10,6 +10,9 @@ window.TEXTOS_PT = {
  "More Hero of Cultures": "Mais Hero of Cultures",
  "Strategy": "Estratégia",
  "Adventure": "Aventura",
+ "Competition": "Competição",
+ "Battle royale for 100 players.": "Battle royale para 100 jogadores.",
+ "Early Access": "Early Access",
  "Quick battles in 2D.": "Batalhas rápidas em 2D.",
  "Real-time strategy on PC.": "Estratégia em tempo real, no PC.",
  "From the arena to freedom.": "Da arena à liberdade.",

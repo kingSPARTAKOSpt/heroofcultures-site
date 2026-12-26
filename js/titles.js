@@ -16,17 +16,20 @@ var NOME_2D = 'HoC\u00a0Mobile';
     { id: 'hoc2', href: 'hoc2.html', curto: 'HoC II', nome: 'Hero of Cultures\u00a0II', capa: 'img/cover.webp', grupo: 'Strategy', linha: 'Real-time strategy on PC.', estado: 'Early Access · 2027' },
     { id: 'spartakos', href: 'spartakos.html', curto: 'Spartakos', nome: 'Spartakos', capa: 'img/titles/capa-spartakos.webp', grupo: 'Adventure', linha: 'From the arena to freedom.', estado: 'In development' },
     { id: 'diu', href: 'diu.html', curto: 'Battle of Diu', nome: 'Battle of Diu', capa: 'img/titles/capa-diu-en.webp', grupo: 'Adventure', linha: 'The naval battle of 1509.', estado: 'Coming later' },
-    { id: 'descobrimentos', href: 'discoveries.html', curto: 'Discoveries', nome: 'Discoveries', capa: 'img/titles/capa-descobrimentos-en.webp', grupo: 'Adventure', linha: 'Beyond the known world.', estado: 'Coming later' }
+    { id: 'descobrimentos', href: 'discoveries.html', curto: 'Discoveries', nome: 'Discoveries', capa: 'img/titles/capa-descobrimentos-en.webp', grupo: 'Adventure', linha: 'Beyond the known world.', estado: 'Coming later' },
+    { id: 'target', href: 'target/', curto: '<span class="hoc-target"><b>TARGET</b></span>', nome: '<span class="hoc-target"><i>Hero of Cultures</i> <b>TARGET</b></span>', capa: 'img/titles/capa-target.webp', grupo: 'Competition', linha: 'Battle royale for 100 players.', estado: 'Early Access' }
   ];
-  var ARTE = { 'Target': 'target/img/keyart.webp', 'Stickman Ultimate': 'stickman/img/feature.webp' };   /* imagens da fila de outros jogos */
+  /* bolinha entre grupos (estratégia, aventura, competição); só decoração */
+  var bola = function (x, i, l) { return i && l[i - 1].grupo !== x.grupo ? '<i class="bolinha" aria-hidden="true"></i>' : ''; };
+  var ARTE = { 'Stickman Ultimate': 'stickman/img/feature.webp' };   /* imagens da fila de outros jogos */
   var item = function (h, i, n, s, c) { return '<a class="' + (c || '') + '" href="' + h + '"><img src="' + i + '" alt="" width="96" height="54"><span><strong>' + n + '</strong><small>' + s + '</small></span></a>'; };
   document.querySelectorAll('[data-nome2d]').forEach(function (e) { e.textContent = NOME_2D; });
   $('topo').outerHTML = '<header class="topo"><a class="topo__marca" href="index.html"' + (page === 'home' ? ' aria-current="page"' : '') + '><img src="img/logo.webp" alt="Hero of Cultures: home" width="36" height="37"></a>' +
-    '<nav class="topo__titulos" aria-label="Hero of Cultures titles">' + T.map(function (x) { return '<a href="' + x.href + '"' + (x.id === page ? ' aria-current="page"' : '') + '>' + x.curto + '</a>'; }).join('') + '</nav>' +
+    '<nav class="topo__titulos" aria-label="Hero of Cultures titles">' + T.map(function (x, i) { return bola(x, i, T) + '<a href="' + x.href + '"' + (x.id === page ? ' aria-current="page"' : '') + '>' + x.curto + '</a>'; }).join('') + '</nav>' +
     '<nav class="topo__links" aria-label="More"><a class="topo__nov" href="index.html#news">News</a><details class="outros"><summary><span class="so-pc">Other games</span><span class="so-tel">Games</span></summary><div class="outros__lista">' +
-    T.map(function (x) { return item(x.href, x.capa, x.nome, x.estado, 'so-tel'); }).join('') +
+    T.map(function (x, i) { return bola(x, i, T).replace('bolinha', 'bolinha so-tel') + item(x.href, x.capa, x.nome, x.estado, 'so-tel'); }).join('') +
     C.moreGames.map(function (g) { return item(g.link, g.image, g.title, t(g.genre)); }).join('') + '</div></details><a class="topo__discord" data-discord>Discord</a><select class="topo__lingua" id="lingua" aria-label="Language"><option value="en">EN</option><option value="pt">PT</option></select></nav></header>';
-  if ($('jogos')) $('jogos').innerHTML = ['Strategy', 'Adventure'].map(function (g) {
+  if ($('jogos')) $('jogos').innerHTML = ['Strategy', 'Adventure', 'Competition'].map(function (g) {
     var l = T.filter(function (x) { return x.grupo === g; });
     return '<section class="grupo" style="--n:' + l.length + '"><h2>' + g + '</h2><div class="grupo__lista">' + l.map(function (x) {
       return '<a class="jogo" data-id="' + x.id + '" href="' + x.href + '"><img class="jogo__capa" src="' + x.capa + '" alt="" width="600" height="800"><span class="jogo__txt"><strong>' + x.nome + '</strong><span>' + x.linha + '</span><small>' + x.estado + '</small><b class="btn ' + (x.id === 'hoc2' ? 'btn--gold' : 'btn--outline') + '">See the game</b></span></a>';

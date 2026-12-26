@@ -34,7 +34,7 @@ window.HOC = {
       image: '../img/hero-keyart.webp'
     },
     {
-      title: 'Target',
+      title: 'Hero of Cultures TARGET',
       genre: { en: 'Battle royale', pt: 'Battle royale' },
       platforms: 'PC',
       status: { en: 'Early Access', pt: 'Early Access' },

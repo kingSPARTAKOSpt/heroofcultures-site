@@ -110,7 +110,7 @@ p:last-child { margin-bottom: 0; }
   .nav--open .nav__burger span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 }
 @media (max-width: 420px) {
-  .nav__brand span { display: none; }
+  .nav__brand span, .nav__brand .hoc-target i { display: none; }
   .nav__actions .btn--sm { padding: .7em .9em; }
 }
 
@@ -353,7 +353,7 @@ html.no-scroll { overflow: hidden; }
 html { scroll-padding-top: calc(var(--nav-h) + var(--games-h)); }
 .gamesbar {
   position: fixed; inset: 0 0 auto; z-index: 60; height: calc(var(--games-h) - var(--note-h));
-  display: flex; align-items: center; justify-content: center; gap: 14px;
+  display: flex; align-items: center; justify-content: safe center; gap: 14px;
   padding: 0 12px; background: rgba(5, 6, 10, .97); border-bottom: 1px solid rgba(255, 255, 255, .08);
   overflow-x: auto; scrollbar-width: none; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
@@ -484,3 +484,19 @@ select.lang { appearance: none; -webkit-appearance: none; background: transparen
   background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
   background-position: calc(100% - 11px) 50%, calc(100% - 7px) 50%; background-size: 4px 4px; background-repeat: no-repeat; }
 select.lang option { color: #111; background: #fff; }
+
+/* ---- Marca Hero of Cultures TARGET: texto a sério, TARGET num retângulo vermelho.
+   Uso: <span class="hoc-target"><i>Hero of Cultures</i> <b>TARGET</b></span> ---- */
+.hoc-target i { font: 700 1em/1.2 'Cinzel', Georgia, serif; letter-spacing: normal; text-transform: none; color: inherit; }
+.hoc-target b {
+  display: inline-block; border: max(2px, .1em) solid #e6261a; padding: .1em .36em .12em .42em; vertical-align: middle;
+  font: 700 1em/1 'Oswald', 'Arial Narrow', sans-serif; letter-spacing: .1em; text-transform: none; color: #fff; background: #0a0a0c; white-space: nowrap;
+}
+.hoc-target--pilha i { display: block; margin-bottom: 5px; font-size: .8em; }
+.hoc-target--pilha b { align-self: flex-start; }
+.hoc-target--grande { margin: 0 0 18px; line-height: 1; text-align: center; }
+.hoc-target--grande i { display: block; font-size: clamp(1.4rem, 3.4vw, 2.3rem); margin-bottom: 14px; text-shadow: 0 2px 14px #000; }
+.hoc-target--grande b { font-size: clamp(3.2rem, 9.5vw, 6.4rem); box-shadow: 0 14px 44px #000a; }
+.hoc-target--rodape { font-size: 1.15rem; margin: 0; }
+@media (max-width: 1400px) { .gamesbar__studio { display: none; } }
+@media (min-width: 721px) { .gamecard .hoc-target i { margin-bottom: 3px; font-size: .74em; } .gamecard .hoc-target b { font-size: .84em; margin-bottom: 3px; } }

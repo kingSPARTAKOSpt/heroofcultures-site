@@ -73,18 +73,6 @@ window.HOC = {
       },
       link: 'stickman/',
       image: 'stickman/img/feature.webp'
-    },
-    {
-      title: 'Target',
-      genre: { en: 'Battle royale', pt: 'Battle royale' },
-      platforms: 'PC · mobile and consoles later',
-      status: { en: 'Early Access', pt: 'Early Access' },
-      text: {
-        en: '100-player first-person battle royale with shields and swords. Peek in third person. Get marked. Become the target.',
-        pt: 'Battle royale na primeira pessoa para 100 jogadores, com escudos e espadas. Espreita na terceira pessoa. Fica marcado. Torna-te o alvo.'
-      },
-      link: 'target/',
-      image: 'target/img/keyart.webp'
     }
   ],
 

@@ -28,7 +28,7 @@ window.HOC_PT = {
   'more.word': 'Mais jogos',
   'play.kicker': 'Entra no',
   'play.word': 'Campo de batalha',
-  'play.lead': 'Target chega em Early Access ao PC (itch.io), grátis. Android e consolas mais tarde.',
+  'play.lead': 'Hero of Cultures TARGET chega em Early Access ao PC (itch.io), grátis. Android e consolas mais tarde.',
   'play.discord': 'Entra no nosso Discord',
   'play.soon': 'itch.io - em breve',
   'play.note': 'Windows 64-bit. A arte desta página é arte conceptual, não são capturas do jogo.',
