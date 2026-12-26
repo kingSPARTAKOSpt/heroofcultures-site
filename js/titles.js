@@ -23,7 +23,7 @@ var NOME_2D = 'HoC\u00a0Mobile';
     { id: 'diu', href: 'diu.html', curto: 'Battle of Diu', nome: 'Battle of Diu', capa: 'img/titles/capa-diu-en.webp', grupo: 'Adventure', linha: 'The naval battle of 1509.', estado: 'Coming later' },
     { id: 'descobrimentos', href: 'discoveries.html', curto: 'Discoveries', nome: 'Discoveries', capa: 'img/titles/capa-descobrimentos-en.webp', grupo: 'Adventure', linha: 'Beyond the known world.', estado: 'Coming later' },
     { id: 'target', href: 'target/', curto: '<span class="hoc-target"><b>TARGET</b></span>', nome: '<span class="hoc-target"><i>Hero of Cultures</i> <b>TARGET</b></span>', capa: 'img/titles/capa-target.webp', grupo: 'Competition', linha: 'Battle royale for 100 players.', estado: 'Coming to Early Access' },
-    { id: 'targetmobile', href: 'target/#mobile', curto: '<span class="hoc-target"><b>TARGET</b></span>\u00a0Mobile', nome: '<span class="hoc-target"><i>Hero of Cultures</i> <b>TARGET</b></span> Mobile', capa: 'img/titles/capa-target-mobile.webp', grupo: 'Competition', linha: 'TARGET on Android.', estado: 'In development' }
+    { id: 'targetmobile', menu: '<svg viewBox="0 0 10 16" width="10" height="16" aria-hidden="true"><rect x=".75" y=".75" width="8.5" height="14.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 12.6h2" stroke="currentColor" stroke-width="1.3"/></svg>Mobile', dito: 'TARGET Mobile', href: 'target/#mobile', curto: '<span class="hoc-target"><b>TARGET</b></span>\u00a0Mobile', nome: '<span class="hoc-target"><i>Hero of Cultures</i> <b>TARGET</b></span> Mobile', capa: 'img/titles/capa-target-mobile.webp', grupo: 'Competition', linha: 'TARGET on Android.', estado: 'In development' }
   ];
   /* o Stickman não é um título Hero of Cultures: fica só no separador "Other games" */
   var OUTRO = { href: 'stickman/', nome: 'Stickman Ultimate', capa: 'stickman/img/feature.webp', estado: 'Fighting' };
@@ -34,9 +34,25 @@ var NOME_2D = 'HoC\u00a0Mobile';
   var item = function (h, i, n, s, c) { return '<a class="' + (c || '') + '" href="' + h + '"><img src="' + i + '" alt="" width="96" height="54"><span><strong>' + n + '</strong><small>' + s + '</small></span></a>'; };
   document.querySelectorAll('[data-nome2d]').forEach(function (e) { e.textContent = NOME_2D; });
   $('topo').outerHTML = '<header class="topo"><a class="topo__marca" href="' + R + 'index.html"' + (page === 'home' ? ' aria-current="page"' : '') + '><img src="' + R + 'img/logo.webp" alt="Hero of Cultures: home" width="36" height="37"></a>' +
-    '<nav class="topo__titulos" aria-label="Hero of Cultures titles">' + T.map(function (x, i) { return bola(x, i, T) + '<a href="' + x.href + '"' + (x.id === page ? ' aria-current="page"' : '') + '>' + x.curto + '</a>'; }).join('') + '</nav>' +
+    '<nav class="topo__titulos" aria-label="Hero of Cultures titles">' + T.map(function (x, i) { return bola(x, i, T) + '<a data-menu="' + x.id + '" href="' + x.href + '"' + (x.dito ? ' class="versao" aria-label="' + x.dito + '"' : '') + (x.id === page ? ' aria-current="page"' : '') + '>' + (x.menu || x.curto) + '</a>'; }).join('') + '</nav>' +
     '<nav class="topo__links" aria-label="More"><a class="topo__nov" href="' + R + 'index.html#news">News</a><details class="outros"><summary><span class="so-pc">Other games</span><span class="so-tel">Games</span></summary><div class="outros__lista">' +
     T.map(function (x, i) { return bola(x, i, T).replace('bolinha', 'bolinha so-tel') + item(x.href, x.capa, x.grupo === 'Competition' ? x.curto : x.nome, x.estado, 'so-tel'); }).join('') + '<i class="bolinha so-tel" aria-hidden="true"></i>' + item(OUTRO.href, OUTRO.capa, OUTRO.nome, OUTRO.estado) + item(R + 'eleven.html', 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3813240/246108f3642e9a0fd8ec41c685baa9fe74858b18/header_alt_assets_1.jpg', 'Eleven', 'By PlayIEC') + '</div></details><a class="topo__discord" data-discord>Discord</a><select class="topo__lingua" id="lingua" aria-label="Language">' + LINGUAS.map(function (l) { return '<option value="' + l + '">' + l.toUpperCase() + '</option>'; }).join('') + '</select></nav></header>' + (page === 'eleven' ? '' : '<p class="gamesnote" data-i18n="games.note">Solo-developed since 2021 — over 5 years of work.</p>')   /* o Eleven não é nosso */;
+  /* o menu e as listas entram depois de o browser saltar para a secção: acerta a posição no fim */
+  addEventListener('load', function () {
+    var a = location.hash.length > 1 && $(location.hash.slice(1));
+    if (a) a.scrollIntoView({ behavior: 'instant' });
+  });
+  /* TARGET Mobile é uma secção de target/: o traço segue o endereço, um só de cada vez */
+  if (page === 'target') {
+    var traco = function () {
+      var m = location.hash === '#mobile';
+      [['target', !m], ['targetmobile', m]].forEach(function (p) {
+        var a = document.querySelector('.topo__titulos [data-menu="' + p[0] + '"]');
+        if (p[1]) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      });
+    };
+    traco(); addEventListener('hashchange', traco);
+  }
   if ($('jogos')) $('jogos').innerHTML = ['Strategy', 'Adventure', 'Competition'].map(function (g) {
     var l = T.filter(function (x) { return x.grupo === g; });
     return '<section class="grupo" style="--n:' + l.length + '"><h2>' + g + '</h2><div class="grupo__lista">' + l.map(function (x) {
