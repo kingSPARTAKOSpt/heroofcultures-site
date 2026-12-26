@@ -146,7 +146,7 @@ window.TEXTOS_PT = {
  "Trailer": "Trailer",
  "Watch the trailer": "Vê o trailer",
  "HoC Mobile trailer": "Trailer do HoC Mobile",
- "One minute, recorded in the version in development. The culture tree in the video is an animation.": "Um minuto, gravado na versão em desenvolvimento. A árvore das culturas que aparece no vídeo é uma animação.",
+ "Hero of Cultures II trailer": "Trailer do Hero of Cultures II",
  "Isometric or from above, with the look you like best.": "Vista isométrica ou de cima, com o aspeto de que mais gostas.",
  "Up close": "De perto",
  "Groups of soldiers and the hero in the fight.": "Os grupos de soldados e o herói na luta.",
