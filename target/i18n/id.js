@@ -36,7 +36,7 @@ window.HOC_L.id = {
   "play.lead": "Hero of Cultures TARGET akan hadir dalam Early Access di PC (itch.io), gratis. Android dan konsol menyusul.",
   "play.soon": "itch.io - segera hadir",
   "play.discord": "Gabung Discord kami",
-  "play.note": "Windows 64-bit. Latar belakang dan gambar dinding adalah concept art. Gambar lainnya adalah tangkapan layar dari versi yang sedang dikembangkan.",
+  "play.note": "Windows 64-bit. Latar belakang adalah concept art. Gambar lainnya adalah tangkapan layar dari versi yang sedang dikembangkan.",
   "reqs.kicker": "Persyaratan",
   "reqs.word": "Sistem",
   "reqs.note": "Early Access: persyaratan dapat berubah seiring perkembangan game.",

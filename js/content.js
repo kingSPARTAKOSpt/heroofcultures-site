@@ -37,9 +37,9 @@ window.HOC = {
     {
       date: '2026-12', link: 'hoc2.html#filme',
       tag: { en: 'Hero of Cultures II', pt: 'Hero of Cultures II' },
-      title: { en: 'A new look, on land and at sea', pt: 'Um novo aspeto, em terra e no mar' },
-      text: { en: 'See the first art samples of the new soldiers, cities and ships.', pt: 'Vê as primeiras amostras dos novos soldados, cidades e navios.' },
-      image: 'img/titles/hoc2-quinquerremes.webp'
+      title: { en: 'First naval battles', pt: 'As primeiras batalhas navais' },
+      text: { en: 'See ships ram each other and fire their cannons in the version in development.', pt: 'Vê navios a abalroar e a disparar os canhões na versão em desenvolvimento.' },
+      image: 'img/titles/hoc2-real-abalroar.webp'
     },
     {
       date: '2026-10', link: 'hoc2.html',

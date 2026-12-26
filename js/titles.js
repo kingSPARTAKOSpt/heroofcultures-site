@@ -63,7 +63,7 @@ var NOME_2D = 'HoC\u00a0Mobile';
     document.querySelectorAll('[data-i18n]').forEach(function (e) { var x = D[e.dataset.i18n]; if (x) e.innerHTML = x; });
   };
   if (LINGUAS.length > 2 && lingua !== 'en' && lingua !== 'pt') {
-    var s = document.createElement('script'); s.src = 'i18n/' + lingua + '.js?v=20261226m'; s.onload = s.onerror = textos; document.head.appendChild(s);
+    var s = document.createElement('script'); s.src = 'i18n/' + lingua + '.js?v=20261226n'; s.onload = s.onerror = textos; document.head.appendChild(s);
     document.documentElement.lang = { br: 'pt-BR', tl: 'fil', zh: 'zh-CN' }[lingua] || lingua;
   } else textos();
   var ab = document.querySelector('.abertura');
