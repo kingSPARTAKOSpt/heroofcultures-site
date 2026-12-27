@@ -183,7 +183,7 @@ var NOME_2D = 'HoC\u00a0Mobile';
   var TRAILERS = {
     spartakos: { pronto: true, v: 4, soEn: true, titulo: 'Watch the trailer', nota: 'Recorded in the version in development.' },
     diu: { pronto: true, titulo: 'Concept preview', nota: 'This video is a concept preview. The game is not playable yet.' },
-    descobrimentos: { pronto: true, titulo: 'Concept preview', nota: 'This video is a concept preview. The game is not playable yet.' }
+    descobrimentos: { pronto: true, v: 3, titulo: 'Concept preview', nota: 'This video is a concept preview. The game is not playable yet.' }
   };
   var tr = TRAILERS[page], abre = document.querySelector(tr && tr.em || 'section.titulo');
   if (tr && tr.pronto && abre) abre.insertAdjacentHTML('afterend', '<section class="bloco" id="trailer"><h2>' + tr.titulo + '</h2><video class="filme"' + (tr.soEn ? ' data-so-en' : '') + ' controls playsinline preload="none" width="1280" height="720" poster="' + R + 'video/' + page + '-trailer-en.jpg?v=' + (tr.v || 2) + '" src="' + R + 'video/' + page + '-trailer-en.mp4?v=' + (tr.v || 2) + '" aria-label="' + tr.titulo + '"></video><p class="nota">' + tr.nota + '</p></section>');
