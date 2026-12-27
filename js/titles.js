@@ -5,6 +5,7 @@ var NOME_2D = 'HoC\u00a0Mobile';
 
 (function () {
   var C = window.HOC, page = document.body.dataset.page;
+  var PASTA = document.body.dataset.textos || '';   /* target-mobile/ usa os textos e as imagens de target/ */
   var R = document.body.dataset.raiz || '';   /* '../' nas páginas target/ e stickman/ */
   /* target/ e stickman/ têm mais línguas (i18n/<código>.js, textos com data-i18n); as outras páginas têm EN e PT */
   var LINGUAS = R && !document.body.dataset.linguas ? ['en', 'pt', 'br', 'es', 'fr', 'ru', 'tr', 'pl', 'id', 'vi', 'tl', 'hi', 'zh'] : ['en', 'pt'];
@@ -25,7 +26,7 @@ var NOME_2D = 'HoC\u00a0Mobile';
     { id: 'diu', href: 'diu.html', curto: 'Diu', nome: 'Battle of Diu', capa: 'img/titles/capa-diu-en.webp', grupo: 'Adventure', linha: 'The naval battle of 1509.', estado: 'Coming later' },
     { id: 'descobrimentos', href: 'discoveries.html', curto: 'Discoveries', nome: 'Discoveries', capa: 'img/titles/capa-descobrimentos-en.webp', grupo: 'Adventure', linha: 'Beyond the known world.', estado: 'Coming later' },
     { id: 'target', href: 'target/', curto: '<span class="hoc-target"><b>TARGET</b></span>', nome: '<span class="hoc-target"><i>Hero of Cultures</i> <b>TARGET</b></span>', capa: 'img/titles/capa-target.webp', grupo: 'Competition', linha: 'Battle royale for 100 players.', estado: 'Coming to Early Access' },
-    { id: 'targetmobile', menu: '<svg viewBox="0 0 10 16" width="10" height="16" aria-hidden="true"><rect x=".75" y=".75" width="8.5" height="14.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 12.6h2" stroke="currentColor" stroke-width="1.3"/></svg>Mobile', dito: 'TARGET Mobile', href: 'target/#mobile', curto: '<span class="hoc-target"><b>TARGET</b></span>\u00a0Mobile', nome: '<span class="hoc-target"><i>Hero of Cultures</i> <b>TARGET</b></span> Mobile', capa: 'img/titles/capa-target-mobile.webp', grupo: 'Competition', linha: 'Cross-platform: PC against phone.', estado: 'In development' }
+    { id: 'targetmobile', menu: '<svg viewBox="0 0 10 16" width="10" height="16" aria-hidden="true"><rect x=".75" y=".75" width="8.5" height="14.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 12.6h2" stroke="currentColor" stroke-width="1.3"/></svg>Mobile', dito: 'TARGET Mobile', href: 'target-mobile/', curto: '<span class="hoc-target"><b>TARGET</b></span>\u00a0Mobile', nome: '<span class="hoc-target"><i>Hero of Cultures</i> <b>TARGET</b></span> Mobile', capa: 'img/titles/capa-target-mobile.webp', grupo: 'Competition', linha: 'Cross-platform: PC against phone.', estado: 'In development' }
   ];
   /* o Stickman não é um título Hero of Cultures: fica só no separador "Other games" */
   var OUTRO = { href: 'stickman/', nome: 'Stickman Ultimate', capa: 'stickman/img/feature.webp', estado: 'Fighting' };
@@ -44,17 +45,6 @@ var NOME_2D = 'HoC\u00a0Mobile';
     var a = location.hash.length > 1 && $(location.hash.slice(1));
     if (a) a.scrollIntoView({ behavior: 'instant' });
   });
-  /* TARGET Mobile é uma secção de target/: o traço segue o endereço, um só de cada vez */
-  if (page === 'target') {
-    var traco = function () {
-      var m = location.hash === '#mobile';
-      [['target', !m], ['targetmobile', m]].forEach(function (p) {
-        var a = document.querySelector('.topo__titulos [data-menu="' + p[0] + '"]');
-        if (p[1]) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
-      });
-    };
-    traco(); addEventListener('hashchange', traco);
-  }
   /* IDADE PREVISTA: só aqui. Selo nosso por cima da capa, sempre no canto superior esquerdo (em baixo tapava os nomes). É uma previsão nossa: o logótipo, a palavra e as cores do PEGI
      só se podem usar depois de cada jogo ter a sua classificação; nessa altura troca-se aqui pelo ícone oficial. Sem valor = sem selo (Eleven, Mythrealm e Stickman: não há dados).
      Valores revistos pelo utilizador em 2026-12-27. O questionário IARC do HoC II de 2026-10-12 deu 18, mas foi feito com o Spartakos lá dentro; refazer só para este jogo. */
@@ -71,11 +61,11 @@ var NOME_2D = 'HoC\u00a0Mobile';
   }).join('');
   if ($('jogos')) $('jogos').insertAdjacentHTML('afterend', '<p class="idade-nota"><span>Expected age ratings.</span> <span>The final rating will be set before release.</span></p>');
   /* capas escritas no HTML das páginas */
-  [['.titulo__capa', page], ['.movel img', 'targetmobile']].forEach(function (c) { var e = document.querySelector(c[0]); if (e) e.outerHTML = capa(e.outerHTML, c[1]); });
+  [['.titulo__capa', page], ['.ponte img', 'targetmobile']].forEach(function (c) { var e = document.querySelector(c[0]); if (e) e.outerHTML = capa(e.outerHTML, c[1]); });
   if ($('irmaos')) $('irmaos').outerHTML = '<section class="bloco irmaos"><h2>' + (page === 'stickman' || DONO ? 'Hero of Cultures' : 'More Hero of Cultures') + '</h2><div class="irmaos__lista">' + T.filter(function (x) { return x.id !== page && !(page === 'target' && x.id === 'targetmobile'); }).map(function (x) {
     return '<a class="irmao" href="' + x.href + '">' + capa('<img src="' + x.capa + '" alt="" width="600" height="800">', x.id) + '<span><strong>' + x.nome + '</strong><span>' + x.linha + '</span><small>' + x.estado + '</small><i data-preco="' + x.id + '"></i></span></a>';
   }).join('') + '</div></section>';
-  $('pe').outerHTML = '<footer class="pe"><img src="' + R + 'img/praelialab.png?v=2" alt="PraeliaLab" width="120" height="80"><nav><a href="' + R + ({ target: 'target-', stickman: 'stickman-' }[page] || '') + 'privacy.html">Privacy</a><a href="mailto:praelialab@gmail.com">Contact</a><a data-discord>Discord</a></nav><p>© 2026 PraeliaLab. <span>Hero of Cultures and HoC are trademarks of PraeliaLab. All rights reserved.</span>' + (page === 'stickman' ? ' <span>Stickman Ultimate is a trademark of PraeliaLab.</span>' : DONO ? ' <span>' + DONO + '</span>' : '') + '<br><span>Some covers, logos and illustrations on this page are AI-generated art. Screenshots come from the games.</span>' + ('<br><span>Steam, Google Play and Epic Games Store are trademarks of their owners.</span>') + '</p></footer>';
+  $('pe').outerHTML = '<footer class="pe"><img src="' + R + 'img/praelialab.png?v=2" alt="PraeliaLab" width="120" height="80"><nav><a href="' + R + ({ target: 'target-', targetmobile: 'target-', stickman: 'stickman-' }[page] || '') + 'privacy.html">Privacy</a><a href="mailto:praelialab@gmail.com">Contact</a><a data-discord>Discord</a></nav><p>© 2026 PraeliaLab. <span>Hero of Cultures and HoC are trademarks of PraeliaLab. All rights reserved.</span>' + (page === 'stickman' ? ' <span>Stickman Ultimate is a trademark of PraeliaLab.</span>' : DONO ? ' <span>' + DONO + '</span>' : '') + '<br><span>Some covers, logos and illustrations on this page are AI-generated art. Screenshots come from the games.</span>' + ('<br><span>Steam, Google Play and Epic Games Store are trademarks of their owners.</span>') + '</p></footer>';
   if ($('cartazes')) $('cartazes').innerHTML = C.moreGames.map(function (g) {
     return '<a class="cartaz" href="' + g.link + '"><img src="' + (ARTE[g.title] || g.image) + '" alt=""><span><strong>' + g.title + '</strong><span>' + t(g.text) + '</span><i data-preco="' + ({ Eleven: 'eleven', Mythrealm: 'mythrealm' }[g.title] || 'stickman') + '"></i></span></a>';
   }).join('');
@@ -109,7 +99,7 @@ var NOME_2D = 'HoC\u00a0Mobile';
   if (LOJAS[page] && botoes) botoes.insertAdjacentHTML('afterend', preco(page) + selos(LOJAS[page]) + (IDADE[page] ? '<p class="idade-nota"><span>Expected age ratings.</span> <span>The final rating will be set before release.</span></p>' : ''));
   document.querySelectorAll('[data-preco]').forEach(function (e) { e.outerHTML = preco(e.dataset.preco, true); });
   document.querySelectorAll('[data-lojas]').forEach(function (e) { e.innerHTML = preco(e.dataset.lojas) + selos(LOJAS[e.dataset.lojas]); });
-  /* TARGET Mobile: vídeo e imagens dentro da secção #mobile; ligam-se em separado (trailer, fotos).
+  /* TARGET Mobile: vídeo e imagens na página target-mobile/; ligam-se em separado (trailer, fotos).
      Ficheiros: video/target-trailer-en e -pt (.mp4 e .jpg); target/img/movel-1.webp, -2, ... uma por legenda (1600x900). Ao trocar um ficheiro, aumentar v.
      soEn: true = o vídeo inglês serve para todas as línguas.
      O vídeo target-trailer FICA sempre (decisão do utilizador, 2026-12-27). O trailer novo entra antes dele: video/target-mobile-trailer-en (.mp4 e .jpg), só em inglês, e NOVO.movel a true.
@@ -127,20 +117,20 @@ var NOME_2D = 'HoC\u00a0Mobile';
     ['Or take the train', CINE],
     ['Arena', 'Same rule, shorter match.']
   ] };
- /* Os dois modos, também na secção #mobile. Para ligar: target/img/modo-br.webp e modo-arena.webp (1600x900) e pronto a true.
+ /* Os dois modos, também em target-mobile/. Para ligar: target/img/modo-br.webp e modo-arena.webp (1600x900) e pronto a true.
      Um mapa por modo: a cidade (Battle Royale) e a zona industrial (Arena). Avião, pára-quedas, barco e comboio só se escrevem depois de vistos a funcionar.
      Arena: 5 contra 5 (controlo, 2026-12-27). Nunca dizer que os veículos funcionam em rede: só provados com um jogador. */
   var MODOS = { pronto: false, v: 1 };
   if ($('modos') && MODOS.pronto) $('modos').innerHTML = '<h3 data-i18n="md.t">Two modes, two maps</h3><div class="modos">' +
     [['br', 'Battle Royale', 'A whole city to fight over. Gear up and be the last one standing.'], ['arena', 'Arena', 'Five against five, round after round, in an industrial zone.']].map(function (m) {
-      return '<figure><img src="img/modo-' + m[0] + '.webp?v=' + MODOS.v + '" alt="' + m[1] + '" width="1600" height="900" loading="lazy"><figcaption><small data-i18n="map.kicker">In development</small><strong>' + m[1] + '</strong><span data-i18n="md.' + m[0] + '">' + m[2] + '</span></figcaption></figure>';
+      return '<figure><img src="' + PASTA + 'img/modo-' + m[0] + '.webp?v=' + MODOS.v + '" alt="' + m[1] + '" width="1600" height="900" loading="lazy"><figcaption><small data-i18n="map.kicker">In development</small><strong>' + m[1] + '</strong><span data-i18n="md.' + m[0] + '">' + m[2] + '</span></figcaption></figure>';
     }).join('') + '</div>';
-  if ($('movel-media') && (NOVO.movel || MOVEL.trailer || MOVEL.fotos)) {
-    var foto = function (i, x) { return '<img src="img/movel-' + (i + 1) + '.webp?v=' + MOVEL.fotosV + '" alt="" width="1600" height="900" loading="lazy"' + (x || '') + '>'; };
-    $('movel-media').innerHTML = (!NOVO.movel ? '' : '<small class="versao-video">TARGET Mobile</small><h3 data-i18n="m.trailer">Watch the trailer</h3>' + filme('target-mobile-trailer', NOVO.movelV, true, 'TARGET Mobile trailer')) +
-      (!MOVEL.trailer ? '' : (NOVO.movel ? '<small class="versao-video">TARGET Mobile</small><h3 data-i18n="m.regra">Peeking in third person and the wrist radar</h3>' : '<h3 data-i18n="m.trailer">Watch the trailer</h3>') + filme('target-trailer', MOVEL.v, MOVEL.soEn, NOVO.movel ? 'TARGET Mobile: peeking and the radar' : 'TARGET Mobile trailer')) + (!MOVEL.fotos ? '' :
-      '<div class="galeria galeria--' + MOVEL.imagens.length + '"><figure>' + foto(0) + '<figcaption aria-live="polite"><strong>' + MOVEL.imagens[0][0] + '</strong><span>' + MOVEL.imagens[0][1] + '</span></figcaption></figure><div class="galeria__mini">' +
-      MOVEL.imagens.map(function (x, i) { return '<button aria-label="' + x[0] + '" aria-pressed="' + !i + '" data-t="' + x[0] + '" data-d="' + x[1] + '">' + foto(i) + '</button>'; }).join('') + '</div></div><p class="nota" data-i18n="m.img">Pictures from the version in development.</p>');
+  if (page === 'targetmobile' || page === 'target') {
+    var foto = function (i, x) { return '<img src="' + PASTA + 'img/movel-' + (i + 1) + '.webp?v=' + MOVEL.fotosV + '" alt="" width="1600" height="900" loading="lazy"' + (x || '') + '>'; };
+    if (NOVO.movel && $('trailer')) $('trailer').innerHTML = '<h2 data-i18n="m.trailer">Watch the trailer</h2>' + filme('target-mobile-trailer', NOVO.movelV, true, 'TARGET Mobile trailer');
+    if (MOVEL.trailer) $('video-regra').innerHTML = (page === 'target' ? '<small class="versao-video">TARGET Mobile</small>' : '') + '<h3 data-i18n="m.regra">Peeking in third person and the wrist radar</h3>' + filme('target-trailer', MOVEL.v, MOVEL.soEn, 'TARGET Mobile: peeking and the radar');
+    if (MOVEL.fotos && $('fotos')) $('fotos').innerHTML = '<div class="galeria galeria--' + MOVEL.imagens.length + '"><figure>' + foto(0) + '<figcaption aria-live="polite"><strong>' + MOVEL.imagens[0][0] + '</strong><span>' + MOVEL.imagens[0][1] + '</span></figcaption></figure><div class="galeria__mini">' +
+      MOVEL.imagens.map(function (x, i) { return '<button aria-label="' + x[0] + '" aria-pressed="' + !i + '" data-t="' + x[0] + '" data-d="' + x[1] + '">' + foto(i) + '</button>'; }).join('') + '</div></div><p class="nota" data-i18n="m.img">Pictures from the version in development.</p>';
   }
   /* textos que dependem da língua */
   var textos = function () {
@@ -153,7 +143,7 @@ var NOME_2D = 'HoC\u00a0Mobile';
   };
   if (LINGUAS.length > 2 && lingua !== 'en' && lingua !== 'pt') {
     var carrega = function (src, depois) { var s = document.createElement('script'); s.src = src; s.onload = s.onerror = depois; document.head.appendChild(s); };
-    carrega(R + 'js/titles-mais.js?v=5', function () { carrega('i18n/' + lingua + '.js?v=20261229c', function () { textos(); traduzPagina((window.TEXTOS_L || {})[lingua]); }); });
+    carrega(R + 'js/titles-mais.js?v=5', function () { carrega(PASTA + 'i18n/' + lingua + '.js?v=20261229c', function () { textos(); traduzPagina((window.TEXTOS_L || {})[lingua]); }); });
     document.documentElement.lang = { br: 'pt-BR', tl: 'fil', zh: 'zh-CN' }[lingua] || lingua;
   } else textos();
   var ab = document.querySelector('.abertura');
