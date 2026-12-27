@@ -86,8 +86,8 @@ window.HOC = {
       title: 'GhettoDogs', nosso: true,
       genre: { en: 'Fighting', pt: 'Luta' },
       platforms: 'PC',
-      status: { en: 'Coming later', pt: 'Mais tarde' },
-      text: { en: 'Street fighting. Choose your fighter and your clothes.', pt: 'Luta de rua. Escolhe o teu lutador e a tua roupa.' },
+      status: { en: 'Prototype', pt: 'Protótipo' },
+      text: { en: 'Prototype: street fighting. Choose your fighter and your clothes.', pt: 'Protótipo: luta de rua. Escolhe o teu lutador e a tua roupa.' },
       link: 'ghettodogs.html',
       image: 'img/ghettodogs/capa.webp'
     },
@@ -95,8 +95,8 @@ window.HOC = {
       title: 'Ghetto Wars', nosso: true,
       genre: { en: 'Shooter', pt: 'Tiro' },
       platforms: 'PC',
-      status: { en: 'Coming later', pt: 'Mais tarde' },
-      text: { en: 'A shooter for PC, on the same streets as GhettoDogs.', pt: 'Um jogo de tiro para PC, nas mesmas ruas do GhettoDogs.' },
+      status: { en: 'Prototype', pt: 'Protótipo' },
+      text: { en: 'Prototype: a shooter for PC, on the same streets as GhettoDogs.', pt: 'Protótipo: um jogo de tiro para PC, nas mesmas ruas do GhettoDogs.' },
       link: 'ghettowars.html',
       image: 'img/ghettowars/capa.webp'
     },

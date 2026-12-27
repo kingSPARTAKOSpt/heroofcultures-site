@@ -31,8 +31,8 @@ var NOME_2D = 'HoC\u00a0Mobile';
   /* o Stickman não é um título Hero of Cultures: fica só no separador "Other games" */
   var OUTRO = { href: 'stickman/', nome: 'Stickman Ultimate', capa: 'stickman/img/feature.webp', estado: 'Fighting' };
   /* também nosso, ainda sem imagens do jogo: a capa é um desenho */
-  var DOGS = { href: 'ghettodogs.html', nome: 'GhettoDogs', capa: 'img/ghettodogs/capa.webp', estado: 'Coming later' };
-  var WARS = { href: 'ghettowars.html', nome: 'Ghetto Wars', capa: 'img/ghettowars/capa.webp', estado: 'Coming later' };
+  var DOGS = { href: 'ghettodogs.html', nome: 'GhettoDogs', capa: 'img/ghettodogs/capa.webp', estado: 'Prototype' };
+  var WARS = { href: 'ghettowars.html', nome: 'Ghetto Wars', capa: 'img/ghettowars/capa.webp', estado: 'Prototype' };
   /* estrela = jogo da PraeliaLab, na lista onde também há jogos de outros estúdios */
   var NOSSO = '<i class="nosso" title="PraeliaLab" aria-label="PraeliaLab">\u2605</i>';
   if (R) T.concat(OUTRO, DOGS, WARS).forEach(function (x) { x.href = R + x.href; x.capa = R + x.capa; });
@@ -148,7 +148,7 @@ var NOME_2D = 'HoC\u00a0Mobile';
   };
   if (LINGUAS.length > 2 && lingua !== 'en' && lingua !== 'pt') {
     var carrega = function (src, depois) { var s = document.createElement('script'); s.src = src; s.onload = s.onerror = depois; document.head.appendChild(s); };
-    carrega(R + 'js/titles-mais.js?v=5', function () { carrega(PASTA + 'i18n/' + lingua + '.js?v=20261229c', function () { textos(); traduzPagina((window.TEXTOS_L || {})[lingua]); }); });
+    carrega(R + 'js/titles-mais.js?v=6', function () { carrega(PASTA + 'i18n/' + lingua + '.js?v=20261229c', function () { textos(); traduzPagina((window.TEXTOS_L || {})[lingua]); }); });
     document.documentElement.lang = { br: 'pt-BR', tl: 'fil', zh: 'zh-CN' }[lingua] || lingua;
   } else textos();
   var ab = document.querySelector('.abertura');
