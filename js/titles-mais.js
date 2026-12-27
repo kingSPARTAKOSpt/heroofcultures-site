@@ -52,6 +52,8 @@ window.TEXTOS_L = {
   "Fire straight up": "Atire direto para cima",
   "Touch buttons for every attack, shield and dash.": "Botões na tela para cada ataque, escudo e dash.",
   "Screenshots from the Android version, in testing.": "Capturas da versão Android, em testes.",
+  "Expected age rating": "Classificação etária prevista",
+  "The final rating will be set before release.": "A classificação final é definida antes do lançamento.",
   "GTX 1660 / RX 5600 XT or better": "GTX 1660 / RX 5600 XT ou superior",
   "GTX 1050 / RX 560 or better": "GTX 1050 / RX 560 ou superior"
  },
@@ -106,6 +108,8 @@ window.TEXTOS_L = {
   "Fire straight up": "Dispara hacia arriba",
   "Touch buttons for every attack, shield and dash.": "Botones táctiles para cada ataque, el escudo y el dash.",
   "Screenshots from the Android version, in testing.": "Capturas de la versión de Android, en pruebas.",
+  "Expected age rating": "Edad prevista",
+  "The final rating will be set before release.": "La clasificación final se fijará antes del lanzamiento.",
   "GTX 1660 / RX 5600 XT or better": "GTX 1660 / RX 5600 XT o superior",
   "GTX 1050 / RX 560 or better": "GTX 1050 / RX 560 o superior"
  },
@@ -160,6 +164,8 @@ window.TEXTOS_L = {
   "Fire straight up": "Tirez droit vers le haut",
   "Touch buttons for every attack, shield and dash.": "Des boutons tactiles pour chaque attaque, le bouclier et le dash.",
   "Screenshots from the Android version, in testing.": "Captures de la version Android, en test.",
+  "Expected age rating": "Âge prévu",
+  "The final rating will be set before release.": "La classification définitive sera fixée avant la sortie.",
   "GTX 1660 / RX 5600 XT or better": "GTX 1660 / RX 5600 XT ou mieux",
   "GTX 1050 / RX 560 or better": "GTX 1050 / RX 560 ou mieux"
  },
@@ -214,6 +220,8 @@ window.TEXTOS_L = {
   "Fire straight up": "Стреляйте прямо вверх",
   "Touch buttons for every attack, shield and dash.": "Сенсорные кнопки для каждой атаки, щита и рывка.",
   "Screenshots from the Android version, in testing.": "Скриншоты версии для Android, которая тестируется.",
+  "Expected age rating": "Ожидаемый возрастной рейтинг",
+  "The final rating will be set before release.": "Окончательный рейтинг будет присвоен до выхода игры.",
   "GTX 1660 / RX 5600 XT or better": "GTX 1660 / RX 5600 XT или лучше",
   "GTX 1050 / RX 560 or better": "GTX 1050 / RX 560 или лучше"
  },
@@ -268,6 +276,8 @@ window.TEXTOS_L = {
   "Fire straight up": "Dümdüz yukarı ateş et",
   "Touch buttons for every attack, shield and dash.": "Her saldırı, kalkan ve atılma için dokunmatik düğmeler.",
   "Screenshots from the Android version, in testing.": "Test edilen Android sürümünden ekran görüntüleri.",
+  "Expected age rating": "Beklenen yaş sınırı",
+  "The final rating will be set before release.": "Kesin derecelendirme çıkıştan önce belirlenecek.",
   "GTX 1660 / RX 5600 XT or better": "GTX 1660 / RX 5600 XT veya üstü",
   "GTX 1050 / RX 560 or better": "GTX 1050 / RX 560 veya üstü"
  },
@@ -322,6 +332,8 @@ window.TEXTOS_L = {
   "Fire straight up": "Strzelaj prosto w górę",
   "Touch buttons for every attack, shield and dash.": "Przyciski dotykowe do każdego ataku, tarczy i zrywu.",
   "Screenshots from the Android version, in testing.": "Zrzuty z wersji na Androida, w trakcie testów.",
+  "Expected age rating": "Przewidywana kategoria wiekowa",
+  "The final rating will be set before release.": "Ostateczna klasyfikacja zostanie nadana przed premierą.",
   "GTX 1660 / RX 5600 XT or better": "GTX 1660 / RX 5600 XT lub lepsza",
   "GTX 1050 / RX 560 or better": "GTX 1050 / RX 560 lub lepsza"
  },
@@ -376,6 +388,8 @@ window.TEXTOS_L = {
   "Fire straight up": "Tembak lurus ke atas",
   "Touch buttons for every attack, shield and dash.": "Tombol sentuh untuk setiap serangan, perisai, dan dash.",
   "Screenshots from the Android version, in testing.": "Tangkapan layar versi Android yang sedang diuji.",
+  "Expected age rating": "Perkiraan rating usia",
+  "The final rating will be set before release.": "Rating akhir akan ditetapkan sebelum rilis.",
   "GTX 1660 / RX 5600 XT or better": "GTX 1660 / RX 5600 XT atau lebih baik",
   "GTX 1050 / RX 560 or better": "GTX 1050 / RX 560 atau lebih baik"
  },
@@ -430,6 +444,8 @@ window.TEXTOS_L = {
   "Fire straight up": "Bắn thẳng lên trời",
   "Touch buttons for every attack, shield and dash.": "Nút cảm ứng cho mọi đòn đánh, khiên và lướt.",
   "Screenshots from the Android version, in testing.": "Ảnh chụp từ phiên bản Android đang thử nghiệm.",
+  "Expected age rating": "Độ tuổi dự kiến",
+  "The final rating will be set before release.": "Xếp hạng chính thức sẽ được xác định trước khi phát hành.",
   "GTX 1660 / RX 5600 XT or better": "GTX 1660 / RX 5600 XT hoặc tốt hơn",
   "GTX 1050 / RX 560 or better": "GTX 1050 / RX 560 hoặc tốt hơn"
  },
@@ -484,6 +500,8 @@ window.TEXTOS_L = {
   "Fire straight up": "Bumaril diretso pataas",
   "Touch buttons for every attack, shield and dash.": "May touch button para sa bawat atake, shield at dash.",
   "Screenshots from the Android version, in testing.": "Mga screenshot mula sa bersyong Android na sinusubukan pa.",
+  "Expected age rating": "Inaasahang age rating",
+  "The final rating will be set before release.": "Itatakda ang huling rating bago ang release.",
   "GTX 1660 / RX 5600 XT or better": "GTX 1660 / RX 5600 XT o mas mataas",
   "GTX 1050 / RX 560 or better": "GTX 1050 / RX 560 o mas mataas"
  },
@@ -538,6 +556,8 @@ window.TEXTOS_L = {
   "Fire straight up": "सीधे ऊपर फ़ायर करें",
   "Touch buttons for every attack, shield and dash.": "हर हमले, ढाल और डैश के लिए टच बटन।",
   "Screenshots from the Android version, in testing.": "टेस्ट हो रहे Android संस्करण के स्क्रीनशॉट।",
+  "Expected age rating": "अनुमानित आयु रेटिंग",
+  "The final rating will be set before release.": "अंतिम रेटिंग रिलीज़ से पहले तय होगी।",
   "GTX 1660 / RX 5600 XT or better": "GTX 1660 / RX 5600 XT या बेहतर",
   "GTX 1050 / RX 560 or better": "GTX 1050 / RX 560 या बेहतर"
  },
@@ -592,6 +612,8 @@ window.TEXTOS_L = {
   "Fire straight up": "向正上方开火",
   "Touch buttons for every attack, shield and dash.": "每种攻击、护盾和冲刺都有触屏按钮。",
   "Screenshots from the Android version, in testing.": "截图来自测试中的 Android 版本。",
+  "Expected age rating": "预计年龄分级",
+  "The final rating will be set before release.": "最终分级将在发售前确定。",
   "GTX 1660 / RX 5600 XT or better": "GTX 1660 / RX 5600 XT 或更高",
   "GTX 1050 / RX 560 or better": "GTX 1050 / RX 560 或更高"
  }

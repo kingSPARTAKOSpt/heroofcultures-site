@@ -274,6 +274,8 @@ window.TEXTOS_PT = {
  "Peeking in third person and the wrist radar": "Espreitar em terceira pessoa e o radar do pulso",
  "TARGET Mobile: peeking and the radar": "TARGET Mobile: espreitar e o radar",
  "TARGET PC trailer": "Trailer do TARGET de PC",
+ "Expected age rating": "Idade prevista",
+ "The final rating will be set before release.": "A classificação final é atribuída antes do lançamento.",
  "Hero of Cultures II trailer": "Trailer do Hero of Cultures II",
  "Isometric or from above, with the look you like best.": "Vista isométrica ou de cima, com o aspeto de que mais gostas.",
  "Up close": "De perto",

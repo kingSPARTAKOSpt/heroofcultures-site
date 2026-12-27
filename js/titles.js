@@ -84,10 +84,19 @@ var NOME_2D = 'HoC\u00a0Mobile';
   var PRECO = { hoc: [1, '', 'Extra culture packs sold separately'], hoc2: [0, '€20', 'Planned price in Europe'], spartakos: [0, '', 'Planned: co-op'], diu: [0, '', 'Planned: co-op'], descobrimentos: [0, '', 'Planned: co-op'], target: [0], targetmobile: [1],
     /* itch.io, 2026-12-27: o que lá está é a demo grátis; a versão completa vem depois, ainda sem preço */
     stickman: [1, '', 'The full version is coming soon.', 'p.demo', 'Free demo'], eleven: [0], mythrealm: [0] };
+  /* IDADE PREVISTA: só aqui. É uma previsão nossa, com desenho nosso: o logótipo e as cores do PEGI só se podem usar depois de cada jogo ter a sua classificação.
+     Quando um jogo a tiver, troca-se aqui pelo ícone oficial. Sem valor = sem etiqueta (Eleven, Mythrealm e Stickman: não há dados).
+     hoc2: 18 vem do questionário IARC de 2026-10-12, feito com o Spartakos lá dentro; rever quando se refizer só para este jogo. */
+  var IDADE = { hoc: 12, hoc2: 18, spartakos: 18, diu: 16, descobrimentos: 16, target: 16, targetmobile: 16 };
+  var idade = function (id, curto) {
+    var n = IDADE[id] && IDADE[id] + '+'; if (!n) return '';
+    var q = '<b class="idade__n" aria-hidden="true">' + n + '</b>', x = '<span>Expected age rating</span><span class="so-leitor">: ' + n + '</span>';
+    return curto ? q + '<small class="idade__txt">' + x + '</small>' : '<p class="idade-jogo">' + q + '<span><strong>' + x + '</strong><small>The final rating will be set before release.</small></span></p>';
+  };
   var preco = function (id, curto) {
     var p = PRECO[id]; if (!p) return '';
     var e = '<b class="etiqueta' + (p[0] ? ' etiqueta--gratis' : '') + '"><span data-i18n="' + (p[3] || (p[0] ? 'p.free' : 'p.paid')) + '">' + (p[4] || (p[0] ? 'Free' : 'Paid')) + '</span>' + (p[1] ? ' · <span>' + p[1] + '</span>' : '') + '</b>';
-    return curto ? e : '<p class="preco-jogo">' + e + (p[2] ? '<small' + (p[3] ? ' data-i18n="' + p[3] + '2"' : '') + '>' + p[2] + '</small>' : '') + '</p>';
+    return curto ? '<span class="preco-linha">' + e + idade(id, true) + '</span>' : '<p class="preco-jogo">' + e + (p[2] ? '<small' + (p[3] ? ' data-i18n="' + p[3] + '2"' : '') + '>' + p[2] + '</small>' : '') + '</p>';
   };
   var selos = function (l) {
     return '<ul class="selos">' + l.map(function (x) {
@@ -95,9 +104,9 @@ var NOME_2D = 'HoC\u00a0Mobile';
     }).join('') + '</ul>';
   };
   var botoes = document.querySelector('.titulo__botoes');
-  if (LOJAS[page] && botoes) botoes.insertAdjacentHTML('afterend', preco(page) + selos(LOJAS[page]));
+  if (LOJAS[page] && botoes) botoes.insertAdjacentHTML('afterend', preco(page) + selos(LOJAS[page]) + idade(page));
   document.querySelectorAll('[data-preco]').forEach(function (e) { e.outerHTML = preco(e.dataset.preco, true); });
-  document.querySelectorAll('[data-lojas]').forEach(function (e) { e.innerHTML = preco(e.dataset.lojas) + selos(LOJAS[e.dataset.lojas]); });
+  document.querySelectorAll('[data-lojas]').forEach(function (e) { e.innerHTML = preco(e.dataset.lojas) + selos(LOJAS[e.dataset.lojas]) + idade(e.dataset.lojas); });
   /* TARGET Mobile: vídeo e imagens dentro da secção #mobile; ligam-se em separado (trailer, fotos).
      Ficheiros: video/target-trailer-en e -pt (.mp4 e .jpg); target/img/movel-1.webp, -2, ... uma por legenda (1600x900). Ao trocar um ficheiro, aumentar v.
      soEn: true = o vídeo inglês serve para todas as línguas.
@@ -138,7 +147,7 @@ var NOME_2D = 'HoC\u00a0Mobile';
   };
   if (LINGUAS.length > 2 && lingua !== 'en' && lingua !== 'pt') {
     var carrega = function (src, depois) { var s = document.createElement('script'); s.src = src; s.onload = s.onerror = depois; document.head.appendChild(s); };
-    carrega(R + 'js/titles-mais.js?v=1', function () { carrega('i18n/' + lingua + '.js?v=20261228d', function () { textos(); traduzPagina((window.TEXTOS_L || {})[lingua]); }); });
+    carrega(R + 'js/titles-mais.js?v=2', function () { carrega('i18n/' + lingua + '.js?v=20261228d', function () { textos(); traduzPagina((window.TEXTOS_L || {})[lingua]); }); });
     document.documentElement.lang = { br: 'pt-BR', tl: 'fil', zh: 'zh-CN' }[lingua] || lingua;
   } else textos();
   var ab = document.querySelector('.abertura');
