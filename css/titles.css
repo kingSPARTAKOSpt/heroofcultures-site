@@ -310,3 +310,4 @@ html { scroll-padding-top: var(--topo); }
 .modos figure { margin: 0; border-radius: 6px; overflow: hidden; background: var(--panel); } .modos img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; }
 .modos figcaption { padding: 16px 20px 20px; } .modos small, .modos strong, .modos span { display: block; } .modos small { color: var(--gold); font-size: .9rem; } .modos strong { font: 700 1.4rem/1.35 var(--f-display); margin-bottom: 4px; }
 #movel-media .galeria figcaption { position: static; padding: 12px 0 4px; background: none; text-shadow: none; }
+.pergaminho .nota { color: #5b4630; }
