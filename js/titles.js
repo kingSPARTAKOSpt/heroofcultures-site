@@ -98,10 +98,9 @@ var NOME_2D = 'HoC\u00a0Mobile';
   if (LOJAS[page] && botoes) botoes.insertAdjacentHTML('afterend', preco(page) + selos(LOJAS[page]));
   document.querySelectorAll('[data-preco]').forEach(function (e) { e.outerHTML = preco(e.dataset.preco, true); });
   document.querySelectorAll('[data-lojas]').forEach(function (e) { e.innerHTML = preco(e.dataset.lojas) + selos(LOJAS[e.dataset.lojas]); });
-  /* TARGET Mobile: vídeo e quatro imagens dentro da secção #mobile. Até chegarem, não aparece nada.
-     Para ligar: pôr video/target-trailer-en e -pt (.mp4 e .jpg) e target/img/movel-1.webp a movel-4.webp (1600x900), e mudar trailer para true (as imagens já estão ligadas em pronto).
-     Ao trocar um ficheiro, aumentar v. */
-  var MOVEL = { pronto: false, trailer: false, v: 2, imagens: [
+  /* TARGET Mobile: vídeo e quatro imagens dentro da secção #mobile; ligam-se em separado (trailer, fotos).
+     Ficheiros: video/target-trailer-en e -pt (.mp4 e .jpg); target/img/movel-1.webp a movel-4.webp (1600x900). Ao trocar um ficheiro, aumentar v. */
+  var MOVEL = { trailer: true, fotos: false, v: 2, imagens: [
     ['Third person sees more', 'Peek over cover without stepping out.'],
     ['And gets seen', 'The other players see your outline, even behind a wall.'],
     ['The radar on your wrist', 'Marked players show up as red dots, up to 500 m away.'],
@@ -115,11 +114,11 @@ var NOME_2D = 'HoC\u00a0Mobile';
     [['br', 'Battle Royale', 'A whole city to fight over. Gear up and be the last one standing.'], ['arena', 'Arena', 'Two teams, round after round, in an industrial zone.']].map(function (m) {
       return '<figure><img src="img/modo-' + m[0] + '.webp?v=' + MODOS.v + '" alt="' + m[1] + '" width="1600" height="900" loading="lazy"><figcaption><small data-i18n="map.kicker">In development</small><strong>' + m[1] + '</strong><span data-i18n="md.' + m[0] + '">' + m[2] + '</span></figcaption></figure>';
     }).join('') + '</div>';
-  if ($('movel-media') && MOVEL.pronto) {
+  if ($('movel-media') && (MOVEL.trailer || MOVEL.fotos)) {
     var foto = function (i, x) { return '<img src="img/movel-' + (i + 1) + '.webp?v=' + MOVEL.v + '" alt="" width="1600" height="900" loading="lazy"' + (x || '') + '>'; };
-    $('movel-media').innerHTML = (!MOVEL.trailer ? '' : '<h3 data-i18n="m.trailer">Watch the trailer</h3><video class="filme" controls playsinline preload="none" width="1280" height="720" poster="' + R + 'video/target-trailer-en.jpg?v=' + MOVEL.v + '" src="' + R + 'video/target-trailer-en.mp4?v=' + MOVEL.v + '" aria-label="TARGET Mobile trailer"></video><p class="nota" data-i18n="m.rec">Recorded in the version in development.</p>') +
+    $('movel-media').innerHTML = (!MOVEL.trailer ? '' : '<h3 data-i18n="m.trailer">Watch the trailer</h3><video class="filme" controls playsinline preload="none" width="1280" height="720" poster="' + R + 'video/target-trailer-en.jpg?v=' + MOVEL.v + '" src="' + R + 'video/target-trailer-en.mp4?v=' + MOVEL.v + '" aria-label="TARGET Mobile trailer"></video><p class="nota" data-i18n="m.rec">Recorded in the version in development.</p>') + (!MOVEL.fotos ? '' :
       '<div class="galeria galeria--4"><figure>' + foto(0) + '<figcaption aria-live="polite"><strong>' + MOVEL.imagens[0][0] + '</strong><span>' + MOVEL.imagens[0][1] + '</span></figcaption></figure><div class="galeria__mini">' +
-      MOVEL.imagens.map(function (x, i) { return '<button aria-label="' + x[0] + '" aria-pressed="' + !i + '" data-t="' + x[0] + '" data-d="' + x[1] + '">' + foto(i) + '</button>'; }).join('') + '</div></div><p class="nota" data-i18n="m.img">Pictures from the version in development.</p>';
+      MOVEL.imagens.map(function (x, i) { return '<button aria-label="' + x[0] + '" aria-pressed="' + !i + '" data-t="' + x[0] + '" data-d="' + x[1] + '">' + foto(i) + '</button>'; }).join('') + '</div></div><p class="nota" data-i18n="m.img">Pictures from the version in development.</p>');
   }
   /* textos que dependem da língua */
   var textos = function () {
