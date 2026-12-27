@@ -127,13 +127,13 @@ var NOME_2D = 'HoC\u00a0Mobile';
   });
   /* Trailers que ainda não chegaram. Pôr video/<página>-trailer-en e -pt (.mp4 e .jpg) e mudar pronto para true; até lá não aparece nada. */
   var TRAILERS = {
-    spartakos: { pronto: true, titulo: 'Watch the trailer', nota: 'Recorded in the version in development.' },
+    spartakos: { pronto: true, v: 3, titulo: 'Watch the trailer', nota: 'Recorded in the version in development.' },
     target: { pronto: false, titulo: 'Watch the trailer', nota: 'Recorded in the version in development.', em: '#mobile' },
     diu: { pronto: true, titulo: 'Concept preview', nota: 'This video is a concept preview. The game is not playable yet.' },
     descobrimentos: { pronto: true, titulo: 'Concept preview', nota: 'This video is a concept preview. The game is not playable yet.' }
   };
   var tr = TRAILERS[page], abre = document.querySelector(tr && tr.em || 'section.titulo');
-  if (tr && tr.pronto && abre) abre.insertAdjacentHTML('afterend', '<section class="bloco" id="trailer"><h2>' + tr.titulo + '</h2><video class="filme" controls playsinline preload="none" width="1280" height="720" poster="' + R + 'video/' + page + '-trailer-en.jpg?v=2" src="' + R + 'video/' + page + '-trailer-en.mp4?v=2" aria-label="' + tr.titulo + '"></video><p class="nota">' + tr.nota + '</p></section>');
+  if (tr && tr.pronto && abre) abre.insertAdjacentHTML('afterend', '<section class="bloco" id="trailer"><h2>' + tr.titulo + '</h2><video class="filme" controls playsinline preload="none" width="1280" height="720" poster="' + R + 'video/' + page + '-trailer-en.jpg?v=' + (tr.v || 2) + '" src="' + R + 'video/' + page + '-trailer-en.mp4?v=' + (tr.v || 2) + '" aria-label="' + tr.titulo + '"></video><p class="nota">' + tr.nota + '</p></section>');
 
   /* traduz todos os textos da página que estejam no dicionário */
   if (lingua === 'pt') {
