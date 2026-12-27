@@ -239,6 +239,7 @@
 .mapa2 .palco2--grupo { background-image: linear-gradient(#0000 60%, #0b0f1a99), url(img/hoc2/chao.webp); } .mapa2 .palco2--longe { background-image: url(img/hoc2/longe.webp); }
 .mapa2 .palco2--sem { display: grid; place-content: center; justify-items: center; color: var(--tinta-2); background: radial-gradient(ellipse at 50% 45%, #1f2743, #0b0f1a 75%); } .mapa2 .sinal2 { width: 170px; }
 .mapa2 .retrato { position: absolute; left: 50%; bottom: 3%; max-width: 96%; height: 93%; object-fit: contain; object-position: 50% 100%; transform: translateX(-50%); filter: drop-shadow(0 18px 14px #0008); }
+.mapa2 .retrato--cena { left: 0; bottom: 0; width: 100%; max-width: none; height: 100%; object-fit: cover; object-position: 50% 50%; transform: none; filter: none; }
 .mapa2 .homem { position: absolute; translate: -50% -50%; transition: left .5s ease, top .5s ease, rotate .5s ease; } .mapa2 .homem.parado { transition: none; }
 .mapa2 .palco2--longe .homem { filter: hue-rotate(213deg) saturate(1.15); }
 .mapa2 .vistas2 { display: flex; border-top: 1px solid #e8b85c; }

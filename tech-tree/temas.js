@@ -4,6 +4,7 @@ window.TEMAS_IMG = {"blocos": {"hoplita": "webp","legionario": "webp","arqueiro"
    <unidade>.webp = perto; <unidade>_m.webp = cartão; <unidade>_g.webp = um homem do grupo (_g90, _g180, _g-90 = virado, só para o quadrado oco).
    de = regiões a que o modelo pertence; nas outras culturas aparece com um aviso. metros = largura da imagem de grupo.
    Quem não está aqui fica com um sinal neutro e "Em desenvolvimento". Nunca usar aqui desenhos do HoC Mobile. */
+/* cena: true = fotografia do jogo com fundo (navios); sem isso, é um recorte sem fundo. As imagens entram com HoCsite/rascunho-arvore-hoc2/navios_no_site.py */
 window.IMG_HOC2 = {
   hoplita: { de: ['grecia'], metros: 3.6, vira: true }, legionario: { de: ['roma'], metros: 3.6 }, arqueiro: { de: ['roma'], metros: 3.6 }, peltasta: { de: ['grecia'], metros: 3.6 },
   cavalaria_ligeira: { de: ['grecia'], metros: 5.4 }, cavalaria_pesada: { de: ['grecia'], metros: 5.4 }, heroi: { de: ['grecia'], metros: 3.6 }, aldeao: { de: ['portugal', 'espanha'], metros: 3.6 }

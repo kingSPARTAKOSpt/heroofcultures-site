@@ -149,7 +149,7 @@
     P.className = 'palco2 palco2--' + z;
     P.setAttribute('aria-label', nome(un).replace(/\u00ad/g, '') + (z === 'grupo' || z === 'longe' ? ': ' + t(formaDe(forma).nome) : ''));
     if (z === 'sem') h = '<img class="sinal2" src="' + SINAL + '" alt=""><p>' + ui('navioEst') + '</p>';
-    else if (z === 'perto') h = '<img class="retrato" src="' + img3D(un.id) + '" alt="">';
+    else if (z === 'perto') h = '<img class="retrato' + (m3.cena ? ' retrato--cena' : '') + '" src="' + img3D(un.id) + '" alt="">';
     if (z === 'sem' || z === 'perto') { if (P.dataset.h !== h) { P.innerHTML = h; P.dataset.h = h; } return; }
     /* os mesmos homens ficam no ecrã e mudam de lugar */
     var quem = z + un.id;

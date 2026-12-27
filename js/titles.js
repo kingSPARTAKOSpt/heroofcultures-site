@@ -108,10 +108,11 @@ var NOME_2D = 'HoC\u00a0Mobile';
     ['Up close', 'A shootout in the street, in first person.']
   ] };
   /* Os dois modos, também na secção #mobile. Para ligar: target/img/modo-br.webp e modo-arena.webp (1600x900) e pronto a true.
+     Um mapa por modo: a cidade (Battle Royale) e a zona industrial (Arena). Avião, pára-quedas, barco e comboio só se escrevem depois de vistos a funcionar.
      Na imagem da Arena não pode aparecer nada que ainda não esteja decidido; sem números (equipas, rondas) até serem provados. */
   var MODOS = { pronto: false, v: 1 };
-  if ($('modos') && MODOS.pronto) $('modos').innerHTML = '<h3 data-i18n="md.t">Two ways to play</h3><div class="modos">' +
-    [['br', 'Battle Royale', 'Drop into the city, gear up and be the last one standing.'], ['arena', 'Arena', 'Two teams, round after round, in an industrial zone with a canal and a train.']].map(function (m) {
+  if ($('modos') && MODOS.pronto) $('modos').innerHTML = '<h3 data-i18n="md.t">Two modes, two maps</h3><div class="modos">' +
+    [['br', 'Battle Royale', 'A whole city to fight over. Gear up and be the last one standing.'], ['arena', 'Arena', 'Two teams, round after round, in an industrial zone.']].map(function (m) {
       return '<figure><img src="img/modo-' + m[0] + '.webp?v=' + MODOS.v + '" alt="' + m[1] + '" width="1600" height="900" loading="lazy"><figcaption><small data-i18n="map.kicker">In development</small><strong>' + m[1] + '</strong><span data-i18n="md.' + m[0] + '">' + m[2] + '</span></figcaption></figure>';
     }).join('') + '</div>';
   if ($('movel-media') && MOVEL.pronto) {
@@ -130,7 +131,7 @@ var NOME_2D = 'HoC\u00a0Mobile';
     document.querySelectorAll('[data-i18n]').forEach(function (e) { var x = D[e.dataset.i18n]; if (x) e.innerHTML = x; });
   };
   if (LINGUAS.length > 2 && lingua !== 'en' && lingua !== 'pt') {
-    var s = document.createElement('script'); s.src = 'i18n/' + lingua + '.js?v=20261227y'; s.onload = s.onerror = textos; document.head.appendChild(s);
+    var s = document.createElement('script'); s.src = 'i18n/' + lingua + '.js?v=20261227z'; s.onload = s.onerror = textos; document.head.appendChild(s);
     document.documentElement.lang = { br: 'pt-BR', tl: 'fil', zh: 'zh-CN' }[lingua] || lingua;
   } else textos();
   var ab = document.querySelector('.abertura');
