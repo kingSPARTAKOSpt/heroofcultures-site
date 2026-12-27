@@ -27,7 +27,7 @@ html { scroll-padding-top: var(--topo); }
 .abertura__logo { width: clamp(110px, 16vh, 180px); height: auto; margin: 0 auto 14px; filter: drop-shadow(0 8px 24px #000c); }
 .abertura h1 { font-weight: 900; font-size: clamp(1.45rem, 3.2vw, 2.7rem); text-shadow: 0 2px 16px #000c; text-wrap: balance; }
 .abertura__marca { margin: 10px 0 0; font-size: 1.15rem; line-height: 1.4; text-shadow: 0 1px 10px #000; text-wrap: balance; }
-.abertura h1 em { font-style: normal; color: var(--gold); }
+.abertura h1 em { white-space: nowrap; font-style: normal; color: var(--gold); }
 
 .jogos { --vao: 24px; --capa: min(clamp(180px, 32vh, 270px), calc((100vw - 4 * var(--vao) - 132px) / 7)); display: flex; justify-content: center; gap: 48px; margin-top: 18px; }
 .grupo h2 { font-size: 1.25rem; padding-bottom: 8px; margin-bottom: 16px; border-bottom: 1px solid rgba(232,184,92,.5); text-shadow: 0 1px 10px #000; }
