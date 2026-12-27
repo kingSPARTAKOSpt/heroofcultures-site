@@ -30,6 +30,8 @@ window.HOC_L.fr = {
   "soon": "Bientôt",
   "hero.see": "Voir comment ça marche",
   "hero.state": "Bientôt en Early Access sur PC",
+  "m.trailer": "Voir la bande-annonce",
+  "m.rec": "Enregistré sur la version en développement.",
   "m.cross": "Multiplateforme : PC contre téléphone.",
   "m.dev": "En développement pour PC et Android.",
   "m.test": "Dans nos tests sur un réseau domestique, un PC et un téléphone jouent déjà dans la même partie. Ces tests utilisent une nouvelle version PC, pas celle de l’Early Access.",

@@ -30,6 +30,8 @@ window.HOC_L.tl = {
   "soon": "Parating na",
   "hero.see": "Tingnan kung paano gumagana",
   "hero.state": "Parating na sa Early Access sa PC",
+  "m.trailer": "Panoorin ang trailer",
+  "m.rec": "Kuha mula sa bersyong ginagawa pa.",
   "m.cross": "Cross-platform: PC laban sa phone.",
   "m.dev": "Ginagawa pa para sa PC at Android.",
   "m.test": "Sa mga test namin sa home network, naglalaro na sa iisang match ang isang PC at isang phone. Bagong bersyon ng PC ang gamit sa mga test na iyon, hindi ang Early Access.",

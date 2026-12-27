@@ -30,6 +30,8 @@ window.HOC_L.zh = {
   "soon": "即将推出",
   "hero.see": "了解玩法",
   "hero.state": "即将在 PC 上开启抢先体验",
+  "m.trailer": "观看预告片",
+  "m.rec": "录制自开发中的版本。",
   "m.cross": "跨平台：PC 对战手机。",
   "m.dev": "正在为 PC 和 Android 开发。",
   "m.test": "在我们的家庭网络测试中，PC 和手机已经能在同一场对局中游戏。这些测试使用的是新的 PC 版本，而不是抢先体验版。",

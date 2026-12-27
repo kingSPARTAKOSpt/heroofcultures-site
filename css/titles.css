@@ -304,3 +304,4 @@ html { scroll-padding-top: var(--topo); }
 .cartaz { display: block; aspect-ratio: auto; background: var(--panel); } .cartaz:hover { background: var(--panel-2); }
 .cartaz img { position: static; display: block; height: auto; aspect-ratio: 460/215; transform: none; } .cartaz:hover img { transform: none; }
 .cartaz > span { display: block; padding: 16px 20px 20px; background: none; }
+#movel-media:empty { display: none; } #movel-media { margin: 34px 0 40px; } #movel-media h3 { margin-bottom: 14px; font: 700 1.5rem/1.25 var(--f-display); } #movel-media .galeria { margin-top: 26px; }

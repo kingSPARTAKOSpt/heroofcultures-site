@@ -30,6 +30,8 @@ window.HOC_L.id = {
   "soon": "Segera hadir",
   "hero.see": "Lihat cara kerjanya",
   "hero.state": "Segera hadir di Early Access untuk PC",
+  "m.trailer": "Tonton trailer",
+  "m.rec": "Direkam di versi yang masih dikembangkan.",
   "m.cross": "Lintas platform: PC lawan ponsel.",
   "m.dev": "Sedang dikembangkan untuk PC dan Android.",
   "m.test": "Dalam pengujian kami di jaringan rumah, PC dan ponsel sudah bermain di pertandingan yang sama. Pengujian itu memakai versi PC baru, bukan versi Early Access.",

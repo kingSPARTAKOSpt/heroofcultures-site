@@ -30,6 +30,8 @@ window.HOC_L.tr = {
   "soon": "Çok yakında",
   "hero.see": "Nasıl çalıştığını gör",
   "hero.state": "Yakında PC’de Early Access’te",
+  "m.trailer": "Fragmanı izle",
+  "m.rec": "Geliştirilmekte olan sürümde kaydedildi.",
   "m.cross": "Platformlar arası: PC telefona karşı.",
   "m.dev": "PC ve Android için geliştiriliyor.",
   "m.test": "Ev ağındaki testlerimizde bir PC ve bir telefon şimdiden aynı maçta oynuyor. Bu testlerde Early Access sürümü değil, yeni bir PC sürümü kullanılıyor.",

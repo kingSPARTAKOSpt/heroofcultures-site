@@ -30,6 +30,8 @@ window.HOC_L.vi = {
   "soon": "Sắp ra mắt",
   "hero.see": "Xem cách hoạt động",
   "hero.state": "Sắp ra mắt Early Access trên PC",
+  "m.trailer": "Xem trailer",
+  "m.rec": "Quay từ phiên bản đang phát triển.",
   "m.cross": "Đa nền tảng: PC đấu với điện thoại.",
   "m.dev": "Đang phát triển cho PC và Android.",
   "m.test": "Trong các thử nghiệm trên mạng gia đình, một PC và một điện thoại đã chơi trong cùng trận đấu. Các thử nghiệm này dùng phiên bản PC mới, không phải bản Early Access.",
