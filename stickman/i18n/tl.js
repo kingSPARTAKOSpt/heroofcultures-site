@@ -63,7 +63,7 @@ window.HOC_L.tl = {
   "footer.rights": "All rights reserved."
  },
  "content": {
-  "Modes": "Modes",
+  "Modes": "Mga mode",
   "VS AI, watch AI vs AI, online Quick Match and LAN.": "VS AI, panoorin ang AI vs AI, online Quick Match at LAN.",
   "Your powers": "Ang iyong powers",
   "Charged ki balls, beams, a force shield, parry, dash and flight. Shape your fighter with sliders and choose one of 10 colours.": "Charged ki balls, beams, force shield, parry, dash at paglipad. Hubugin ang iyong fighter gamit ang sliders at pumili ng isa sa 10 kulay.",
@@ -83,8 +83,8 @@ window.HOC_L.tl = {
   "Graphics": "Graphics",
   "DirectX 11, integrated graphics": "DirectX 11, integrated graphics",
   "Storage": "Storage",
-  "2 GB available": "2 GB available",
-  "PC - recommended": "PC - recommended",
+  "2 GB available": "2 GB na libreng espasyo",
+  "PC - recommended": "PC - inirerekomenda",
   "4 cores": "4 cores",
   "Android": "Android",
   "Phones and tablets": "Phones at tablets",

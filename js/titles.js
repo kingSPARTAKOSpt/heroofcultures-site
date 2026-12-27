@@ -117,13 +117,17 @@ var NOME_2D = 'HoC\u00a0Mobile';
   var NOVO = { movel: false, movelV: 1, pc: false, pcV: 1 };
   var filme = function (f, v, so, nome) { return '<video class="filme"' + (so ? ' data-so-en' : '') + ' controls playsinline preload="none" width="1280" height="720" poster="' + R + 'video/' + f + '-en.jpg?v=' + v + '" src="' + R + 'video/' + f + '-en.mp4?v=' + v + '" aria-label="' + nome + '"></video><p class="nota" data-i18n="m.rec">Recorded in the version in development.</p>'; };
   if (page === 'target' && NOVO.pc) document.querySelector('section.titulo').insertAdjacentHTML('afterend', '<section class="bloco" id="trailer-pc"><small class="versao-video">TARGET · PC</small><h2 data-i18n="m.trailer">Watch the trailer</h2>' + filme('target-pc-trailer', NOVO.pcV, true, 'TARGET PC trailer') + '</section>');
-  var MOVEL = { trailer: true, fotos: true, v: 3, soEn: false, imagens: [
-    ['Third person sees more', 'Peek over cover without stepping out.'],
-    ['And gets seen', 'The other players see your outline, even behind a wall.'],
-    ['The radar on your wrist', 'Marked players show up as red dots, up to 500 m away.']
-    /* quando a 4 vier: ['Up close', 'A shootout in the street, in first person.'] e target/img/movel-4.webp */
+  /* fotosV só para as imagens. Planos montados (avião, barco, comboio) dizem sempre "Cinematic scene, in development."; os outros são do jogo a correr. */
+  var CINE = 'Cinematic scene, in development.';
+  var MOVEL = { trailer: true, fotos: true, v: 3, fotosV: 4, soEn: false, imagens: [
+    ['Jump out over the city', CINE],
+    ['Pick where you land', 'The whole city is below you.'],
+    ['Peeking gives you away', 'The other players see your outline, even behind a wall.'],
+    ['Cross the river', CINE],
+    ['Or take the train', CINE],
+    ['Arena', 'Same rule, shorter match.']
   ] };
-  /* Os dois modos, também na secção #mobile. Para ligar: target/img/modo-br.webp e modo-arena.webp (1600x900) e pronto a true.
+ /* Os dois modos, também na secção #mobile. Para ligar: target/img/modo-br.webp e modo-arena.webp (1600x900) e pronto a true.
      Um mapa por modo: a cidade (Battle Royale) e a zona industrial (Arena). Avião, pára-quedas, barco e comboio só se escrevem depois de vistos a funcionar.
      Arena: 5 contra 5 (controlo, 2026-12-27). Nunca dizer que os veículos funcionam em rede: só provados com um jogador. */
   var MODOS = { pronto: false, v: 1 };
@@ -132,7 +136,7 @@ var NOME_2D = 'HoC\u00a0Mobile';
       return '<figure><img src="img/modo-' + m[0] + '.webp?v=' + MODOS.v + '" alt="' + m[1] + '" width="1600" height="900" loading="lazy"><figcaption><small data-i18n="map.kicker">In development</small><strong>' + m[1] + '</strong><span data-i18n="md.' + m[0] + '">' + m[2] + '</span></figcaption></figure>';
     }).join('') + '</div>';
   if ($('movel-media') && (NOVO.movel || MOVEL.trailer || MOVEL.fotos)) {
-    var foto = function (i, x) { return '<img src="img/movel-' + (i + 1) + '.webp?v=' + MOVEL.v + '" alt="" width="1600" height="900" loading="lazy"' + (x || '') + '>'; };
+    var foto = function (i, x) { return '<img src="img/movel-' + (i + 1) + '.webp?v=' + MOVEL.fotosV + '" alt="" width="1600" height="900" loading="lazy"' + (x || '') + '>'; };
     $('movel-media').innerHTML = (!NOVO.movel ? '' : '<small class="versao-video">TARGET Mobile</small><h3 data-i18n="m.trailer">Watch the trailer</h3>' + filme('target-mobile-trailer', NOVO.movelV, true, 'TARGET Mobile trailer')) +
       (!MOVEL.trailer ? '' : (NOVO.movel ? '<small class="versao-video">TARGET Mobile</small><h3 data-i18n="m.regra">Peeking in third person and the wrist radar</h3>' : '<h3 data-i18n="m.trailer">Watch the trailer</h3>') + filme('target-trailer', MOVEL.v, MOVEL.soEn, NOVO.movel ? 'TARGET Mobile: peeking and the radar' : 'TARGET Mobile trailer')) + (!MOVEL.fotos ? '' :
       '<div class="galeria galeria--' + MOVEL.imagens.length + '"><figure>' + foto(0) + '<figcaption aria-live="polite"><strong>' + MOVEL.imagens[0][0] + '</strong><span>' + MOVEL.imagens[0][1] + '</span></figcaption></figure><div class="galeria__mini">' +
@@ -149,7 +153,7 @@ var NOME_2D = 'HoC\u00a0Mobile';
   };
   if (LINGUAS.length > 2 && lingua !== 'en' && lingua !== 'pt') {
     var carrega = function (src, depois) { var s = document.createElement('script'); s.src = src; s.onload = s.onerror = depois; document.head.appendChild(s); };
-    carrega(R + 'js/titles-mais.js?v=4', function () { carrega('i18n/' + lingua + '.js?v=20261228d', function () { textos(); traduzPagina((window.TEXTOS_L || {})[lingua]); }); });
+    carrega(R + 'js/titles-mais.js?v=5', function () { carrega('i18n/' + lingua + '.js?v=20261229c', function () { textos(); traduzPagina((window.TEXTOS_L || {})[lingua]); }); });
     document.documentElement.lang = { br: 'pt-BR', tl: 'fil', zh: 'zh-CN' }[lingua] || lingua;
   } else textos();
   var ab = document.querySelector('.abertura');

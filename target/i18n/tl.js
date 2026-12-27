@@ -91,7 +91,7 @@ window.HOC_L.tl = {
   "Graphics": "Graphics",
   "Network": "Network",
   "Broadband internet": "Broadband internet",
-  "PC - recommended": "PC - recommended",
+  "PC - recommended": "PC - inirerekomenda",
   "6 cores, 3.5 GHz": "6 cores, 3.5 GHz",
   "Storage": "Storage",
   "SSD": "SSD",
