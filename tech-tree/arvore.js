@@ -7,7 +7,7 @@
   /* HoC II: imagens do próprio jogo (temas.js) e aspecto próprio */
   var D3 = window.IMG_HOC2, h2 = function () { return JOGO === 'hoc2'; };
   var SINAL = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M32 12l17 6v13c0 11-7 18-17 23-10-5-17-12-17-23V18z" fill="none" stroke="#8b7a58" stroke-width="2.5" stroke-dasharray="5 4"/></svg>');
-  var img3D = function (f, fim) { return mod(f) ? 'img/hoc2/' + fich(f) + (fim || '') + '.webp' : SINAL; };
+  var img3D = function (f, fim) { return mod(f) ? 'img/hoc2/' + fich(f) + (fim || '') + '.webp' + (D3[f].v ? '?v=' + D3[f].v : '') : SINAL; };
   /* culturas à vista que têm a unidade e imagem própria dela */
   var comImg = function (f) { return vivas().filter(function (c) { return c.unidades.indexOf(f) >= 0 && D3[f].de.indexOf(c.regiao) >= 0; }); };
   /* a imagem 3D da unidade; com so: true (navios) não se mostra a de outra cultura */

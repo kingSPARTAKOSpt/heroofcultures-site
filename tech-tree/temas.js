@@ -8,6 +8,6 @@ window.TEMAS_IMG = {"blocos": {"hoplita": "webp","legionario": "webp","arqueiro"
 window.IMG_HOC2 = {
   hoplita: { de: ['grecia'], metros: 3.6, vira: true }, legionario: { de: ['roma'], metros: 3.6 }, arqueiro: { de: ['roma'], metros: 3.6 }, peltasta: { de: ['grecia'], metros: 3.6 },
   cavalaria_ligeira: { de: ['grecia'], metros: 5.4 }, cavalaria_pesada: { de: ['grecia'], metros: 5.4 }, heroi: { de: ['grecia'], metros: 3.6 }, aldeao: { de: ['portugal', 'espanha'], metros: 3.6 },
-  /* navios: imagens 3D feitas com os modelos do jogo (não são capturas). por = ficheiro próprio de uma região; so = não se empresta a outras culturas */
-  caravela: { so: true, de: ['portugal'], metros: 30 }, nau: { so: true, de: ['portugal', 'espanha'], metros: 30, por: { espanha: 'nau_espanha' } }, quinquerreme: { so: true, de: ['roma', 'cartago'], metros: 30, por: { cartago: 'quinquerreme_cartago' } }
+  /* navios: imagens 3D feitas com os modelos do jogo (não são capturas). por = ficheiro próprio de uma região; so = não se empresta a outras culturas; v = aumentar ao trocar a imagem */
+  caravela: { v: 2, so: true, de: ['portugal'], metros: 30 }, nau: { v: 2, so: true, de: ['portugal', 'espanha'], metros: 30, por: { espanha: 'nau_espanha' } }, quinquerreme: { so: true, de: ['roma', 'cartago'], metros: 30, por: { cartago: 'quinquerreme_cartago' } }
 };
