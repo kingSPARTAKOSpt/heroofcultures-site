@@ -8,14 +8,14 @@ window.ARVORE = {
   /* linha do tempo: primeiro e último ano, e os anos escritos por baixo. Antes de Cristo = negativo. EXEMPLO. */
   tempo: { de: -1600, ate: 1700, marcas: [-1600, -1200, -800, -400, 1, 400, 800, 1200, 1600] },
 
-  /* ERAS DA HISTÓRIA, decididas pelo utilizador (2026-12-27). Há um DLC por era em cada jogo de estratégia. Sem preços: ainda não os deu.
+  /* ERAS DA HISTÓRIA, decididas pelo utilizador (2026-12-27). acesso_hoc2 vale só no HoC II (decisão nova do mesmo dia: Novo Mundo incluído no jogo pago). Os preços dos DLC estão em hoc2.html.
      Não confundir com as três eras de uma partida (eras, mais abaixo). acesso: 'base' (HoC II: incluída no jogo, nunca "grátis"; HoC Mobile: grátis) ou 'dlc'.
      A barra vai do primeiro ao último ano das culturas da era; não se escrevem datas para a era. */
   epocas: [
     { id: 'primeiros',  acesso: 'dlc',  nome: { pt: 'Primeiros Reinos', en: 'The First Kingdoms' } },
     { id: 'antigos',    acesso: 'base', nome: { pt: 'Impérios Antigos', en: 'Ancient Empires' } },
     { id: 'romano',     acesso: 'dlc',  nome: { pt: 'Império Romano', en: 'Roman Empire' } },
-    { id: 'novo_mundo', acesso: 'dlc',  nome: { pt: 'Novo Mundo', en: 'New World' } }
+    { id: 'novo_mundo', acesso: 'dlc', acesso_hoc2: 'base',  nome: { pt: 'Novo Mundo', en: 'New World' } }
   ],
 
   /* EXEMPLO: a lista de culturas foi pedida pelo utilizador; as datas, as unidades e os nomes delas são PROPOSTA, por aprovar.

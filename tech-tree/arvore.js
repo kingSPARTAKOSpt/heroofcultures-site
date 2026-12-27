@@ -53,12 +53,13 @@
   function data(a) { return a < 0 ? -a + (lang === 'pt' ? ' a.C.' : ' BC') : Math.max(a, 1) + (a < 1000 ? (lang === 'pt' ? ' d.C.' : ' AD') : ''); }
   /* eras da História: por baixo da linha do tempo, cada uma cobre os anos das suas culturas */
   var epocaDe = function (c) { return A.epocas.filter(function (e) { return e.id === c.epoca; })[0]; };
-  function acesso(e, longo) { return ui(e.acesso === 'base' ? (longo ? 'baseTxt_' : 'base_') + (h2() ? 'hoc2' : 'hoc') : 'dlc'); }
+  function temAcesso(e) { return (h2() && e.acesso_hoc2) || e.acesso; }
+  function acesso(e, longo) { return ui(temAcesso(e) === 'base' ? (longo ? 'baseTxt_' : 'base_') + (h2() ? 'hoc2' : 'hoc') : 'dlc'); }
   function faixaEras() {
     return '<div class="epcs" role="group" aria-label="' + ui('epocas') + '"><span class="epcs__t">' + ui('epocas') + '</span>' + A.epocas.map(function (e) {
       var l = A.culturas.filter(function (c) { return c.epoca === e.id; }), n = function (x) { return ((x - T.de) / (T.ate - T.de)).toFixed(4); };
       var a = Math.min.apply(null, l.map(function (c) { return c.anos[0]; })), b = Math.max.apply(null, l.map(function (c) { return c.anos[1]; }));
-      return '<button type="button" class="epc epc--' + e.acesso + '" data-p="' + e.id + '" style="--a:' + n(a) + ';--l:' + ((b - a) / (T.ate - T.de)).toFixed(4) + '"><i></i><b>' + t(e.nome) + '</b><small>' + acesso(e) + '</small></button>';
+      return '<button type="button" class="epc epc--' + temAcesso(e) + '" data-p="' + e.id + '" style="--a:' + n(a) + ';--l:' + ((b - a) / (T.ate - T.de)).toFixed(4) + '"><i></i><b>' + t(e.nome) + '</b><small>' + acesso(e) + '</small></button>';
     }).join('') + '</div>';
   }
   function desenharCulturas() {
@@ -70,7 +71,7 @@
       return;
     }
     $('culturas').innerHTML = A.culturas.map(function (c, i) {
-      return '<button type="button" class="lt' + (i && A.culturas[i - 1].regiao !== c.regiao ? ' lt--regiao' : '') + '" data-c="' + c.id + '"><b>' + t(c.nome) + (epocaDe(c) ? '<small class="' + epocaDe(c).acesso + '">' + acesso(epocaDe(c)) + '</small>' : '') + '</b><span class="via"><i style="left:' + pos(c.anos[0]) + ';right:calc(100% - ' + pos(c.anos[1]) + ')"></i></span><span class="so-leitor">' + data(c.anos[0]) + ' – ' + data(c.anos[1]) + '</span></button>';
+      return '<button type="button" class="lt' + (i && A.culturas[i - 1].regiao !== c.regiao ? ' lt--regiao' : '') + '" data-c="' + c.id + '"><b>' + t(c.nome) + (epocaDe(c) ? '<small class="' + temAcesso(epocaDe(c)) + '">' + acesso(epocaDe(c)) + '</small>' : '') + '</b><span class="via"><i style="left:' + pos(c.anos[0]) + ';right:calc(100% - ' + pos(c.anos[1]) + ')"></i></span><span class="so-leitor">' + data(c.anos[0]) + ' – ' + data(c.anos[1]) + '</span></button>';
     }).join('') + '<div class="lt lt--eixo"><button type="button" class="todas" data-c="">' + ui('todas') + '</button><div class="via"><input type="range" id="ano" min="' + T.de + '" max="' + T.ate + '" step="25" value="' + (ano == null ? 100 : ano) + '" aria-label="' + ui('linha') + '">' +
       T.marcas.map(function (m) { return '<em style="left:' + pos(m) + '">' + data(m) + '</em>'; }).join('') + '</div></div>' + faixaEras() + '<div class="fio"><u id="fio"></u></div><p class="quando" id="quando"></p>';
   }
