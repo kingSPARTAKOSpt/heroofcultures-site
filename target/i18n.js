@@ -15,7 +15,7 @@ window.HOC_PT = {
   'r1.d': 'Na terceira pessoa vês por cima da cobertura e pelas esquinas.',
   'r2.t': 'Até 50 m: as paredes',
   'r2.d': 'Os adversários na primeira pessoa veem-te através das paredes.',
-  'r3.t': 'Mais longe: o radar',
+  'r3.t': 'Até 500 m: o radar',
   'r3.d': 'As paredes escondem-te, mas apareces no radar de pulso dos adversários na primeira pessoa.',
   'concept': 'Arte conceptual, não é uma captura do jogo.',
   'f1.kicker': 'Até',
