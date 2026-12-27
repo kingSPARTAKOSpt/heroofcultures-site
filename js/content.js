@@ -1,6 +1,6 @@
 /*
  * HoC site content — edit THIS file to update the site.
- * Everything that changes often lives here: links, downloads, news, eras, games.
+ * Everything that changes often lives here: links, downloads, news, games.
  * Text fields take { en, pt }. Leave a link as '' to hide its button/icon.
  */
 window.HOC = {
@@ -65,13 +65,6 @@ window.HOC = {
       text: { en: 'One minute of 2D battles: whole groups of soldiers, five looks, ships and a map of countries.', pt: 'Um minuto de batalhas em 2D: grupos inteiros de soldados, cinco aspetos, navios e um mapa de países.' },
       image: 'img/titles/jogo-batalha-de-perto.webp'
     }
-  ],
-
-  /* ---- Eras (the "Rise through the eras" row) -------------------------- */
-  eras: [
-    { en: 'Origins',  pt: 'Origens',  d: { en: 'Villagers, gathering and building - found your people', pt: 'Aldeões, recolha e construção - funda o teu povo' } },
-    { en: 'Kingdoms', pt: 'Reinos',   d: { en: 'Armies: infantry, archers, cavalry and siege', pt: 'Exércitos: infantaria, arqueiros, cavalaria e cerco' } },
-    { en: 'Empires',  pt: 'Impérios', d: { en: 'Your hero rises: new look and upgrades for your army', pt: 'O teu herói ascende: novo visual e melhorias para o exército' } }
   ],
 
   /* ---- More games from PraeliaLab (the "More games" row; link '' = Coming soon) ---- */
