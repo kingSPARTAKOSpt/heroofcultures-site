@@ -105,7 +105,7 @@ window.TEXTOS_PT = {
  "73 BC: the rebellion": "73 a.C.: a rebelião",
  "They defeat the first Roman troops, and thousands of slaves join them. The Third Servile War begins.": "Vencem as primeiras tropas romanas e milhares de escravos juntam-se a eles. Começa a Terceira Guerra Servil.",
  "72 BC: the consuls": "72 a.C.: os cônsules",
- "Crixus dies near Mount Garganus. Spartakos then defeats the armies of both consuls.": "Crixo morre junto ao monte Gargano. Depois, Spartakos vence os exércitos dos dois cônsules.",
+ "Crixus dies near Mount Garganus. Spartakos then defeats the armies of both consuls.": "Crixus morre junto ao monte Gargano. Depois, Spartakos vence os exércitos dos dois cônsules.",
  "71 BC: Crassus": "71 a.C.: Crasso",
  "Rome gives the war to Crassus, who traps the rebels in the south of Italy.": "Roma entrega a guerra a Crasso, que encurrala os rebeldes no sul de Itália.",
  "71 BC: the last battle": "71 a.C.: a última batalha",

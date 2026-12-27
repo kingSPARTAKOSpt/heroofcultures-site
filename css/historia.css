@@ -1,0 +1,83 @@
+/* Árvore da história na página do Spartakos. Cores dos heróis em --g, --c e --s. */
+:root { --g: #6fb9ea; --c: #ea6f58; --s: var(--gold); }
+.hs-heroi--g { --cor: var(--g); } .hs-heroi--c { --cor: var(--c); } .hs-heroi--s { --cor: var(--s); }
+.hs-legenda { display: flex; flex-wrap: wrap; gap: 8px 26px; list-style: none; margin: 0 0 16px; padding: 0; color: var(--muted); font-size: .95rem; }
+.hs-legenda li { display: flex; align-items: center; gap: 9px; }
+.hs-legenda i { width: 16px; height: 16px; border-radius: 50%; background: var(--text); }
+.hs-legenda .v { background: none; border: 3px solid var(--text); }
+.hs-legenda .x { height: 4px; width: 26px; border-radius: 2px; }
+.hs-papel p { margin: 0 0 14px; }
+
+.hs-rolo { overflow-x: auto; border-radius: 6px; scrollbar-color: var(--gold-lo) var(--panel); }
+.hs-arvore { position: relative; min-height: 460px; }
+.hs-fio { position: absolute; left: 0; top: 0; }
+.hs-fio path { fill: none; stroke-width: 4; stroke: var(--cor); stroke-linecap: round; }
+.hs-fio .cruza { stroke: #dcd6c6; }
+.hs-fio .raizes path { stroke-width: 2.5; }
+.fio--g { --cor: var(--g); } .fio--c { --cor: var(--c); } .fio--s { --cor: var(--s); }
+.hs-fio .apagado { opacity: .4; }
+.hs-acto { position: absolute; min-height: 58px; padding: 9px 10px; border-radius: 4px; background: var(--panel); font-size: 1rem; line-height: 1.3; }
+.hs-acto > * { position: sticky; left: 10px; width: max-content; max-width: 100%; }
+.hs-acto > span { display: block; }
+.hs-acto small { display: block; font: 400 .92rem/1.4 var(--f-body); color: var(--muted); }
+.hs-heroi { position: absolute; width: 120px; padding: 0; border: 0; background: none; color: var(--cor); text-align: center; cursor: pointer; z-index: 2; }
+.hs-heroi img { width: 84px; height: 84px; margin: 0 auto 6px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 4px var(--cor), 0 0 0 9px var(--bg); transition: transform .2s; }
+.hs-heroi:hover img { transform: scale(1.06); }
+.hs-heroi strong { display: inline-block; padding: 0 8px; background: var(--bg); font: 700 1.08rem/1.3 var(--f-display); }
+.hs-heroi[aria-expanded=true] img { box-shadow: 0 0 0 6px var(--cor), 0 0 0 11px var(--bg); }
+.hs-ponto { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; padding: 0; border: 0; border-radius: 50%; background: var(--cor); color: #14100a; font: 700 .92rem/1 var(--f-body); cursor: pointer; z-index: 1; box-shadow: 0 0 0 3px var(--bg); }
+.hs-ponto--x { background: var(--bg); color: var(--text); box-shadow: inset 0 0 0 3px var(--cor), 0 0 0 3px var(--bg); }
+.hs-ponto:hover { filter: brightness(1.2); }
+.hs-ponto.apagado { background: var(--panel-2); color: var(--text); }
+.hs-raiz { position: absolute; width: 204px; padding: 12px 14px 14px; border: 0; border-top: 4px solid var(--cor); border-radius: 6px; background: var(--panel); color: var(--text); font: 400 .95rem/1.4 var(--f-body); text-align: left; cursor: pointer; z-index: 1; }
+.hs-raiz[hidden] { display: none; }
+.hs-raiz:hover { background: var(--panel-2); }
+.hs-raiz[aria-pressed=true] { background: var(--panel-2); box-shadow: 0 0 0 3px var(--cor); }
+.hs-raiz__cab { display: flex; align-items: center; gap: 6px; min-height: 30px; }
+.hs-raiz__cab b { margin-right: auto; font: 700 1.2rem/1 var(--f-display); color: var(--cor); }
+.hs-raiz__cab img { width: 28px; height: 28px; border-radius: 50%; box-shadow: 0 0 0 2px var(--cor); }
+.hs-raiz strong { display: block; font: 700 1.02rem/1.3 var(--f-display); margin: 4px 0 6px; }
+.hs-raiz small { display: block; margin-top: 8px; color: var(--muted); font-size: .9rem; }
+
+.hs-cap { margin-top: 18px; padding: 20px 20px 4px; background: var(--panel); border-radius: 6px; }
+.hs-cap { scroll-margin-top: 100px; }
+.hs-cap[hidden] { display: none; }
+.hs-cap h3 { font-size: 1.4rem; margin-bottom: 6px; }
+.hs-linha { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 14px; }
+.hs-zona { color: var(--muted); }
+.hs-quem i { font-style: normal; color: var(--muted); }
+.hs-h { font-weight: 700; }
+.hs-h--g { color: var(--g); } .hs-h--c { color: var(--c); } .hs-h--s { color: var(--s); }
+.hs-corpo { padding-bottom: 16px; }
+.hs-n { color: var(--gold); margin-right: 6px; }
+.hs-corpo--img { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 0 26px; align-items: start; }
+.hs-corpo--img > img { width: 100%; height: auto; border-radius: 4px; grid-row: span 3; }
+.hs-corpo--img > :not(img) { grid-column: 2; }
+.hs-passos { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; }
+.hs-passos dt { color: var(--muted); font-size: .92rem; line-height: 1.4; }
+.hs-passos dd { margin: 0; line-height: 1.5; }
+.hs-passos .hs-decide dt { color: var(--gold-hi); font-weight: 700; }
+.hs-facto { margin: 16px 0 0; line-height: 1.5; color: #cfcabd; }
+.hs-segue { margin: 16px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.hs-segue a { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 10px; border-radius: 4px; background: var(--panel-2); font-weight: 700; text-decoration: none; }
+.hs-segue em { margin-left: auto; font-style: normal; font-size: .92rem; color: var(--muted); }
+.hs-segue em.sim { color: #8fd39a; }
+
+/* escolha do herói ou do caminho */
+.hs-ponto--escolha::after, .hs-legenda .e { content: ''; width: 12px; height: 12px; border-radius: 0; background: #fff; transform: rotate(45deg); box-shadow: 0 0 0 3px var(--bg); }
+.hs-ponto--escolha::after { position: absolute; right: -3px; top: -7px; }
+.hs-legenda .e { margin: 0 3px; box-shadow: none; }
+/* retratos nos cartões da história verdadeira */
+.hs-mini { display: flex; align-items: center; margin-top: 12px; }
+.hs-mini img { width: 48px; height: 48px; border-radius: 50%; box-shadow: 0 0 0 3px var(--cor), 0 0 0 6px var(--bg); }
+.hs-mini img + img { margin-left: -4px; }
+.hs-mini b { margin-left: 12px; font: 700 .95rem/1.3 var(--f-body); }
+@media (max-width: 760px) {
+    .hs-rolo { margin-right: calc(var(--gutter) * -1); border-radius: 6px 0 0 6px; }
+  .hs-passos { grid-template-columns: 1fr; }
+  .hs-corpo--img { display: block; }
+  .hs-corpo--img > img { margin-bottom: 14px; }
+  .hs-cap { padding: 16px 14px 2px; }
+  .hs-segue em { margin-left: 0; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .hs-heroi img { transition: none; } }

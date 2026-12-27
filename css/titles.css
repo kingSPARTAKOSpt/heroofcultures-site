@@ -286,8 +286,8 @@ html { scroll-padding-top: var(--topo); }
 @media (min-width: 761px) { .selos:has(li:nth-child(4)) { display: grid; grid-template-columns: repeat(2, max-content); } }
 @media (max-width: 760px) { .selos li { padding: 9px 7px; gap: 7px; } .selos svg { width: 21px; height: 21px; } .selos strong { font-size: .86rem; } .selos small { font-size: .73rem; } #mobile .selos { display: grid; grid-template-columns: 1fr 1fr; } }
 /* a história lê-se junto com o vídeo */
-#trailer:has(+ :is(#historia, #eras-jogo)) { padding-bottom: 0; }
-#trailer + :is(#historia, #eras-jogo) { padding-top: 36px; }
+#trailer:has(+ :is(#arvore, #historia, #eras-jogo)) { padding-bottom: 0; }
+#trailer + :is(#arvore, #historia, #eras-jogo) { padding-top: 36px; }
 /* grátis ou pago */
 .etiqueta { display: inline-block; width: fit-content; padding: 4px 13px; border: 1px solid var(--gold); border-radius: 4px; color: var(--gold-hi); background: rgba(11,15,26,.72); font: 700 .98rem/1.45 var(--f-body); white-space: nowrap; }
 .etiqueta--gratis { border-color: #7fcf9a; color: #a6e6bb; }
@@ -314,6 +314,7 @@ div#modos:empty { display: none; } div#modos { margin: 34px 0 44px; } div#modos 
 .modos--3 { grid-template-columns: repeat(3, 1fr); } .modos--3 img { width: 100%; height: auto; aspect-ratio: 3/4; object-fit: cover; }
 
 @media (max-width: 760px) { .modos--3 { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { #herois .modos--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } #herois figcaption { padding: 10px 8px 12px; } #herois figcaption strong { font-size: .98rem; } #herois figcaption span { font-size: .92rem; } }
 .eras2 em.dlc { background: none; color: var(--gold-hi); box-shadow: inset 0 0 0 1px var(--gold); }
 @media (min-width: 761px) { .eras2--quatro { grid-template-columns: 1fr 1fr; row-gap: 34px; } }
 @media (min-width: 1000px) { .eras2--quatro { grid-template-columns: repeat(4, 1fr); } }

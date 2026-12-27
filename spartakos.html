@@ -21,7 +21,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Oswald:wght@700&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20261226m">
-<link rel="stylesheet" href="css/titles.css?v=20261229b">
+<link rel="stylesheet" href="css/titles.css?v=20261229c">
+<link rel="stylesheet" href="css/historia.css?v=1">
 </head>
 <body data-page="spartakos">
 <div id="topo"></div>
@@ -39,10 +40,19 @@
     </div>
   </div>
 </section>
+<section class="bloco" id="arvore">
+  <h2>Three gladiators, one story</h2>
+  <p class="intro">You start as Gannicus, then you are Crixus, then Spartakos. Each hero enters at his portrait.</p>
+  <ul class="hs-legenda"><li><i></i><span>You play this hero</span></li><li><i class="v"></i><span>He appears in the chapter</span></li><li><i class="e"></i><span>You choose the hero or the path</span></li><li><i class="x"></i><span>The stories cross</span></li></ul>
+  <div class="hs-papel" id="hs-papel" aria-live="polite"></div>
+  <div class="hs-rolo" tabindex="0" role="group" aria-label="The story tree"><div class="hs-arvore" id="hs-arvore"></div></div>
+  <div class="hs-fichas" id="hs-fichas" aria-live="polite"></div>
+  <p class="nota">Story plan, up to the escape. It can still change while the game is in development.</p>
+</section>
 <section class="bloco" id="historia">
   <h2>The road to freedom</h2>
   <p class="intro">The true story behind the adventure.</p>
-  <ol class="eras2 eras2--seis"><li><strong>Before 73 BC</strong><span>Spartakos trains as a gladiator in the ludus of Batiatus, in Capua.</span><em>The adventure is here</em></li><li><strong>73 BC: the escape</strong><span>He breaks out with more than seventy gladiators and takes refuge on Mount Vesuvius.</span><em>The adventure is here</em></li><li><strong>73 BC: the rebellion</strong><span>They defeat the first Roman troops, and thousands of slaves join them. The Third Servile War begins.</span></li><li><strong>72 BC: the consuls</strong><span>Crixus dies near Mount Garganus. Spartakos then defeats the armies of both consuls.</span></li><li><strong>71 BC: Crassus</strong><span>Rome gives the war to Crassus, who traps the rebels in the south of Italy.</span></li><li><strong>71 BC: the last battle</strong><span>The rebels are defeated near the river Sele. Some 6,000 prisoners are crucified along the Appian Way.</span></li></ol>
+  <ol class="eras2 eras2--seis"><li><strong>Before 73 BC</strong><span>Spartakos trains as a gladiator in the ludus of Batiatus, in Capua.</span><em>The adventure is here</em><div class="hs-mini"><img class="hs-heroi--g" src="img/spartakos/rosto-gannicus.webp" alt="Gannicus" width="320" height="320" loading="lazy"><img class="hs-heroi--c" src="img/spartakos/rosto-crixus.webp" alt="Crixus" width="320" height="320" loading="lazy"><img class="hs-heroi--s" src="img/spartakos/rosto-spartakos.webp" alt="Spartakos" width="320" height="320" loading="lazy"><b>Chapters 1 to 11</b></div></li><li><strong>73 BC: the escape</strong><span>He breaks out with more than seventy gladiators and takes refuge on Mount Vesuvius.</span><em>The adventure is here</em><div class="hs-mini"><img class="hs-heroi--g" src="img/spartakos/rosto-gannicus.webp" alt="Gannicus" width="320" height="320" loading="lazy"><img class="hs-heroi--c" src="img/spartakos/rosto-crixus.webp" alt="Crixus" width="320" height="320" loading="lazy"><img class="hs-heroi--s" src="img/spartakos/rosto-spartakos.webp" alt="Spartakos" width="320" height="320" loading="lazy"><b>Chapter 12</b></div></li><li><strong>73 BC: the rebellion</strong><span>They defeat the first Roman troops, and thousands of slaves join them. The Third Servile War begins.</span></li><li><strong>72 BC: the consuls</strong><span>Crixus dies near Mount Garganus. Spartakos then defeats the armies of both consuls.</span></li><li><strong>71 BC: Crassus</strong><span>Rome gives the war to Crassus, who traps the rebels in the south of Italy.</span></li><li><strong>71 BC: the last battle</strong><span>The rebels are defeated near the river Sele. Some 6,000 prisoners are crucified along the Appian Way.</span></li></ol>
   <p class="nota">The game in development shows the ludus, the arena and the escape.</p>
 </section>
 <section class="bloco" id="imagens">
@@ -74,7 +84,8 @@
 </main>
 <div id="pe"></div>
 <script src="js/content.js?v=20261229b"></script>
-<script src="js/titles-pt.js?v=20261229c"></script>
+<script src="js/titles-pt.js?v=20261229d"></script>
+<script src="js/historia-spartakos.js?v=2"></script>
 <script src="js/titles.js?v=20261229d"></script>
 </body>
 </html>
