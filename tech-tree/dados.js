@@ -209,10 +209,7 @@ window.ARVORE = {
       { id: 'geo', nome: { pt: 'Geométrico', en: 'Geometric' }, img: 'img/tema/geo/hoplita_cima.webp' },
       { id: 'guerra', nome: { pt: 'Mapa militar', en: 'Military map' }, img: 'img/tema/guerra/hoplita_cima.webp' }
     ],
-    hoc2: [
-      { id: 'soldados', nome: { pt: 'Soldados', en: 'Soldiers' }, img: 'img/tema/soldados/hoplita_cima.webp' },
-      { id: 'geo', nome: { pt: 'Formas geométricas', en: 'Geometric shapes' }, img: 'img/tema/geo/hoplita_cima.webp' }
-    ]
+    hoc2: []   /* o HoC II só tem as imagens dele: IMG_HOC2 em temas.js */
   },
 
   /* textos fixos da página */
@@ -220,6 +217,16 @@ window.ARVORE = {
     titulo:    { pt: 'Árvore de tecnologias', en: 'Technology tree' },
     tema:      { pt: 'Tema', en: 'Theme' },
     semTema:   { pt: 'Ainda não tem desenho neste tema. Vês o desenho normal.', en: 'No picture in this theme yet. You see the normal drawing.' },
+    perto:     { pt: 'Perto', en: 'Close' },
+    grupo:     { pt: 'Grupo', en: 'Group' },
+    longe:     { pt: 'Longe', en: 'Far' },
+    zoom:      { pt: 'Distância da câmara', en: 'Camera distance' },
+    formacao:  { pt: 'Formação', en: 'Formation' },
+    jogo:      { pt: 'Jogo', en: 'Game' },
+    notaPerto: { pt: 'Imagem 3D feita com o soldado do jogo.', en: '3D picture made with the soldier from the game.' },
+    notaGrupo: { pt: 'Escolhe uma formação e os homens mudam de lugar.', en: 'Choose a formation and the men change places.' },
+    notaLonge: { pt: 'Ao afastar a câmara, cada soldado passa a uma forma que aponta para a frente.', en: 'When the camera moves away, each soldier becomes a shape that points forward.' },
+    outroModelo:{ pt: 'O modelo desta cultura está em desenvolvimento. Vês o de outra cultura.', en: 'This culture’s model is in development. You see one from another culture.' },
     semImg3D:  { pt: 'Ainda sem imagem do jogo.', en: 'No picture from the game yet.' },
     semTemaEd: { pt: 'Os edifícios ainda não têm desenho neste tema.', en: 'Buildings have no picture in this theme yet.' },
     rascunho:  { pt: 'Em desenvolvimento', en: 'In development' },

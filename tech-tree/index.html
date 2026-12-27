@@ -17,7 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Oswald:wght@700&family=Lato:ital,wght@0,400;0,700;1,400&family=Alegreya:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css?v=20261226m">
   <link rel="stylesheet" href="../css/titles.css?v=20261227j">
-  <link rel="stylesheet" href="arvore.css?v=20261227a">
+  <link rel="stylesheet" href="arvore.css?v=20261227f">
 </head>
 <body data-page="hoc" data-raiz="../" data-linguas="2">
 <script>if (/[?&]jogo=hoc2\b/.test(location.search)) document.body.dataset.page = 'hoc2';</script>
@@ -25,6 +25,7 @@
 <section class="arv"><div class="arv__dentro">
   <a class="arv__volta" id="volta" href="../hoc.html"></a>
   <h1 data-ui="titulo"></h1>
+  <div class="jogos2" id="jogos2" role="group"><button type="button" data-g="hoc2">Hero of Cultures II</button><button type="button" data-g="hoc">HoC Mobile</button></div>
 </div></section>
 <div class="mapa"><div class="mapa__dentro">
   <p class="aviso"><strong data-ui="rascunho"></strong> <span id="aviso"></span></p>
@@ -34,16 +35,15 @@
       <div class="vista" id="vista" role="group" aria-labelledby="vistaRot"><span id="vistaRot" data-ui="vista"></span><button type="button" data-o="cima" data-ui="cima"></button><button type="button" data-o="lado" data-ui="lado"></button></div></div>
     <div class="tempo-linha" id="culturas" role="group"></div>
     <div class="arvore" id="arvore" role="group"></div>
-    <section class="ficha" aria-live="polite"><svg id="campo" viewBox="0 0 600 420" role="img"></svg><img id="edGrande" alt="" hidden><div id="fichaTxt"></div><div class="duas" id="duas"></div></section>
+    <section class="ficha" aria-live="polite"><div class="caixa" id="caixa"><svg id="campo" viewBox="0 0 600 420" role="img"></svg><div class="zoom" role="group"><button type="button" data-z="perto" data-ui="perto"></button><button type="button" data-z="longe" data-ui="longe"></button></div></div><div class="caixa2" id="caixa2" hidden><div class="palco2" id="palco2" role="img"></div><div class="vistas2" role="group"><button type="button" data-z="perto" data-ui="perto"></button><button type="button" data-z="grupo" data-ui="grupo"></button><button type="button" data-z="longe" data-ui="longe"></button></div></div><img id="edGrande" alt="" hidden><div id="fichaTxt"></div><div class="duas" id="duas"></div></section>
   </main>
 </div></div>
 <div id="pe"></div>
 <script src="../js/content.js?v=20261227r"></script>
 <script src="../js/titles-pt.js?v=20261227w"></script>
 <script src="../js/titles.js?v=20261227r"></script>
-<script>(function () { var x = TITULOS.filter(function (t) { return t.id === document.body.dataset.page; })[0], a = document.getElementById('volta'); a.href = x.href; a.textContent = x.nome; })();</script>
-<script src="dados.js?v=20261227a"></script>
-<script src="temas.js?v=31"></script>
-<script src="arvore.js?v=20261227b"></script>
+<script src="dados.js?v=20261227c"></script>
+<script src="temas.js?v=20261227d"></script>
+<script src="arvore.js?v=20261227c"></script>
 </body>
 </html>

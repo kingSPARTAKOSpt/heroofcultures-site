@@ -1,6 +1,10 @@
 /* feito por ferramentas/temas.py: que unidades têm desenho em cada tema */
 window.TEMAS_IMG = {"blocos": {"hoplita": "webp","legionario": "webp","arqueiro": "webp","peltasta": "webp","cavalaria_ligeira": "webp","cavalaria_pesada": "webp","aldeao": "webp","heroi": "webp"},"geo": {"hoplita": "webp","legionario": "webp","arqueiro": "webp","peltasta": "webp","cavalaria_ligeira": "webp","cavalaria_pesada": "webp","aldeao": "webp","heroi": "webp","lanceiro": "webp","piqueiro": "webp","rodeleiro": "webp","besteiro": "webp","espingardeiro": "webp","barca_nilo": "svg","pentecontera": "svg","fusta": "svg","liburna": "svg","gale_egipcia": "svg","trirreme": "svg","quinquerreme": "svg","coca": "svg","caravela": "svg","nau": "svg","galeao": "svg","canhao": "svg","carro": "svg"},"guerra": {"hoplita": "webp","legionario": "webp","arqueiro": "webp","peltasta": "webp","cavalaria_ligeira": "webp","cavalaria_pesada": "webp","aldeao": "webp","heroi": "webp","lanceiro": "webp","piqueiro": "webp","rodeleiro": "webp","besteiro": "webp","espingardeiro": "webp","barca_nilo": "svg","pentecontera": "svg","fusta": "svg","liburna": "svg","gale_egipcia": "svg","trirreme": "svg","quinquerreme": "svg","coca": "svg","caravela": "svg","nau": "svg","galeao": "svg","canhao": "svg","carro": "svg"},"soldados": {"hoplita": "webp","legionario": "webp","arqueiro": "webp","peltasta": "webp","cavalaria_ligeira": "webp","cavalaria_pesada": "webp","aldeao": "webp","heroi": "webp"}};
-/* Imagens do próprio HoC II, tiradas do jogo em 3D: img/hoc2/<unidade>.webp e img/hoc2/ed_<edifício>.webp.
-   Juntar aqui o nome de cada uma e, quando chegarem, mudar pronto para true. Até lá só se vê com ?jogo=hoc2&previa=1.
-   Quem não tiver imagem fica com um sinal neutro; nunca usar desenhos do HoC Mobile. */
-window.IMG_HOC2 = { pronto: false, tem: [] };
+/* Imagens do próprio HoC II, desenhadas a partir dos modelos 3D do jogo: img/hoc2/
+   <unidade>.webp = perto; <unidade>_m.webp = cartão; <unidade>_g.webp = um homem do grupo (_g90, _g180, _g-90 = virado, só para o quadrado oco).
+   de = regiões a que o modelo pertence; nas outras culturas aparece com um aviso. metros = largura da imagem de grupo.
+   Quem não está aqui fica com um sinal neutro e "Em desenvolvimento". Nunca usar aqui desenhos do HoC Mobile. */
+window.IMG_HOC2 = {
+  hoplita: { de: ['grecia'], metros: 3.6, vira: true }, legionario: { de: ['roma'], metros: 3.6 }, arqueiro: { de: ['roma'], metros: 3.6 }, peltasta: { de: ['grecia'], metros: 3.6 },
+  cavalaria_ligeira: { de: ['grecia'], metros: 5.4 }, cavalaria_pesada: { de: ['grecia'], metros: 5.4 }, heroi: { de: ['grecia'], metros: 3.6 }, aldeao: { de: ['portugal', 'espanha'], metros: 3.6 }
+};
