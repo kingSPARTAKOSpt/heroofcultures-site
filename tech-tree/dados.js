@@ -20,7 +20,7 @@ window.ARVORE = {
 
   /* EXEMPLO: a lista de culturas foi pedida pelo utilizador; as datas, as unidades e os nomes delas são PROPOSTA, por aprovar.
      regiao: culturas da mesma região ficam seguidas.
-     epoca: era da História a que pertence (lista epocas); null = o utilizador ainda não disse, e não aparece nada.
+     epoca: era da História a que pertence (lista epocas); null = por decidir, e não aparece nada.
      anos: primeiro e último ano da cultura na linha do tempo.
      unidades: as que tem; as outras ficam a cinzento.
      desenhos: finais das imagens próprias (img/..._mk.png), por ordem de preferência. nomes: nomes próprios de unidades comuns.
@@ -30,7 +30,7 @@ window.ARVORE = {
     { id: 'imperio_novo', regiao: 'egipto', epoca: 'primeiros', nome: { pt: 'Império Novo (Egito)', en: 'New Kingdom (Egypt)' }, anos: [-1550, -1070], desenhos: ['eg'], casas: 'egipcios', edificios: null,
       unidades: ['lanceiro', 'arqueiro', 'carro', 'heroi', 'aldeao', 'gale_egipcia', 'barca_nilo'],
       nomes: { heroi: { pt: 'Faraó', en: 'Pharaoh' } } },
-    { id: 'egipto_ptolemaico', regiao: 'egipto', epoca: null, nome: { pt: 'Egito Ptolemaico', en: 'Ptolemaic Egypt' }, anos: [-305, -30], desenhos: ['eg', 'mk', 'gr'], casas: 'egipcios', edificios: null,
+    { id: 'egipto_ptolemaico', regiao: 'egipto', epoca: 'antigos', nome: { pt: 'Egito Ptolemaico', en: 'Ptolemaic Egypt' }, anos: [-305, -30], desenhos: ['eg', 'mk', 'gr'], casas: 'egipcios', edificios: null,
       unidades: ['piqueiro', 'arqueiro', 'peltasta', 'cavalaria_ligeira', 'heroi', 'aldeao', 'trirreme', 'quinquerreme'], especiais: { piqueiro: ['falange'] },
       nomes: { piqueiro: { pt: 'Falangita', en: 'Phalangite' }, heroi: { pt: 'Faraó', en: 'Pharaoh' } } },
     { id: 'grecia_antiga', regiao: 'grecia', epoca: 'antigos', nome: { pt: 'Grécia Antiga', en: 'Ancient Greece' }, anos: [-800, -480], desenhos: ['gr'], casas: 'gregos', edificios: null,
@@ -40,6 +40,11 @@ window.ARVORE = {
     { id: 'macedonios', regiao: 'grecia', epoca: 'antigos', nome: { pt: 'Macedónios', en: 'Macedonians' }, anos: [-359, -168], desenhos: ['mk', 'gr'], casas: 'gregos', edificios: null,
       unidades: ['piqueiro', 'arqueiro', 'peltasta', 'cavalaria_ligeira', 'cavalaria_pesada', 'heroi', 'aldeao', 'trirreme', 'quinquerreme'], especiais: { piqueiro: ['falange'] },
       nomes: { piqueiro: { pt: 'Falangita', en: 'Phalangite' }, cavalaria_pesada: { pt: 'Compa\u00adnheiro', en: 'Companion' }, heroi: { pt: 'Rei', en: 'King' } } },
+    /* Cartago: decidida em 2026-12-27. Datas tradicionais: fundação e fim da Terceira Guerra Púnica. No HoC II só o quinquerreme já existe em 3D.
+       Ainda não há desenhos cartagineses: soldados, trirreme e edifícios vêm dos gregos; quinquerreme dos macedónios. */
+    { id: 'cartago', regiao: 'cartago', epoca: 'antigos', nome: { pt: 'Cartago', en: 'Carthage' }, anos: [-814, -146], desenhos: ['gr', 'mk', 'vermelho'], casas: 'gregos', edificios: null,
+      unidades: ['hoplita', 'peltasta', 'cavalaria_ligeira', 'cavalaria_pesada', 'heroi', 'aldeao', 'trirreme', 'quinquerreme'], especiais: { hoplita: ['falange'] },
+      nomes: { hoplita: { pt: 'Lanceiro líbio', en: 'Libyan spearman' }, peltasta: { pt: 'Lançador de dardos', en: 'Javelin thrower' }, cavalaria_ligeira: { pt: 'Cavalaria númida', en: 'Numidian cavalry' }, heroi: { pt: 'General', en: 'General' } } },
     { id: 'republica_romana', regiao: 'roma', epoca: 'antigos', nome: { pt: 'República Romana', en: 'Roman Republic' }, anos: [-509, -27], desenhos: ['ro'], casas: 'romanos', edificios: null,
       unidades: ['legionario', 'peltasta', 'cavalaria_ligeira', 'heroi', 'aldeao', 'trirreme', 'quinquerreme'],
       nomes: { peltasta: { pt: 'Vélite', en: 'Velite' }, heroi: { pt: 'Cônsul', en: 'Consul' } } },

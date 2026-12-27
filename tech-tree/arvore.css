@@ -211,10 +211,10 @@
 .mapa2 .cu:hover { border-color: #e8b85c; } .mapa2 .cu.apagada { color: #8f93a1; border-style: dashed; }
 .mapa2 .cu[aria-pressed=true] { background: #e8b85c; border-color: #e8b85c; color: #17110a; font-weight: 700; }
 .mapa2 .eixo2 { padding: 12px 30px 0 30px; }
-.mapa2 .via { height: 86px; border: 0; }
+.mapa2 .via { height: 94px; border: 0; }
 .mapa2 .via i { height: 5px; bottom: auto; border: 0; border-radius: 3px; background: #e8b85c; } .mapa2 .via i.apagada { background: #3a4159; }
-.mapa2 #fio { position: absolute; top: 0; height: 48px; border-left: 2px solid #fff; margin-left: -1px; }
-.mapa2 #ano { top: 40px; } .mapa2 .via em { top: 68px; color: var(--tinta-2); font-size: .86rem; }
+.mapa2 #fio { position: absolute; top: 0; height: 56px; border-left: 2px solid #fff; margin-left: -1px; }
+.mapa2 #ano { top: 48px; } .mapa2 .via em { top: 76px; color: var(--tinta-2); font-size: .86rem; }
 .mapa2 #ano::-webkit-slider-runnable-track { background: linear-gradient(#59617c, #59617c) center / calc(100% - 22px) 3px no-repeat; } .mapa2 #ano::-moz-range-track { background: #59617c; }
 .mapa2 #ano::-webkit-slider-thumb { border-color: #17110a; background: #f3cf80; box-shadow: 0 0 0 1px #f3cf80; } .mapa2 #ano::-moz-range-thumb { border-color: #17110a; background: #f3cf80; }
 .mapa2 .quando { padding-left: 0; text-align: center; }
