@@ -31,6 +31,7 @@ window.HOC_L.id = {
   "hero.see": "Lihat cara kerjanya",
   "hero.state": "Segera hadir di Early Access untuk PC",
   "m.trailer": "Tonton trailer",
+  "m.regra": "Mengintip sebagai orang ketiga dan radar di pergelangan tangan",
   "m.rec": "Direkam di versi yang masih dikembangkan.",
   "md.t": "Dua mode, dua peta",
   "md.br": "Seluruh kota untuk diperebutkan. Kumpulkan perlengkapan dan jadilah yang terakhir bertahan.",

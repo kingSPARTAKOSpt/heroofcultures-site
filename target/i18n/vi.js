@@ -31,6 +31,7 @@ window.HOC_L.vi = {
   "hero.see": "Xem cách hoạt động",
   "hero.state": "Sắp ra mắt Early Access trên PC",
   "m.trailer": "Xem trailer",
+  "m.regra": "Nhìn lén ở góc nhìn thứ ba và radar trên cổ tay",
   "m.rec": "Quay từ phiên bản đang phát triển.",
   "md.t": "Hai chế độ, hai bản đồ",
   "md.br": "Cả một thành phố để tranh giành. Nhặt trang bị và là người trụ lại cuối cùng.",

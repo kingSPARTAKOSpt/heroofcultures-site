@@ -31,6 +31,7 @@ window.HOC_L.tl = {
   "hero.see": "Tingnan kung paano gumagana",
   "hero.state": "Parating na sa Early Access sa PC",
   "m.trailer": "Panoorin ang trailer",
+  "m.regra": "Pagsilip sa third person at ang radar sa pulso",
   "m.rec": "Kuha mula sa bersyong ginagawa pa.",
   "md.t": "Dalawang mode, dalawang mapa",
   "md.br": "Isang buong lungsod na paglalabanan. Mag-ipon ng gamit at maging huling nakatayo.",

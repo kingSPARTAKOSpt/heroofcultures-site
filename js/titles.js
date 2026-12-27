@@ -100,7 +100,12 @@ var NOME_2D = 'HoC\u00a0Mobile';
   document.querySelectorAll('[data-lojas]').forEach(function (e) { e.innerHTML = preco(e.dataset.lojas) + selos(LOJAS[e.dataset.lojas]); });
   /* TARGET Mobile: vídeo e imagens dentro da secção #mobile; ligam-se em separado (trailer, fotos).
      Ficheiros: video/target-trailer-en e -pt (.mp4 e .jpg); target/img/movel-1.webp, -2, ... uma por legenda (1600x900). Ao trocar um ficheiro, aumentar v.
-     soEn: true = o vídeo inglês serve para todas as línguas. */
+     soEn: true = o vídeo inglês serve para todas as línguas.
+     O vídeo target-trailer FICA sempre (decisão do utilizador, 2026-12-27). O trailer novo entra antes dele: video/target-mobile-trailer-en (.mp4 e .jpg), só em inglês, e NOVO.movel a true.
+     NOVO.pc: futuro trailer do TARGET de PC, no cimo da página: video/target-pc-trailer-en (.mp4 e .jpg). Cada vídeo diz de que versão é. */
+  var NOVO = { movel: false, movelV: 1, pc: false, pcV: 1 };
+  var filme = function (f, v, so, nome) { return '<video class="filme"' + (so ? ' data-so-en' : '') + ' controls playsinline preload="none" width="1280" height="720" poster="' + R + 'video/' + f + '-en.jpg?v=' + v + '" src="' + R + 'video/' + f + '-en.mp4?v=' + v + '" aria-label="' + nome + '"></video><p class="nota" data-i18n="m.rec">Recorded in the version in development.</p>'; };
+  if (page === 'target' && NOVO.pc) document.querySelector('section.titulo').insertAdjacentHTML('afterend', '<section class="bloco" id="trailer-pc"><small class="versao-video">TARGET · PC</small><h2 data-i18n="m.trailer">Watch the trailer</h2>' + filme('target-pc-trailer', NOVO.pcV, true, 'TARGET PC trailer') + '</section>');
   var MOVEL = { trailer: true, fotos: true, v: 3, soEn: false, imagens: [
     ['Third person sees more', 'Peek over cover without stepping out.'],
     ['And gets seen', 'The other players see your outline, even behind a wall.'],
@@ -115,9 +120,10 @@ var NOME_2D = 'HoC\u00a0Mobile';
     [['br', 'Battle Royale', 'A whole city to fight over. Gear up and be the last one standing.'], ['arena', 'Arena', 'Five against five, round after round, in an industrial zone.']].map(function (m) {
       return '<figure><img src="img/modo-' + m[0] + '.webp?v=' + MODOS.v + '" alt="' + m[1] + '" width="1600" height="900" loading="lazy"><figcaption><small data-i18n="map.kicker">In development</small><strong>' + m[1] + '</strong><span data-i18n="md.' + m[0] + '">' + m[2] + '</span></figcaption></figure>';
     }).join('') + '</div>';
-  if ($('movel-media') && (MOVEL.trailer || MOVEL.fotos)) {
+  if ($('movel-media') && (NOVO.movel || MOVEL.trailer || MOVEL.fotos)) {
     var foto = function (i, x) { return '<img src="img/movel-' + (i + 1) + '.webp?v=' + MOVEL.v + '" alt="" width="1600" height="900" loading="lazy"' + (x || '') + '>'; };
-    $('movel-media').innerHTML = (!MOVEL.trailer ? '' : '<h3 data-i18n="m.trailer">Watch the trailer</h3><video class="filme"' + (MOVEL.soEn ? ' data-so-en' : '') + ' controls playsinline preload="none" width="1280" height="720" poster="' + R + 'video/target-trailer-en.jpg?v=' + MOVEL.v + '" src="' + R + 'video/target-trailer-en.mp4?v=' + MOVEL.v + '" aria-label="TARGET Mobile trailer"></video><p class="nota" data-i18n="m.rec">Recorded in the version in development.</p>') + (!MOVEL.fotos ? '' :
+    $('movel-media').innerHTML = (!NOVO.movel ? '' : '<small class="versao-video">TARGET Mobile</small><h3 data-i18n="m.trailer">Watch the trailer</h3>' + filme('target-mobile-trailer', NOVO.movelV, true, 'TARGET Mobile trailer')) +
+      (!MOVEL.trailer ? '' : (NOVO.movel ? '<small class="versao-video">TARGET Mobile</small><h3 data-i18n="m.regra">Peeking in third person and the wrist radar</h3>' : '<h3 data-i18n="m.trailer">Watch the trailer</h3>') + filme('target-trailer', MOVEL.v, MOVEL.soEn, NOVO.movel ? 'TARGET Mobile: peeking and the radar' : 'TARGET Mobile trailer')) + (!MOVEL.fotos ? '' :
       '<div class="galeria galeria--' + MOVEL.imagens.length + '"><figure>' + foto(0) + '<figcaption aria-live="polite"><strong>' + MOVEL.imagens[0][0] + '</strong><span>' + MOVEL.imagens[0][1] + '</span></figcaption></figure><div class="galeria__mini">' +
       MOVEL.imagens.map(function (x, i) { return '<button aria-label="' + x[0] + '" aria-pressed="' + !i + '" data-t="' + x[0] + '" data-d="' + x[1] + '">' + foto(i) + '</button>'; }).join('') + '</div></div><p class="nota" data-i18n="m.img">Pictures from the version in development.</p>');
   }
@@ -132,7 +138,7 @@ var NOME_2D = 'HoC\u00a0Mobile';
   };
   if (LINGUAS.length > 2 && lingua !== 'en' && lingua !== 'pt') {
     var carrega = function (src, depois) { var s = document.createElement('script'); s.src = src; s.onload = s.onerror = depois; document.head.appendChild(s); };
-    carrega(R + 'js/titles-mais.js?v=1', function () { carrega('i18n/' + lingua + '.js?v=20261228a', function () { textos(); traduzPagina((window.TEXTOS_L || {})[lingua]); }); });
+    carrega(R + 'js/titles-mais.js?v=1', function () { carrega('i18n/' + lingua + '.js?v=20261228d', function () { textos(); traduzPagina((window.TEXTOS_L || {})[lingua]); }); });
     document.documentElement.lang = { br: 'pt-BR', tl: 'fil', zh: 'zh-CN' }[lingua] || lingua;
   } else textos();
   var ab = document.querySelector('.abertura');

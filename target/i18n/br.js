@@ -31,6 +31,7 @@ window.HOC_L.br = {
   "hero.see": "Veja como funciona",
   "hero.state": "Em breve em Early Access no PC",
   "m.trailer": "Assista ao trailer",
+  "m.regra": "Espiar em terceira pessoa e o radar no pulso",
   "m.rec": "Gravado na versão em desenvolvimento.",
   "md.t": "Dois modos, dois mapas",
   "md.br": "Uma cidade inteira em disputa. Pegue equipamento e seja o último de pé.",

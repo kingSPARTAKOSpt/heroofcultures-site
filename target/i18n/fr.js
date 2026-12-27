@@ -31,6 +31,7 @@ window.HOC_L.fr = {
   "hero.see": "Voir comment ça marche",
   "hero.state": "Bientôt en Early Access sur PC",
   "m.trailer": "Voir la bande-annonce",
+  "m.regra": "Regarder en troisième personne et le radar au poignet",
   "m.rec": "Enregistré sur la version en développement.",
   "md.t": "Deux modes, deux cartes",
   "md.br": "Une ville entière à disputer. Équipez-vous et soyez le dernier debout.",

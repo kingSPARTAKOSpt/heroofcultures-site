@@ -31,6 +31,7 @@ window.HOC_L.tr = {
   "hero.see": "Nasıl çalıştığını gör",
   "hero.state": "Yakında PC’de Early Access’te",
   "m.trailer": "Fragmanı izle",
+  "m.regra": "Üçüncü şahısta gözetleme ve bilekteki radar",
   "m.rec": "Geliştirilmekte olan sürümde kaydedildi.",
   "md.t": "İki mod, iki harita",
   "md.br": "Savaşacak koca bir şehir. Ekipmanını topla ve ayakta kalan son kişi ol.",

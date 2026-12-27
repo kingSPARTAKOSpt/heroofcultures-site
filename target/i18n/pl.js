@@ -31,6 +31,7 @@ window.HOC_L.pl = {
   "hero.see": "Zobacz, jak to działa",
   "hero.state": "Wkrótce w Early Access na PC",
   "m.trailer": "Obejrzyj zwiastun",
+  "m.regra": "Wyglądanie w trzeciej osobie i radar na nadgarstku",
   "m.rec": "Nagrano w wersji rozwojowej.",
   "md.t": "Dwa tryby, dwie mapy",
   "md.br": "Całe miasto do walki. Zbierz sprzęt i zostań ostatnim na nogach.",
