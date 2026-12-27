@@ -7,5 +7,7 @@ window.TEMAS_IMG = {"blocos": {"hoplita": "webp","legionario": "webp","arqueiro"
 /* cena: true = fotografia do jogo com fundo (navios); sem isso, é um recorte sem fundo. As imagens entram com HoCsite/rascunho-arvore-hoc2/navios_no_site.py */
 window.IMG_HOC2 = {
   hoplita: { de: ['grecia'], metros: 3.6, vira: true }, legionario: { de: ['roma'], metros: 3.6 }, arqueiro: { de: ['roma'], metros: 3.6 }, peltasta: { de: ['grecia'], metros: 3.6 },
-  cavalaria_ligeira: { de: ['grecia'], metros: 5.4 }, cavalaria_pesada: { de: ['grecia'], metros: 5.4 }, heroi: { de: ['grecia'], metros: 3.6 }, aldeao: { de: ['portugal', 'espanha'], metros: 3.6 }
+  cavalaria_ligeira: { de: ['grecia'], metros: 5.4 }, cavalaria_pesada: { de: ['grecia'], metros: 5.4 }, heroi: { de: ['grecia'], metros: 3.6 }, aldeao: { de: ['portugal', 'espanha'], metros: 3.6 },
+  /* navios: imagens 3D feitas com os modelos do jogo (não são capturas). por = ficheiro próprio de uma região */
+  caravela: { de: ['portugal'], metros: 30 }, nau: { de: ['portugal', 'espanha'], metros: 30, por: { espanha: 'nau_espanha' } }, quinquerreme: { de: ['roma', 'cartago'], metros: 30, por: { cartago: 'quinquerreme_cartago' } }
 };

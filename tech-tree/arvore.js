@@ -7,7 +7,9 @@
   /* HoC II: imagens do próprio jogo (temas.js) e aspecto próprio */
   var D3 = window.IMG_HOC2, h2 = function () { return JOGO === 'hoc2'; };
   var SINAL = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M32 12l17 6v13c0 11-7 18-17 23-10-5-17-12-17-23V18z" fill="none" stroke="#8b7a58" stroke-width="2.5" stroke-dasharray="5 4"/></svg>');
-  var img3D = function (f, fim) { return D3[f] ? 'img/hoc2/' + f + (fim || '') + '.webp' : SINAL; };
+  var img3D = function (f, fim) { return D3[f] ? 'img/hoc2/' + fich(f) + (fim || '') + '.webp' : SINAL; };
+  /* o ficheiro da unidade na cultura à vista (a primeira que a tem) */
+  var fich = function (f) { var p = D3[f] && D3[f].por, c = p && !livre() && vivas().filter(function (c) { return c.unidades.indexOf(f) >= 0; })[0]; return c && p[c.regiao] || f; };
   var tema = guardar('hoc-tema-hoc'); if (!TEMAS.some(function (x) { return x.id === tema; })) tema = TEMAS[0].id;
   /* escolha actual: unidade, forma do grupo e o que a ficha explica (unidade, forma, especial ou habilidade) */
   var zoom = 'perto', olhar = 'lado';   /* vista do jogo: 'cima' ou 'lado' (isométrica) */
@@ -158,12 +160,12 @@
   var FORMAS_U = function () { return A.formas.map(function (f) { return f.id; }).concat(un.especiais); };
   function palco2() {
     var m3 = D3[un.id], P = $('palco2'), W = P.clientWidth, H = P.clientHeight, L = un.soldado ? metros(forma, un.cavalo) : [[0, 0, 0]], h = '';
-    var z = !m3 ? 'sem' : zoom === 'grupo' && !un.soldado ? 'perto' : zoom;
-    document.querySelectorAll('.vistas2 [data-z]').forEach(function (b) { b.hidden = b.dataset.z === 'grupo' && !un.soldado; b.disabled = !m3; b.setAttribute('aria-pressed', b.dataset.z === z); });
+    var z = !m3 ? 'sem' : un.navio || zoom === 'grupo' && !un.soldado ? 'perto' : zoom;
+    document.querySelectorAll('.vistas2 [data-z]').forEach(function (b) { b.hidden = b.dataset.z === 'grupo' && !un.soldado || b.dataset.z === 'longe' && !!un.navio; b.disabled = !m3; b.setAttribute('aria-pressed', b.dataset.z === z); });
     P.className = 'palco2 palco2--' + z;
     P.setAttribute('aria-label', nome(un).replace(/\u00ad/g, '') + (z === 'grupo' || z === 'longe' ? ': ' + t(formaDe(forma).nome) : ''));
     if (z === 'sem') h = '<img class="sinal2" src="' + SINAL + '" alt=""><p>' + ui('navioEst') + '</p>';
-    else if (z === 'perto') h = '<img class="retrato' + (m3.cena ? ' retrato--cena' : '') + '" src="' + img3D(un.id) + '" alt="">';
+    else if (z === 'perto') h = '<img class="retrato' + (m3.cena ? ' retrato--cena' : un.navio ? ' retrato--navio' : '') + '" src="' + img3D(un.id) + '" alt="">';
     if (z === 'sem' || z === 'perto') { if (P.dataset.h !== h) { P.innerHTML = h; P.dataset.h = h; } return; }
     /* os mesmos homens ficam no ecrã e mudam de lugar */
     var quem = z + un.id;
@@ -183,7 +185,7 @@
   }
   function ficha2() {
     var e = A.especiais[forma], m3 = D3[un.id], c = aCultura(), h = '<h2>' + nome(un).replace(/\u00ad/g, '') + '</h2>' + linhaPreco(un);
-    if (!m3) h += '<p class="prop"><strong>' + ui('navioEst') + '</strong> ' + ui('semImg3D') + '</p>';
+    if (!m3 || un.navio) h += '<p class="prop"><strong>' + ui('navioEst') + '</strong>' + (m3 ? '' : ' ' + ui('semImg3D')) + '</p>';
     if (!tem(un.id)) h += '<p class="nao-tem">' + ui(ano == null ? 'naoTem' : 'naoTemAno') + '</p>';
     else if (m3 && m3.de && c && m3.de.indexOf(c.regiao) < 0) h += '<p class="prop">' + ui('outroModelo') + '</p>';
     if (un.soldado) h += '<div class="formas2" role="group" aria-label="' + ui('formacao') + '">' + FORMAS_U().map(function (f) {
@@ -196,7 +198,7 @@
       h += '<h3>' + t(e.nome) + (un.proposta ? ' <small>(' + ui('proposta').toLowerCase() + ')</small>' : '') + '</h3>' + (tem(un.id) && !temEsp(un.id, forma) ? '<p class="nao-tem">' + ui('naoTemEsp') + '</p>' : '') + '<ul>' + ef(e.bom, 'mais', '+') + ef(e.mau, 'menos', '−') + '</ul><p class="tempo"><span style="flex:' + e.dura + '">' + ui('dura') + ' ' + e.dura + ' s</span><span style="flex:' + e.recarga + '">' + ui('recarga') + ' ' + e.recarga + ' s</span></p>';
     } else if (un.soldado) h += '<h3>' + t(formaDe(forma).nome) + '</h3><p>' + ui('semRecarga') + '</p>';
     else if (un.navio) h += '<p>' + t(un.texto) + ' ' + ui('navioUm2') + '</p>';
-    if (m3) h += '<p class="nota2">' + ui(zoom === 'longe' ? 'notaLonge' : zoom === 'grupo' && un.soldado ? 'notaGrupo' : 'notaPerto') + '</p>';
+    if (m3) h += '<p class="nota2">' + ui(un.navio ? 'notaNavio' : zoom === 'longe' ? 'notaLonge' : zoom === 'grupo' && un.soldado ? 'notaGrupo' : 'notaPerto') + '</p>';
     $('fichaTxt').innerHTML = h;
     palco2();
   }

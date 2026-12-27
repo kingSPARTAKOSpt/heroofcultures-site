@@ -239,6 +239,7 @@ window.ARVORE = {
     formacao:  { pt: 'Formação', en: 'Formation' },
     jogo:      { pt: 'Jogo', en: 'Game' },
     notaPerto: { pt: 'Imagem 3D feita com o soldado do jogo.', en: '3D picture made with the soldier from the game.' },
+    notaNavio: { pt: 'Imagem 3D feita com o modelo do jogo.', en: '3D picture made with the model from the game.' },
     notaGrupo: { pt: 'Escolhe uma formação e os homens mudam de lugar.', en: 'Choose a formation and the men change places.' },
     notaLonge: { pt: 'Ao afastar a câmara, cada soldado passa a uma forma que aponta para a frente.', en: 'When the camera moves away, each soldier becomes a shape that points forward.' },
     outroModelo:{ pt: 'O modelo desta cultura está em desenvolvimento. Vês o de outra cultura.', en: 'This culture’s model is in development. You see one from another culture.' },
