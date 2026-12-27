@@ -8,44 +8,54 @@ window.ARVORE = {
   /* linha do tempo: primeiro e último ano, e os anos escritos por baixo. Antes de Cristo = negativo. EXEMPLO. */
   tempo: { de: -1600, ate: 1700, marcas: [-1600, -1200, -800, -400, 1, 400, 800, 1200, 1600] },
 
+  /* ERAS DA HISTÓRIA, decididas pelo utilizador (2026-12-27). Há um DLC por era em cada jogo de estratégia. Sem preços: ainda não os deu.
+     Não confundir com as três eras de uma partida (eras, mais abaixo). acesso: 'base' (HoC II: incluída no jogo, nunca "grátis"; HoC Mobile: grátis) ou 'dlc'.
+     A barra vai do primeiro ao último ano das culturas da era; não se escrevem datas para a era. */
+  epocas: [
+    { id: 'primeiros',  acesso: 'dlc',  nome: { pt: 'Primeiros Reinos', en: 'The First Kingdoms' } },
+    { id: 'antigos',    acesso: 'base', nome: { pt: 'Impérios Antigos', en: 'Ancient Empires' } },
+    { id: 'romano',     acesso: 'dlc',  nome: { pt: 'Império Romano', en: 'Roman Empire' } },
+    { id: 'novo_mundo', acesso: 'dlc',  nome: { pt: 'Novo Mundo', en: 'New World' } }
+  ],
+
   /* EXEMPLO: a lista de culturas foi pedida pelo utilizador; as datas, as unidades e os nomes delas são PROPOSTA, por aprovar.
      regiao: culturas da mesma região ficam seguidas.
-     acesso: null ou 'pago' (DLC), provável, por confirmar; null = ainda não se falou disso e não aparece nada.
+     epoca: era da História a que pertence (lista epocas); null = o utilizador ainda não disse, e não aparece nada.
      anos: primeiro e último ano da cultura na linha do tempo.
      unidades: as que tem; as outras ficam a cinzento.
      desenhos: finais das imagens próprias (img/..._mk.png), por ordem de preferência. nomes: nomes próprios de unidades comuns.
      casas: de que cultura são as imagens dos edifícios (img/ed_<id>_<casas>.png). edificios: null = todos.
      especiais: formações de uma unidade nesta cultura, quando não são todas as que a unidade tem. */
   culturas: [
-    { id: 'imperio_novo', regiao: 'egipto', acesso: null, nome: { pt: 'Império Novo (Egito)', en: 'New Kingdom (Egypt)' }, anos: [-1550, -1070], desenhos: ['eg'], casas: 'egipcios', edificios: null,
+    { id: 'imperio_novo', regiao: 'egipto', epoca: 'primeiros', nome: { pt: 'Império Novo (Egito)', en: 'New Kingdom (Egypt)' }, anos: [-1550, -1070], desenhos: ['eg'], casas: 'egipcios', edificios: null,
       unidades: ['lanceiro', 'arqueiro', 'carro', 'heroi', 'aldeao', 'gale_egipcia', 'barca_nilo'],
       nomes: { heroi: { pt: 'Faraó', en: 'Pharaoh' } } },
-    { id: 'egipto_ptolemaico', regiao: 'egipto', acesso: null, nome: { pt: 'Egito Ptolemaico', en: 'Ptolemaic Egypt' }, anos: [-305, -30], desenhos: ['eg', 'mk', 'gr'], casas: 'egipcios', edificios: null,
+    { id: 'egipto_ptolemaico', regiao: 'egipto', epoca: null, nome: { pt: 'Egito Ptolemaico', en: 'Ptolemaic Egypt' }, anos: [-305, -30], desenhos: ['eg', 'mk', 'gr'], casas: 'egipcios', edificios: null,
       unidades: ['piqueiro', 'arqueiro', 'peltasta', 'cavalaria_ligeira', 'heroi', 'aldeao', 'trirreme', 'quinquerreme'], especiais: { piqueiro: ['falange'] },
       nomes: { piqueiro: { pt: 'Falangita', en: 'Phalangite' }, heroi: { pt: 'Faraó', en: 'Pharaoh' } } },
-    { id: 'grecia_antiga', regiao: 'grecia', acesso: null, nome: { pt: 'Grécia Antiga', en: 'Ancient Greece' }, anos: [-800, -480], desenhos: ['gr'], casas: 'gregos', edificios: null,
+    { id: 'grecia_antiga', regiao: 'grecia', epoca: 'antigos', nome: { pt: 'Grécia Antiga', en: 'Ancient Greece' }, anos: [-800, -480], desenhos: ['gr'], casas: 'gregos', edificios: null,
       unidades: ['hoplita', 'arqueiro', 'cavalaria_ligeira', 'heroi', 'aldeao', 'pentecontera', 'trirreme'] },
-    { id: 'grecia_classica', regiao: 'grecia', acesso: null, nome: { pt: 'Grécia Clássica', en: 'Classical Greece' }, anos: [-480, -323], desenhos: ['gr'], casas: 'gregos', edificios: null,
+    { id: 'grecia_classica', regiao: 'grecia', epoca: 'antigos', nome: { pt: 'Grécia Clássica', en: 'Classical Greece' }, anos: [-480, -323], desenhos: ['gr'], casas: 'gregos', edificios: null,
       unidades: ['hoplita', 'arqueiro', 'peltasta', 'cavalaria_ligeira', 'heroi', 'aldeao', 'pentecontera', 'trirreme'] },
-    { id: 'macedonios', regiao: 'grecia', acesso: null, nome: { pt: 'Macedónios', en: 'Macedonians' }, anos: [-359, -168], desenhos: ['mk', 'gr'], casas: 'gregos', edificios: null,
+    { id: 'macedonios', regiao: 'grecia', epoca: 'antigos', nome: { pt: 'Macedónios', en: 'Macedonians' }, anos: [-359, -168], desenhos: ['mk', 'gr'], casas: 'gregos', edificios: null,
       unidades: ['piqueiro', 'arqueiro', 'peltasta', 'cavalaria_ligeira', 'cavalaria_pesada', 'heroi', 'aldeao', 'trirreme', 'quinquerreme'], especiais: { piqueiro: ['falange'] },
       nomes: { piqueiro: { pt: 'Falangita', en: 'Phalangite' }, cavalaria_pesada: { pt: 'Compa\u00adnheiro', en: 'Companion' }, heroi: { pt: 'Rei', en: 'King' } } },
-    { id: 'republica_romana', regiao: 'roma', acesso: null, nome: { pt: 'República Romana', en: 'Roman Republic' }, anos: [-509, -27], desenhos: ['ro'], casas: 'romanos', edificios: null,
+    { id: 'republica_romana', regiao: 'roma', epoca: 'antigos', nome: { pt: 'República Romana', en: 'Roman Republic' }, anos: [-509, -27], desenhos: ['ro'], casas: 'romanos', edificios: null,
       unidades: ['legionario', 'peltasta', 'cavalaria_ligeira', 'heroi', 'aldeao', 'trirreme', 'quinquerreme'],
       nomes: { peltasta: { pt: 'Vélite', en: 'Velite' }, heroi: { pt: 'Cônsul', en: 'Consul' } } },
-    { id: 'imperio_romano', regiao: 'roma', acesso: null, nome: { pt: 'Império Romano', en: 'Roman Empire' }, anos: [-27, 476], desenhos: ['ro'], casas: 'romanos', edificios: null,
+    { id: 'imperio_romano', regiao: 'roma', epoca: 'romano', nome: { pt: 'Império Romano', en: 'Roman Empire' }, anos: [-27, 476], desenhos: ['ro'], casas: 'romanos', edificios: null,
       unidades: ['legionario', 'arqueiro', 'cavalaria_ligeira', 'cavalaria_pesada', 'heroi', 'aldeao', 'trirreme', 'liburna'],
       nomes: { heroi: { pt: 'Imperador', en: 'Emperor' } } },
-    { id: 'reino_portugal', regiao: 'portugal', acesso: null, nome: { pt: 'Reino de Portugal', en: 'Kingdom of Portugal' }, anos: [1143, 1415], desenhos: ['pt'], casas: 'portugueses', especiais: { piqueiro: ['oco'] }, edificios: null,
+    { id: 'reino_portugal', regiao: 'portugal', epoca: 'novo_mundo', nome: { pt: 'Reino de Portugal', en: 'Kingdom of Portugal' }, anos: [1143, 1415], desenhos: ['pt'], casas: 'portugueses', especiais: { piqueiro: ['oco'] }, edificios: null,
       unidades: ['piqueiro', 'besteiro', 'cavalaria_ligeira', 'cavalaria_pesada', 'heroi', 'aldeao', 'coca', 'caravela'],
       nomes: { cavalaria_ligeira: { pt: 'Ginete', en: 'Jinete' }, cavalaria_pesada: { pt: 'Cavaleiro', en: 'Knight' }, heroi: { pt: 'Rei', en: 'King' }, coca: { pt: 'Barca', en: 'Barca' } } },
-    { id: 'imperio_portugues', regiao: 'portugal', acesso: null, nome: { pt: 'Império Português', en: 'Portuguese Empire' }, anos: [1415, 1600], desenhos: ['pt'], casas: 'portugueses', especiais: { piqueiro: ['oco'] }, edificios: null,
+    { id: 'imperio_portugues', regiao: 'portugal', epoca: 'novo_mundo', nome: { pt: 'Império Português', en: 'Portuguese Empire' }, anos: [1415, 1600], desenhos: ['pt'], casas: 'portugueses', especiais: { piqueiro: ['oco'] }, edificios: null,
       unidades: ['piqueiro', 'rodeleiro', 'besteiro', 'espingardeiro', 'cavalaria_ligeira', 'cavalaria_pesada', 'canhao', 'heroi', 'aldeao', 'nau', 'caravela', 'fusta'],
       nomes: { cavalaria_ligeira: { pt: 'Ginete', en: 'Jinete' }, cavalaria_pesada: { pt: 'Cavaleiro', en: 'Knight' }, canhao: { pt: 'Falcão', en: 'Falconet' }, heroi: { pt: 'Capitão', en: 'Captain' } } },
-    { id: 'reino_castela', regiao: 'espanha', acesso: null, nome: { pt: 'Reino de Castela', en: 'Kingdom of Castile' }, anos: [1065, 1479], desenhos: ['es'], casas: 'espanhois', especiais: { piqueiro: ['oco'] }, edificios: null,
+    { id: 'reino_castela', regiao: 'espanha', epoca: 'novo_mundo', nome: { pt: 'Reino de Castela', en: 'Kingdom of Castile' }, anos: [1065, 1479], desenhos: ['es'], casas: 'espanhois', especiais: { piqueiro: ['oco'] }, edificios: null,
       unidades: ['piqueiro', 'besteiro', 'cavalaria_ligeira', 'cavalaria_pesada', 'heroi', 'aldeao', 'coca', 'caravela'],
       nomes: { cavalaria_ligeira: { pt: 'Ginete', en: 'Jinete' }, cavalaria_pesada: { pt: 'Cavaleiro', en: 'Knight' }, heroi: { pt: 'Rei', en: 'King' } } },
-    { id: 'espanha', regiao: 'espanha', acesso: null, nome: { pt: 'Espanha', en: 'Spain' }, anos: [1479, 1600], desenhos: ['es'], casas: 'espanhois', especiais: { piqueiro: ['oco'] }, edificios: null,
+    { id: 'espanha', regiao: 'espanha', epoca: 'novo_mundo', nome: { pt: 'Espanha', en: 'Spain' }, anos: [1479, 1600], desenhos: ['es'], casas: 'espanhois', especiais: { piqueiro: ['oco'] }, edificios: null,
       unidades: ['piqueiro', 'rodeleiro', 'besteiro', 'espingardeiro', 'cavalaria_ligeira', 'cavalaria_pesada', 'canhao', 'heroi', 'aldeao', 'nau', 'caravela', 'galeao'],
       nomes: { espingardeiro: { pt: 'Arca\u00adbuceiro', en: 'Arque\u00adbusier' }, cavalaria_ligeira: { pt: 'Ginete', en: 'Jinete' }, cavalaria_pesada: { pt: 'Homem de armas', en: 'Man-at-arms' }, canhao: { pt: 'Lombarda', en: 'Lombard' }, heroi: { pt: 'Capitão', en: 'Captain' } } }
   ],
@@ -255,11 +265,14 @@ window.ARVORE = {
     niveis:    { pt: 'Dois níveis cada: um na era II, outro na era III. Preço por nível.', en: 'Two levels each: one in age II, one in age III. Price per level.' },
     edOutras:  { pt: 'O mesmo edifício noutras culturas', en: 'The same building in other cultures' },
     cultura:   { pt: 'Cultura', en: 'Culture' },
-    gratis:    { pt: 'grátis', en: 'free' },
-    pago:      { pt: 'DLC', en: 'DLC' },
-    provavel:  { pt: 'provável', en: 'likely' },
+    epocas:    { pt: 'Eras da História', en: 'Eras of history' },
+    dlc:       { pt: 'DLC', en: 'DLC' },
+    base_hoc:  { pt: 'Grátis', en: 'Free' },
+    base_hoc2: { pt: 'Incluída', en: 'Included' },
+    baseTxt_hoc:  { pt: 'Grátis', en: 'Free' },
+    baseTxt_hoc2: { pt: 'Incluída no jogo', en: 'Included in the game' },
     linha:     { pt: 'Linha do tempo', en: 'Timeline' },
-    arrasta:   { pt: 'Arrasta para escolher uma data, ou carrega numa cultura.', en: 'Drag to pick a date, or choose a culture.' },
+    arrasta:   { pt: 'Arrasta para escolher uma data, ou escolhe uma cultura ou uma era.', en: 'Drag to pick a date, or choose a culture or an era.' },
     ninguem:   { pt: 'ainda sem culturas nesta altura', en: 'no cultures at this time yet' },
     naoTemAno: { pt: 'Nenhuma cultura desta altura tem esta unidade.', en: 'No culture of this time has this unit.' },
     todas:     { pt: 'Todas', en: 'All' },

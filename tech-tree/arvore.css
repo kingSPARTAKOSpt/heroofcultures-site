@@ -23,7 +23,7 @@
 .mapa .lt { width: 100%; min-height: 28px; display: grid; grid-template-columns: var(--nome) minmax(0, 1fr); align-items: center; text-align: left; line-height: 1.1; }
 .mapa .lt b { padding: 0 10px; display: flex; justify-content: space-between; align-items: center; }
 .mapa .lt small { font-size: .8rem; font-weight: 400; line-height: 1.2; padding: 0 5px; border: 1.5px solid var(--tinta); }
-.mapa .lt .pago { background: #dba63a; }
+.mapa .lt .dlc { background: #dba63a; }
 .mapa .via { position: relative; height: 18px; border-bottom: 1px solid rgba(47, 28, 16, .3); }
 .mapa .via i { position: absolute; top: 0; bottom: 0; background: var(--verm); border: 2px solid var(--tinta); }
 .mapa .lt--regiao { margin-top: 5px; padding-top: 5px; min-height: 34px; border-top: 1.5px solid var(--tinta-2); }
@@ -271,3 +271,27 @@
 @media (prefers-reduced-motion: reduce) { .mapa2 .homem { transition: none; } }
 .mapa2 .q--sem, .mapa2 .un:hover .q--sem, .mapa2 .un[aria-pressed=true] .q--sem { background: none; }
 .mapa2 .rec { width: 20px; height: 20px; vertical-align: -4px; } .mapa2 .formas2 .hab2 { grid-column: 1 / -1; min-height: 44px; }
+
+/* ERAS DA HISTÓRIA, por baixo da linha do tempo. No PC cada botão cobre os anos da era; em ecrãs pequenos as barras ficam no eixo e os botões por baixo */
+.mapa .epcs { --eh: 66px; position: relative; height: var(--eh); margin: 4px 0 8px; }
+.mapa .epcs__t { position: absolute; left: 10px; top: 0; width: calc(var(--nome) - 20px); font-weight: 700; line-height: 1.2; }
+.mapa .epc { position: absolute; top: 0; left: calc(var(--nome) + (100% - var(--nome)) * var(--a)); width: calc((100% - var(--nome)) * var(--l)); height: 100%; padding: 9px 4px 2px; border: 2px solid var(--tinta); background: var(--papel-claro); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; line-height: 1.1; }
+.mapa .epc i { position: absolute; left: 0; right: 0; top: 0; height: 7px; background: var(--verm); }
+.mapa .epc b { font-size: .95rem; } .mapa .epc small { font-size: .82rem; line-height: 1.1; }
+.mapa .epc:hover, .mapa .epc[aria-pressed=true] { background: var(--erva); } .mapa .epc[aria-pressed=true] { box-shadow: 0 0 0 1px var(--tinta); }
+.mapa .epc.apagada i { background: #cdbfa6; } .mapa .epc.apagada b { font-weight: 400; }
+.mapa .fio { height: calc(100% - 152px); }
+.mapa.mapa2 .tempo-linha { --nome: 0px; } .mapa2 .epcs { --eh: 62px; height: auto; margin: 6px 0 10px; padding-top: calc(1.5em + var(--eh)); } .mapa2 .epcs__t { left: 0; width: 100%; text-align: center; font-family: var(--f-display); font-size: .95rem; color: var(--gold-hi); }
+.mapa2 .epc { top: 1.5em; height: var(--eh); border: 1px solid rgba(232, 184, 92, .34); border-radius: 0 0 5px 5px; background: #18213a; } .mapa2 .epc i { height: 5px; background: #e8b85c; } .mapa2 .epc.apagada i { background: #3a4159; }
+.mapa2 .epc small { color: var(--tinta-2); } .mapa2 .epc--base small { color: #8fd6a4; }
+.mapa2 .epc:hover { background: #222c4a; border-color: #e8b85c; } .mapa2 .epc[aria-pressed=true] { background: #2a3454; border-color: #e8b85c; box-shadow: 0 0 0 1px #e8b85c; color: var(--gold-hi); }
+@media (max-width: 1023px) {
+  .mapa .epcs, .mapa2 .epcs { height: auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 26px 0 0 10px; }
+  .mapa .epc { position: static; width: auto; height: auto; min-height: 50px; padding: 5px 6px; } .mapa2 .epc { border-radius: 5px; }
+  .mapa .epc i { left: calc(var(--nome) + (100% - var(--nome)) * var(--a)); right: auto; width: calc((100% - var(--nome)) * var(--l)); top: 7px; }
+  .mapa .epc[aria-pressed=true] i { box-shadow: 0 0 0 2px var(--tinta); }
+  .mapa2 .epcs { padding: 38px 0 0; } .mapa2 .epc i { top: 26px; } .mapa2 .epc[aria-pressed=true] i { box-shadow: 0 0 0 2px #fff; }
+  .mapa .fio { height: calc(100% - 164px); }
+  .mapa .lt[data-c] small { display: none; }
+}
+@media (max-width: 639px) { .mapa .epcs, .mapa2 .epcs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mapa .epcs { padding-top: 42px; } .mapa2 .epcs { padding-top: 38px; } .mapa .fio { height: calc(100% - 256px); } }

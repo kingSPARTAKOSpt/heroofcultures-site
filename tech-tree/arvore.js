@@ -13,6 +13,7 @@
   var zoom = 'perto', olhar = 'lado';   /* vista do jogo: 'cima' ou 'lado' (isométrica) */
   var vista = 'unidades', ed = A.edificios[0], edCult = A.culturas[0].id;
   var ano = null;       /* data escolhida na linha do tempo; null = todas */
+  var epoca = null;     /* era da História escolhida; null = todas. Só uma de cultura, ano e epoca está escolhida de cada vez */
   var cultura = null, forma = 'falange', ver = 'especial', hab = null;
   var U = {}; A.ramos.forEach(function (r) { r.unidades.forEach(function (u) { U[u.id] = u; }); });
   var un = U.hoplita;
@@ -20,19 +21,20 @@
   var icone = function (f) { return '<img src="img/T_HoC_HUDIcon_' + f.icone + '.png" alt="">'; };
   var formaDe = function (id) { return A.especiais[id] || A.formas.filter(function (f) { return f.id === id; })[0]; };
   /* culturas à vista: a escolhida, as que existem na data escolhida, ou todas */
-  var vivas = function () { return A.culturas.filter(function (c) { return cultura ? c.id === cultura : ano == null || (c.anos[0] <= ano && ano <= c.anos[1]); }); };
+  var vivas = function () { return A.culturas.filter(function (c) { return cultura ? c.id === cultura : epoca ? c.epoca === epoca : ano == null || (c.anos[0] <= ano && ano <= c.anos[1]); }); };
+  var livre = function () { return cultura == null && ano == null && epoca == null; };
   var aCultura = function () { var v = vivas(); return v.length === 1 ? v[0] : null; };
-  var tem = function (id) { return cultura == null && ano == null || vivas().some(function (c) { return !c.unidades || c.unidades.indexOf(id) >= 0; }); };
+  var tem = function (id) { return livre() || vivas().some(function (c) { return !c.unidades || c.unidades.indexOf(id) >= 0; }); };
 
   /* imagem e nome da unidade na cultura escolhida */
   function sufixo(u) {
     var d = u.desenhos || ['vermelho'];
-    var s = cultura == null && ano == null ? [] : vivas().filter(function (c) { return c.unidades.indexOf(u.id) >= 0; }).map(function (c) { return c.desenhos.filter(function (x) { return d.indexOf(x) >= 0; })[0]; }).filter(Boolean);
+    var s = livre() ? [] : vivas().filter(function (c) { return c.unidades.indexOf(u.id) >= 0; }).map(function (c) { return c.desenhos.filter(function (x) { return d.indexOf(x) >= 0; })[0]; }).filter(Boolean);
     return s[0] || d[0];
   }
   /* há culturas que só usam algumas das formações de uma unidade */
   function temEsp(u, e) {
-    return cultura == null && ano == null || vivas().some(function (c) { return c.unidades.indexOf(u) >= 0 && (!c.especiais || !c.especiais[u] || c.especiais[u].indexOf(e) >= 0); });
+    return livre() || vivas().some(function (c) { return c.unidades.indexOf(u) >= 0 && (!c.especiais || !c.especiais[u] || c.especiais[u].indexOf(e) >= 0); });
   }
   /* desenho no tema escolhido; onde o tema ainda não tem, fica o desenho normal */
   function temDesenho(u) { return h2() ? !!D3[u.id] : tema === 'desenhado' || tema === 'mapa' || !!F[tema][u.id]; }
@@ -44,27 +46,39 @@
   /* linha do tempo: uma barra por cultura e um cursor para escolher a data */
   var T = A.tempo, pos = function (a) { return ((a - T.de) / (T.ate - T.de) * 100).toFixed(2) + '%'; };
   function data(a) { return a < 0 ? -a + (lang === 'pt' ? ' a.C.' : ' BC') : Math.max(a, 1) + (a < 1000 ? (lang === 'pt' ? ' d.C.' : ' AD') : ''); }
+  /* eras da História: por baixo da linha do tempo, cada uma cobre os anos das suas culturas */
+  var epocaDe = function (c) { return A.epocas.filter(function (e) { return e.id === c.epoca; })[0]; };
+  function acesso(e, longo) { return ui(e.acesso === 'base' ? (longo ? 'baseTxt_' : 'base_') + (h2() ? 'hoc2' : 'hoc') : 'dlc'); }
+  function faixaEras() {
+    return '<div class="epcs" role="group" aria-label="' + ui('epocas') + '"><span class="epcs__t">' + ui('epocas') + '</span>' + A.epocas.map(function (e) {
+      var l = A.culturas.filter(function (c) { return c.epoca === e.id; }), n = function (x) { return ((x - T.de) / (T.ate - T.de)).toFixed(4); };
+      var a = Math.min.apply(null, l.map(function (c) { return c.anos[0]; })), b = Math.max.apply(null, l.map(function (c) { return c.anos[1]; }));
+      return '<button type="button" class="epc epc--' + e.acesso + '" data-p="' + e.id + '" style="--a:' + n(a) + ';--l:' + ((b - a) / (T.ate - T.de)).toFixed(4) + '"><i></i><b>' + t(e.nome) + '</b><small>' + acesso(e) + '</small></button>';
+    }).join('') + '</div>';
+  }
   function desenharCulturas() {
     if (h2()) {
       var reg = A.culturas.map(function (c) { return c.regiao; }).filter(function (r, i, l) { return l.indexOf(r) === i; });
       $('culturas').innerHTML = '<div class="cu2"><button type="button" class="cu" data-c="">' + ui('todas') + '</button>' + A.culturas.map(function (c) { return '<button type="button" class="cu" data-c="' + c.id + '">' + t(c.nome) + '</button>'; }).join('') + '</div>' +
         '<div class="eixo2"><div class="via">' + A.culturas.map(function (c) { return '<i data-i="' + c.id + '" style="left:' + pos(c.anos[0]) + ';width:' + ((c.anos[1] - c.anos[0]) / (T.ate - T.de) * 100).toFixed(2) + '%;top:' + reg.indexOf(c.regiao) * 8 + 'px"></i>'; }).join('') + '<u id="fio"></u>' +
-        '<input type="range" id="ano" min="' + T.de + '" max="' + T.ate + '" step="25" value="' + (ano == null ? 100 : ano) + '" aria-label="' + ui('linha') + '">' + T.marcas.map(function (m) { return '<em style="left:' + pos(m) + '">' + data(m) + '</em>'; }).join('') + '</div></div><p class="quando" id="quando"></p>';
+        '<input type="range" id="ano" min="' + T.de + '" max="' + T.ate + '" step="25" value="' + (ano == null ? 100 : ano) + '" aria-label="' + ui('linha') + '">' + T.marcas.map(function (m) { return '<em style="left:' + pos(m) + '">' + data(m) + '</em>'; }).join('') + '</div>' + faixaEras() + '</div><p class="quando" id="quando"></p>';
       return;
     }
     $('culturas').innerHTML = A.culturas.map(function (c, i) {
-      return '<button type="button" class="lt' + (i && A.culturas[i - 1].regiao !== c.regiao ? ' lt--regiao' : '') + '" data-c="' + c.id + '"><b>' + t(c.nome) + (c.acesso ? '<small class="' + c.acesso + '">' + ui(c.acesso) + '</small>' : '') + '</b><span class="via"><i style="left:' + pos(c.anos[0]) + ';right:calc(100% - ' + pos(c.anos[1]) + ')"></i></span><span class="so-leitor">' + data(c.anos[0]) + ' – ' + data(c.anos[1]) + '</span></button>';
+      return '<button type="button" class="lt' + (i && A.culturas[i - 1].regiao !== c.regiao ? ' lt--regiao' : '') + '" data-c="' + c.id + '"><b>' + t(c.nome) + (epocaDe(c) ? '<small class="' + epocaDe(c).acesso + '">' + acesso(epocaDe(c)) + '</small>' : '') + '</b><span class="via"><i style="left:' + pos(c.anos[0]) + ';right:calc(100% - ' + pos(c.anos[1]) + ')"></i></span><span class="so-leitor">' + data(c.anos[0]) + ' – ' + data(c.anos[1]) + '</span></button>';
     }).join('') + '<div class="lt lt--eixo"><button type="button" class="todas" data-c="">' + ui('todas') + '</button><div class="via"><input type="range" id="ano" min="' + T.de + '" max="' + T.ate + '" step="25" value="' + (ano == null ? 100 : ano) + '" aria-label="' + ui('linha') + '">' +
-      T.marcas.map(function (m) { return '<em style="left:' + pos(m) + '">' + data(m) + '</em>'; }).join('') + '</div></div><div class="fio"><u id="fio"></u></div><p class="quando" id="quando"></p>';
+      T.marcas.map(function (m) { return '<em style="left:' + pos(m) + '">' + data(m) + '</em>'; }).join('') + '</div></div>' + faixaEras() + '<div class="fio"><u id="fio"></u></div><p class="quando" id="quando"></p>';
   }
   function marcarTempo() {
     var v = vivas();
     document.querySelectorAll('#culturas [data-c]:not([data-c=""]), #culturas [data-i]').forEach(function (b) { b.classList.toggle('apagada', !v.some(function (c) { return c.id === (b.dataset.c || b.dataset.i); })); });
+    document.querySelectorAll('.epc').forEach(function (b) { b.classList.toggle('apagada', !v.some(function (c) { return c.epoca === b.dataset.p; })); });
     $('fio').style.left = pos(ano || 0); $('fio').hidden = ano == null;
-    var c = cultura && aCultura();
+    var c = cultura && aCultura(), e = c ? epocaDe(c) : A.epocas.filter(function (x) { return x.id === epoca; })[0];
     if (ano == null) $('ano').value = c ? (c.anos[0] + c.anos[1]) / 2 : 100;   /* cursor a meio da cultura escolhida */
     $('ano').setAttribute('aria-valuetext', data(+$('ano').value));
-    $('quando').innerHTML = c ? '<b>' + t(c.nome) + '</b>: ' + data(c.anos[0]) + ' – ' + data(c.anos[1]) + (c.acesso ? ' · ' + ui(c.acesso) + ' (' + ui('provavel') + ')' : '')
+    $('quando').innerHTML = c ? '<b>' + t(c.nome) + '</b>: ' + data(c.anos[0]) + ' – ' + data(c.anos[1]) + (e ? ' · ' + t(e.nome) + ' · ' + acesso(e, 1) : '')
+      : e ? '<b>' + t(e.nome) + '</b> · ' + acesso(e, 1) + ': ' + v.map(function (c) { return t(c.nome); }).join(', ')
       : ano == null ? ui('arrasta') : '<b>' + data(ano) + '</b>: ' + (v.map(function (c) { return t(c.nome); }).join(', ') || ui('ninguem'));
   }
 
@@ -304,7 +318,8 @@
     document.querySelectorAll('.esps').forEach(function (d) { d.classList.toggle('fora', !tem(d.dataset.de)); });
     document.querySelectorAll('.esp').forEach(function (b) { on(b, b.dataset.u === un.id && b.dataset.e === forma); b.classList.toggle('fora', tem(b.dataset.u) && !temEsp(b.dataset.u, b.dataset.e)); });
     document.querySelectorAll('.fm').forEach(function (b) { b.disabled = !un.soldado; on(b, b.dataset.h ? ver === 'habilidade' : un.soldado && b.dataset.f === forma); });
-    document.querySelectorAll('[data-c]').forEach(function (b) { on(b, b.dataset.c ? b.dataset.c === cultura : cultura == null && ano == null); });
+    document.querySelectorAll('[data-p]').forEach(function (b) { on(b, b.dataset.p === epoca); });
+    document.querySelectorAll('[data-c]').forEach(function (b) { on(b, b.dataset.c ? b.dataset.c === cultura : livre()); });
   }
   function ficha() {
     var e = vista === 'edificios';
@@ -345,7 +360,7 @@
   }
   document.addEventListener('input', function (ev) {
     if (ev.target.id !== 'ano') return;
-    ano = +ev.target.value; cultura = null; if (vista === 'edificios') acertar(); ficha();
+    ano = +ev.target.value; cultura = epoca = null; if (vista === 'edificios') acertar(); ficha();
   });
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest('button'), d = b && b.dataset; if (!b) return;
@@ -360,7 +375,8 @@
       ed = A.edificios.filter(function (x) { return x.id === d.b; })[0]; edCult = d.bc;
       if (cultura && cultura !== edCult) { cultura = edCult; desenharArvore(); }
     }
-    else if (d.c != null) { cultura = d.c || null; ano = null; acertar(); }
+    else if (d.c != null) { cultura = d.c || null; ano = epoca = null; acertar(); }
+    else if (d.p) { epoca = epoca === d.p ? null : d.p; cultura = ano = null; acertar(); }
     else if (d.e) { un = U[d.u]; forma = d.e; ver = 'especial'; }
     else if (d.u) { un = U[d.u]; if (h2()) { if (un.especiais.indexOf(forma) < 0 && A.especiais[forma]) forma = un.especiais[0] || 'quadrado'; ver = A.especiais[forma] ? 'especial' : 'forma'; } else { forma = 'quadrado'; ver = 'unidade'; } }
     else if (d.f) { forma = d.f; ver = 'forma'; }
