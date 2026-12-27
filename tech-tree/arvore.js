@@ -53,7 +53,7 @@
   function data(a) { return a < 0 ? -a + (lang === 'pt' ? ' a.C.' : ' BC') : Math.max(a, 1) + (a < 1000 ? (lang === 'pt' ? ' d.C.' : ' AD') : ''); }
   /* eras da História: por baixo da linha do tempo, cada uma cobre os anos das suas culturas */
   var epocaDe = function (c) { return A.epocas.filter(function (e) { return e.id === c.epoca; })[0]; };
-  function temAcesso(e) { return (h2() && e.acesso_hoc2) || e.acesso; }
+  function temAcesso(e) { return h2() ? e.acesso_hoc2 || e.acesso : 'base'; }
   function acesso(e, longo) { return ui(temAcesso(e) === 'base' ? (longo ? 'baseTxt_' : 'base_') + (h2() ? 'hoc2' : 'hoc') : 'dlc'); }
   function faixaEras() {
     return '<div class="epcs" role="group" aria-label="' + ui('epocas') + '"><span class="epcs__t">' + ui('epocas') + '</span>' + A.epocas.map(function (e) {

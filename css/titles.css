@@ -364,6 +364,18 @@ div#modos:empty { display: none; } div#modos { margin: 34px 0 44px; } div#modos 
 
 /* HoC II: DLC e preços previstos (2026-12-27) */
 .eras2__intro { font-size: 1.15rem; max-width: 42em; margin: -8px 0 34px; }
-.eras2 .dlc__preco { display: block; margin-top: 10px; font: 700 1.3rem/1.3 var(--f-body); color: var(--text); }
+.dlc__preco { display: block; margin-top: 10px; font: 700 1.3rem/1.3 var(--f-body); color: var(--text); }
 .titulo__dlc { margin: 14px 0 0; }
 .titulo__dlc a { display: inline-block; padding: 8px 0; color: var(--gold-hi); font-weight: 700; }
+
+/* HoC Mobile: grátis e modo competitivo (2026-12-27) */
+.dois-planos { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 18px; }
+.dois-planos > div { background: var(--panel); border-radius: 6px; padding: 26px 30px 28px; }
+.dois-planos__pago { box-shadow: inset 0 0 0 1px var(--gold); }
+.dois-planos h3 { font-size: 1.35rem; color: var(--gold-hi); margin: 0; }
+.dois-planos .dlc__preco { font-size: 1.7rem; margin: 4px 0 12px; }
+.dois-planos p, .dois-planos ul { font-size: 1.08rem; margin: 0; }
+.dois-planos ul { padding-left: 1.1em; } .dois-planos li { margin: 4px 0; }
+@media (max-width: 760px) { .dois-planos { grid-template-columns: 1fr; gap: 16px; } .dois-planos > div { padding: 20px; } }
+.dois-planos--dlc { margin: 34px 0 18px; }
+.dois-planos--dlc h3 { margin-bottom: 8px; }

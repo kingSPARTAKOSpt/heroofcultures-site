@@ -94,7 +94,7 @@ var NOME_2D = 'HoC\u00a0Mobile';
   var EPICS = [['epic', 'PC'], ['epic', 'Android']], TODAS = [['steam', 'PC'], ['epic', 'PC'], ['play', 'Android'], ['epic', 'Android']];
   var LOJAS = { hoc: TODAS, hoc2: EPICS, spartakos: EPICS, diu: EPICS, descobrimentos: EPICS, target: [['epic', 'PC']], targetmobile: TODAS, stickman: [['itch', 'PC', 1], ['play', 'Android']], eleven: [['steam', 'Windows', 1]], mythrealm: [['steam', 'Windows', 'Early Access']] };   /* 1 = já disponível */
   /* preço previsto: [grátis?, valor, linha pequena]. PREÇOS SÓ AQUI (decisão do utilizador, 2026-12-27: aventuras €30 cada, TARGET de PC e HoC II €20). ' | ' separa duas notas. */
-  var PRECO = { hoc: [1, '', 'Extra culture packs sold separately'], hoc2: [0, '€20', 'Planned price in Europe'], spartakos: [0, '€30', 'Planned price in Europe | Planned: co-op'], diu: [0, '€30', 'Planned price in Europe | Planned: co-op'], descobrimentos: [0, '€30', 'Planned price in Europe | Planned: co-op'], target: [0, '€20', 'Planned price in Europe'], targetmobile: [1],
+  var PRECO = { hoc: [1, '', 'All cultures included | Ranked mode sold separately'], hoc2: [0, '€20', 'Planned price in Europe'], spartakos: [0, '€30', 'Planned price in Europe | Planned: co-op'], diu: [0, '€30', 'Planned price in Europe | Planned: co-op'], descobrimentos: [0, '€30', 'Planned price in Europe | Planned: co-op'], target: [0, '€20', 'Planned price in Europe'], targetmobile: [1],
     /* itch.io, 2026-12-27: o que lá está é a demo grátis; a versão completa vem depois, ainda sem preço */
     stickman: [1, '', 'The full version is coming soon.', 'p.demo', 'Free demo'], eleven: [0], mythrealm: [0] };
   var preco = function (id, curto) {
