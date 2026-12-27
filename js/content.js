@@ -46,7 +46,7 @@ window.HOC = {
       tag: { en: 'Spartakos', pt: 'Spartakos' },
       title: { en: 'See Spartakos in action', pt: 'Vê o Spartakos em ação' },
       text: { en: 'The new trailer: the ludus of Batiatus, a ride through the forest, a duel in the yard and the old arena of Capua.', pt: 'O trailer novo: o ludus de Batiatus, uma cavalgada pela floresta, um duelo no pátio e a velha arena de Cápua.' },
-      image: 'img/spartakos/jogo-duelo.webp'
+      image: 'img/spartakos/jogo-salao.webp'
     },
     {
       date: '2026-10', link: 'hoc2.html',

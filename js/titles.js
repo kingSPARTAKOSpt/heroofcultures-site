@@ -148,7 +148,7 @@ var NOME_2D = 'HoC\u00a0Mobile';
   if (page === 'spartakos' && gal && NOVAS.galope) {
     var gt = 'Ride through the forest', gd = 'On horseback, beyond the walls of the ludus.', mini = gal.querySelector('.galeria__mini');
     mini.insertAdjacentHTML('beforeend', '<button aria-label="' + gt + '" aria-pressed="false" data-t="' + gt + '" data-d="' + gd + '"><img src="img/spartakos/galope.webp?v=' + NOVAS.v + '" alt="" width="1600" height="900"></button>');
-    mini.classList.add('galeria__mini--7');
+    mini.parentNode.className = 'galeria galeria--5';
   }
   if (page === 'spartakos' && gal && NOVAS.herois) gal.insertAdjacentHTML('afterend', '<section class="bloco" id="herois"><h2>The gladiators</h2><div class="modos modos--3">' +
     [['spartakos', 'Spartakos', 'The Thracian.'], ['crixus', 'Crixus', 'The Gaul.'], ['gannicus', 'Gannicus', 'The Celt.']].map(function (h) {

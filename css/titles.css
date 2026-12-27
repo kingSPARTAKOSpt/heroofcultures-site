@@ -312,5 +312,5 @@ html { scroll-padding-top: var(--topo); }
 #movel-media .galeria figcaption { position: static; padding: 12px 0 4px; background: none; text-shadow: none; }
 .pergaminho .nota { color: #5b4630; }
 .modos--3 { grid-template-columns: repeat(3, 1fr); } .modos--3 img { width: 100%; height: auto; aspect-ratio: 3/4; object-fit: cover; }
-.galeria__mini--7 { grid-template-columns: repeat(7, 1fr); }
-@media (max-width: 760px) { .modos--3 { grid-template-columns: 1fr; } .galeria__mini--7 { grid-template-columns: repeat(4, 1fr); } }
+
+@media (max-width: 760px) { .modos--3 { grid-template-columns: 1fr; } }

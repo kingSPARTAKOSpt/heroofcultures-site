@@ -446,7 +446,7 @@ window.TEXTOS_PT = {
  "Lead the army": "Lidera o exército",
  "Hundreds of soldiers in real time in Hero of Cultures II.": "Centenas de soldados em tempo real no Hero of Cultures II.",
  "Be the hero": "Sê o herói",
- "Sword in hand, in the Spartakos adventure.": "De espada na mão, na aventura de Spartakos.",
+ "With sword and shield, in the Spartakos adventure.": "De espada e escudo, na aventura de Spartakos.",
  "Hero of Cultures and HoC are trademarks of PraeliaLab. All rights reserved.": "Hero of Cultures e HoC são marcas da PraeliaLab. Todos os direitos reservados.",
  "Between the houses": "Entre as casas",
  "Low walls to hide behind, and tower blocks watching.": "Muros baixos para te esconderes e prédios altos a ver tudo.",
