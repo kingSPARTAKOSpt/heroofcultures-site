@@ -100,6 +100,15 @@ window.HOC = {
       link: 'ghettowars.html',
       image: 'img/ghettowars/capa.webp'
     },
+    {
+      title: 'Ghetto Runner', nosso: true,
+      genre: { en: 'Runner', pt: 'Corrida' },
+      platforms: 'PC',
+      status: { en: 'Prototype', pt: 'Protótipo' },
+      text: { en: 'Prototype: a running game on the same streets as GhettoDogs.', pt: 'Protótipo: um jogo de corrida nas mesmas ruas do GhettoDogs.' },
+      link: 'ghettorunner.html',
+      image: 'img/ghettorunner/capa.webp'
+    },
     {   /* não é nosso: do PlayIEC. Tirar este bloco, eleven.html e o item em titles.js se o autor não quiser */
       title: 'Eleven',
       genre: { en: 'Space combat', pt: 'Combate espacial' },

@@ -1,6 +1,12 @@
 /* Português das páginas Hero of Cultures: 'texto inglês': 'texto português' */
 window.TEXTOS_PT = {
  "A game by PraeliaLab": "Um jogo da PraeliaLab",
+ "Ghetto Runner cover": "Capa do Ghetto Runner",
+ "A running game on the same streets as GhettoDogs. Do not stop.": "Um jogo de corrida nas mesmas ruas do GhettoDogs. Não pares.",
+ "Run through the streets": "Corre pelas ruas",
+ "Alleys, walls and graffiti, always moving forward.": "Becos, muros e graffiti, sempre em frente.",
+ "Dodge, jump, slide": "Desvia-te, salta, desliza",
+ "Get past every obstacle to reach the finish.": "Passa todos os obstáculos até chegares à meta.",
  "Ghetto Wars cover": "Capa do Ghetto Wars",
  "A shooter for PC, on the same streets as GhettoDogs.": "Um jogo de tiro para PC, nas mesmas ruas do GhettoDogs.",
  "Gunfights on the street": "Tiroteios na rua",
