@@ -107,6 +107,13 @@ var NOME_2D = 'HoC\u00a0Mobile';
     ['The radar on your wrist', 'Marked players show up as red dots.'],
     ['Up close', 'A shootout in the street, in first person.']
   ] };
+  /* Os dois modos, também na secção #mobile. Para ligar: target/img/modo-br.webp e modo-arena.webp (1600x900) e pronto a true.
+     Na imagem da Arena não pode aparecer nada que ainda não esteja decidido; sem números (equipas, rondas) até serem provados. */
+  var MODOS = { pronto: false, v: 1 };
+  if ($('modos') && MODOS.pronto) $('modos').innerHTML = '<h3 data-i18n="md.t">Two ways to play</h3><div class="modos">' +
+    [['br', 'Battle Royale', 'Drop into the city, gear up and be the last one standing.'], ['arena', 'Arena', 'Two teams, round after round, in an industrial zone with a canal and a train.']].map(function (m) {
+      return '<figure><img src="img/modo-' + m[0] + '.webp?v=' + MODOS.v + '" alt="' + m[1] + '" width="1600" height="900" loading="lazy"><figcaption><small data-i18n="map.kicker">In development</small><strong>' + m[1] + '</strong><span data-i18n="md.' + m[0] + '">' + m[2] + '</span></figcaption></figure>';
+    }).join('') + '</div>';
   if ($('movel-media') && MOVEL.pronto) {
     var foto = function (i, x) { return '<img src="img/movel-' + (i + 1) + '.webp?v=' + MOVEL.v + '" alt="" width="1600" height="900" loading="lazy"' + (x || '') + '>'; };
     $('movel-media').innerHTML = '<h3 data-i18n="m.trailer">Watch the trailer</h3><video class="filme" controls playsinline preload="none" width="1280" height="720" poster="' + R + 'video/target-trailer-en.jpg?v=' + MOVEL.v + '" src="' + R + 'video/target-trailer-en.mp4?v=' + MOVEL.v + '" aria-label="TARGET Mobile trailer"></video>' +
@@ -123,7 +130,7 @@ var NOME_2D = 'HoC\u00a0Mobile';
     document.querySelectorAll('[data-i18n]').forEach(function (e) { var x = D[e.dataset.i18n]; if (x) e.innerHTML = x; });
   };
   if (LINGUAS.length > 2 && lingua !== 'en' && lingua !== 'pt') {
-    var s = document.createElement('script'); s.src = 'i18n/' + lingua + '.js?v=20261227w'; s.onload = s.onerror = textos; document.head.appendChild(s);
+    var s = document.createElement('script'); s.src = 'i18n/' + lingua + '.js?v=20261227x'; s.onload = s.onerror = textos; document.head.appendChild(s);
     document.documentElement.lang = { br: 'pt-BR', tl: 'fil', zh: 'zh-CN' }[lingua] || lingua;
   } else textos();
   var ab = document.querySelector('.abertura');
