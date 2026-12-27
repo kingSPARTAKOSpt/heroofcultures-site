@@ -344,3 +344,4 @@ div#modos:empty { display: none; } div#modos { margin: 34px 0 44px; } div#modos 
 .ponte:hover, .ponte:focus-visible { border-color: var(--gold); }
 .ponte .capa-selo { width: clamp(104px, 13vw, 150px); flex: none; } .ponte .capa-selo img { width: 100%; height: auto; display: block; border-radius: 6px; }
 .ponte__txt { display: grid; gap: 8px; justify-items: start; } .ponte__txt h2 { margin: 0; } .ponte__txt p { margin: 0; font-size: 1.1rem; } .ponte__txt .btn { margin-top: 6px; }
+.nosso { margin-left: .4em; color: var(--gold, #d9b25f); font-style: normal; font-size: .8em; }
