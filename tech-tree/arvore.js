@@ -7,9 +7,12 @@
   /* HoC II: imagens do próprio jogo (temas.js) e aspecto próprio */
   var D3 = window.IMG_HOC2, h2 = function () { return JOGO === 'hoc2'; };
   var SINAL = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M32 12l17 6v13c0 11-7 18-17 23-10-5-17-12-17-23V18z" fill="none" stroke="#8b7a58" stroke-width="2.5" stroke-dasharray="5 4"/></svg>');
-  var img3D = function (f, fim) { return D3[f] ? 'img/hoc2/' + fich(f) + (fim || '') + '.webp' : SINAL; };
-  /* o ficheiro da unidade na cultura à vista (a primeira que a tem) */
-  var fich = function (f) { var p = D3[f] && D3[f].por, c = p && !livre() && vivas().filter(function (c) { return c.unidades.indexOf(f) >= 0; })[0]; return c && p[c.regiao] || f; };
+  var img3D = function (f, fim) { return mod(f) ? 'img/hoc2/' + fich(f) + (fim || '') + '.webp' : SINAL; };
+  /* culturas à vista que têm a unidade e imagem própria dela */
+  var comImg = function (f) { return vivas().filter(function (c) { return c.unidades.indexOf(f) >= 0 && D3[f].de.indexOf(c.regiao) >= 0; }); };
+  /* a imagem 3D da unidade; com so: true (navios) não se mostra a de outra cultura */
+  var mod = function (f) { return D3[f] && D3[f].so && !livre() && vivas().some(function (c) { return c.unidades.indexOf(f) >= 0; }) && !comImg(f).length ? null : D3[f]; };
+  var fich = function (f) { var p = D3[f].por, c = p && !livre() && comImg(f)[0]; return c && p[c.regiao] || f; };
   var tema = guardar('hoc-tema-hoc'); if (!TEMAS.some(function (x) { return x.id === tema; })) tema = TEMAS[0].id;
   /* escolha actual: unidade, forma do grupo e o que a ficha explica (unidade, forma, especial ou habilidade) */
   var zoom = 'perto', olhar = 'lado';   /* vista do jogo: 'cima' ou 'lado' (isométrica) */
@@ -39,7 +42,7 @@
     return livre() || vivas().some(function (c) { return c.unidades.indexOf(u) >= 0 && (!c.especiais || !c.especiais[u] || c.especiais[u].indexOf(e) >= 0); });
   }
   /* desenho no tema escolhido; onde o tema ainda não tem, fica o desenho normal */
-  function temDesenho(u) { return h2() ? !!D3[u.id] : tema === 'desenhado' || tema === 'mapa' || !!F[tema][u.id]; }
+  function temDesenho(u) { return h2() ? !!mod(u.id) : tema === 'desenhado' || tema === 'mapa' || !!F[tema][u.id]; }
   function base(f) { return tema === 'mapa' ? 'img/tema/mapa/' + f + '.webp' : 'img/' + f + '.png'; }
   function imgUn(u, o) { return h2() ? img3D(u.id, '_m') : F[tema] && F[tema][u.id] ? 'img/tema/' + tema + '/' + u.id + '_' + o + '.' + F[tema][u.id] : base(u.id + '_' + o + '_' + sufixo(u)); }
   function nome(u) { var c = aCultura(); return t(c && c.nomes && c.nomes[u.id] || u.nome); }
@@ -147,7 +150,7 @@
     var c = $('arvore').querySelector('.cartoes'), x = c ? c.scrollLeft : 0;
     $('arvore').innerHTML = '<div class="cartoes">' + A.ramos.map(function (r) {
       return '<section' + (r.navios ? ' class="navios2"' : '') + '><h2>' + t(r.nome) + '</h2><div>' + r.unidades.map(function (u) {
-        return '<button type="button" class="un" data-u="' + u.id + '"><span class="q' + (D3[u.id] ? '' : ' q--sem') + '"><img alt=""></span>' + (A.precos[u.id] ? '<span class="num-era">' + ROM[A.precos[u.id].era] + '</span>' : '') + '<span class="nome"></span></button>';
+        return '<button type="button" class="un" data-u="' + u.id + '"><span class="q' + (mod(u.id) ? '' : ' q--sem') + '"><img alt=""></span>' + (A.precos[u.id] ? '<span class="num-era">' + ROM[A.precos[u.id].era] + '</span>' : '') + '<span class="nome"></span></button>';
       }).join('') + '</div></section>';
     }).join('') + '</div>';
     $('arvore').firstChild.scrollLeft = x;
@@ -159,7 +162,7 @@
   }
   var FORMAS_U = function () { return A.formas.map(function (f) { return f.id; }).concat(un.especiais); };
   function palco2() {
-    var m3 = D3[un.id], P = $('palco2'), W = P.clientWidth, H = P.clientHeight, L = un.soldado ? metros(forma, un.cavalo) : [[0, 0, 0]], h = '';
+    var m3 = mod(un.id), P = $('palco2'), W = P.clientWidth, H = P.clientHeight, L = un.soldado ? metros(forma, un.cavalo) : [[0, 0, 0]], h = '';
     var z = !m3 ? 'sem' : un.navio || zoom === 'grupo' && !un.soldado ? 'perto' : zoom;
     document.querySelectorAll('.vistas2 [data-z]').forEach(function (b) { b.hidden = b.dataset.z === 'grupo' && !un.soldado || b.dataset.z === 'longe' && !!un.navio; b.disabled = !m3; b.setAttribute('aria-pressed', b.dataset.z === z); });
     P.className = 'palco2 palco2--' + z;
@@ -184,7 +187,7 @@
     setTimeout(function () { [].forEach.call(E, function (e) { e.classList.remove('parado'); }); }, 60);
   }
   function ficha2() {
-    var e = A.especiais[forma], m3 = D3[un.id], c = aCultura(), h = '<h2>' + nome(un).replace(/\u00ad/g, '') + '</h2>' + linhaPreco(un);
+    var e = A.especiais[forma], m3 = mod(un.id), c = aCultura(), h = '<h2>' + nome(un).replace(/\u00ad/g, '') + '</h2>' + linhaPreco(un);
     if (!m3 || un.navio) h += '<p class="prop"><strong>' + ui('navioEst') + '</strong>' + (m3 ? '' : ' ' + ui('semImg3D')) + '</p>';
     if (!tem(un.id)) h += '<p class="nao-tem">' + ui(ano == null ? 'naoTem' : 'naoTemAno') + '</p>';
     else if (m3 && m3.de && c && m3.de.indexOf(c.regiao) < 0) h += '<p class="prop">' + ui('outroModelo') + '</p>';
@@ -309,6 +312,7 @@
     document.querySelectorAll('.un').forEach(function (b) { on(b, b.dataset.u === un.id); b.classList.toggle('fora', !tem(b.dataset.u));
       var u = U[b.dataset.u], src = imgUn(u, olhar), im = b.querySelector('img');
       if (im.getAttribute('src') !== src) im.src = src;
+      if (h2()) im.parentNode.classList.toggle('q--sem', !mod(u.id));
       b.querySelector('.nome').textContent = nome(u); });
     $('arvore').classList.toggle('de-cima', olhar === 'cima');
     document.querySelectorAll('[data-t]').forEach(function (b) { on(b, b.dataset.t === tema); });
