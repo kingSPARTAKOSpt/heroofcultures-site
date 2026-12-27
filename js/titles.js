@@ -109,10 +109,10 @@ var NOME_2D = 'HoC\u00a0Mobile';
   ] };
   /* Os dois modos, também na secção #mobile. Para ligar: target/img/modo-br.webp e modo-arena.webp (1600x900) e pronto a true.
      Um mapa por modo: a cidade (Battle Royale) e a zona industrial (Arena). Avião, pára-quedas, barco e comboio só se escrevem depois de vistos a funcionar.
-     Na imagem da Arena não pode aparecer nada que ainda não esteja decidido; sem números (equipas, rondas) até serem provados. */
+     Arena: 5 contra 5 (controlo, 2026-12-27). Nunca dizer que os veículos funcionam em rede: só provados com um jogador. */
   var MODOS = { pronto: false, v: 1 };
   if ($('modos') && MODOS.pronto) $('modos').innerHTML = '<h3 data-i18n="md.t">Two modes, two maps</h3><div class="modos">' +
-    [['br', 'Battle Royale', 'A whole city to fight over. Gear up and be the last one standing.'], ['arena', 'Arena', 'Two teams, round after round, in an industrial zone.']].map(function (m) {
+    [['br', 'Battle Royale', 'A whole city to fight over. Gear up and be the last one standing.'], ['arena', 'Arena', 'Five against five, round after round, in an industrial zone.']].map(function (m) {
       return '<figure><img src="img/modo-' + m[0] + '.webp?v=' + MODOS.v + '" alt="' + m[1] + '" width="1600" height="900" loading="lazy"><figcaption><small data-i18n="map.kicker">In development</small><strong>' + m[1] + '</strong><span data-i18n="md.' + m[0] + '">' + m[2] + '</span></figcaption></figure>';
     }).join('') + '</div>';
   if ($('movel-media') && (MOVEL.trailer || MOVEL.fotos)) {
@@ -131,7 +131,8 @@ var NOME_2D = 'HoC\u00a0Mobile';
     document.querySelectorAll('[data-i18n]').forEach(function (e) { var x = D[e.dataset.i18n]; if (x) e.innerHTML = x; });
   };
   if (LINGUAS.length > 2 && lingua !== 'en' && lingua !== 'pt') {
-    var s = document.createElement('script'); s.src = 'i18n/' + lingua + '.js?v=20261227z'; s.onload = s.onerror = textos; document.head.appendChild(s);
+    var carrega = function (src, depois) { var s = document.createElement('script'); s.src = src; s.onload = s.onerror = depois; document.head.appendChild(s); };
+    carrega(R + 'js/titles-mais.js?v=1', function () { carrega('i18n/' + lingua + '.js?v=20261228a', function () { textos(); traduzPagina((window.TEXTOS_L || {})[lingua]); }); });
     document.documentElement.lang = { br: 'pt-BR', tl: 'fil', zh: 'zh-CN' }[lingua] || lingua;
   } else textos();
   var ab = document.querySelector('.abertura');
@@ -141,6 +142,18 @@ var NOME_2D = 'HoC\u00a0Mobile';
   [['[data-epic]', C.links.epicStore], ['[data-itch]', C.links.itch], ['[data-discord]', C.links.discord]].forEach(function (p) {
     document.querySelectorAll(p[0]).forEach(function (a) { a.href = p[1]; a.target = '_blank'; a.rel = 'noopener'; });
   });
+  /* Spartakos: imagens que ainda vão chegar. Ligam-se em separado, depois de aprovadas:
+     herois = img/spartakos/heroi-spartakos.webp, -crixus e -gannicus (900x1200, ao alto); galope = img/spartakos/galope.webp (1600x900), a última da galeria. */
+  var NOVAS = { herois: false, galope: false, v: 1 }, gal = $('imagens');
+  if (page === 'spartakos' && gal && NOVAS.galope) {
+    var gt = 'Ride through the forest', gd = 'On horseback, beyond the walls of the ludus.', mini = gal.querySelector('.galeria__mini');
+    mini.insertAdjacentHTML('beforeend', '<button aria-label="' + gt + '" aria-pressed="false" data-t="' + gt + '" data-d="' + gd + '"><img src="img/spartakos/galope.webp?v=' + NOVAS.v + '" alt="" width="1600" height="900"></button>');
+    mini.classList.add('galeria__mini--7');
+  }
+  if (page === 'spartakos' && gal && NOVAS.herois) gal.insertAdjacentHTML('afterend', '<section class="bloco" id="herois"><h2>The gladiators</h2><div class="modos modos--3">' +
+    [['spartakos', 'Spartakos', 'The Thracian.'], ['crixus', 'Crixus', 'The Gaul.'], ['gannicus', 'Gannicus', 'The Celt.']].map(function (h) {
+      return '<figure><img src="img/spartakos/heroi-' + h[0] + '.webp?v=' + NOVAS.v + '" alt="" width="900" height="1200" loading="lazy"><figcaption><strong>' + h[1] + '</strong><span>' + h[2] + '</span></figcaption></figure>';
+    }).join('') + '</div><p class="nota">Screenshots from the game. The art is still in development.</p></section>');
   document.querySelectorAll('.galeria').forEach(function (G) {
     var B = G.querySelectorAll('.galeria__mini button'), f = G.querySelector('figure');
     B.forEach(function (b) { b.onclick = function () {
@@ -159,13 +172,16 @@ var NOME_2D = 'HoC\u00a0Mobile';
   if (tr && tr.pronto && abre) abre.insertAdjacentHTML('afterend', '<section class="bloco" id="trailer"><h2>' + tr.titulo + '</h2><video class="filme"' + (tr.soEn ? ' data-so-en' : '') + ' controls playsinline preload="none" width="1280" height="720" poster="' + R + 'video/' + page + '-trailer-en.jpg?v=' + (tr.v || 2) + '" src="' + R + 'video/' + page + '-trailer-en.mp4?v=' + (tr.v || 2) + '" aria-label="' + tr.titulo + '"></video><p class="nota">' + tr.nota + '</p></section>');
 
   /* traduz todos os textos da página que estejam no dicionário */
-  if (lingua === 'pt') {
-    var P = window.TEXTOS_PT || {}, w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
+  function traduzPagina(P) {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n; P = P || {};
     var traduz = function (s) { return P[s.replace(/\s+/g, ' ').trim()]; };
     while ((n = w.nextNode())) { var x = traduz(n.nodeValue); if (x) n.nodeValue = n.nodeValue.replace(/\S[\s\S]*\S|\S/, function () { return x; }); }
     document.querySelectorAll('[alt], [aria-label], [data-t], [data-d]').forEach(function (e) {
       ['alt', 'aria-label', 'data-t', 'data-d'].forEach(function (a) { var x = e.hasAttribute(a) && traduz(e.getAttribute(a)); if (x) e.setAttribute(a, x); });
     });
+  }
+  if (lingua === 'pt') {
+    traduzPagina(window.TEXTOS_PT);
     document.querySelectorAll('img[src*="-en.webp"]').forEach(function (i) { i.src = i.getAttribute('src').replace('-en.webp', '.webp'); });   /* capas com letras em português */
     document.querySelectorAll('video[src*="-en.mp4"]:not([data-so-en])').forEach(function (v) { v.poster = v.getAttribute('poster').replace('-en.', '-pt.'); v.src = v.getAttribute('src').replace('-en.', '-pt.'); });
     document.documentElement.lang = 'pt-PT';

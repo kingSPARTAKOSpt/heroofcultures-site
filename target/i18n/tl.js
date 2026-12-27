@@ -34,7 +34,7 @@ window.HOC_L.tl = {
   "m.rec": "Kuha mula sa bersyong ginagawa pa.",
   "md.t": "Dalawang mode, dalawang mapa",
   "md.br": "Isang buong lungsod na paglalabanan. Mag-ipon ng gamit at maging huling nakatayo.",
-  "md.arena": "Dalawang koponan, round kada round, sa isang industrial zone.",
+  "md.arena": "Lima laban sa lima, round kada round, sa isang industrial zone.",
   "m.img": "Mga larawan mula sa bersyong ginagawa pa.",
   "m.cross": "Cross-platform: PC laban sa phone.",
   "m.dev": "Ginagawa pa para sa PC at Android.",

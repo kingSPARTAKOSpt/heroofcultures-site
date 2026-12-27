@@ -34,7 +34,7 @@ window.HOC_L.fr = {
   "m.rec": "Enregistré sur la version en développement.",
   "md.t": "Deux modes, deux cartes",
   "md.br": "Une ville entière à disputer. Équipez-vous et soyez le dernier debout.",
-  "md.arena": "Deux équipes, manche après manche, dans une zone industrielle.",
+  "md.arena": "Cinq contre cinq, manche après manche, dans une zone industrielle.",
   "m.img": "Images de la version en développement.",
   "m.cross": "Multiplateforme : PC contre téléphone.",
   "m.dev": "En développement pour PC et Android.",

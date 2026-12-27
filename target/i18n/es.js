@@ -34,7 +34,7 @@ window.HOC_L.es = {
   "m.rec": "Grabado en la versión en desarrollo.",
   "md.t": "Dos modos, dos mapas",
   "md.br": "Una ciudad entera en disputa. Equípate y sé el último en pie.",
-  "md.arena": "Dos equipos, ronda tras ronda, en una zona industrial.",
+  "md.arena": "Cinco contra cinco, ronda tras ronda, en una zona industrial.",
   "m.img": "Imágenes de la versión en desarrollo.",
   "m.cross": "Multiplataforma: PC contra móvil.",
   "m.dev": "En desarrollo para PC y Android.",

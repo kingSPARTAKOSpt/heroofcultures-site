@@ -34,7 +34,7 @@ window.HOC_L.vi = {
   "m.rec": "Quay từ phiên bản đang phát triển.",
   "md.t": "Hai chế độ, hai bản đồ",
   "md.br": "Cả một thành phố để tranh giành. Nhặt trang bị và là người trụ lại cuối cùng.",
-  "md.arena": "Hai đội, hết hiệp này đến hiệp khác, trong khu công nghiệp.",
+  "md.arena": "Năm đấu năm, hết hiệp này đến hiệp khác, trong khu công nghiệp.",
   "m.img": "Hình ảnh từ phiên bản đang phát triển.",
   "m.cross": "Đa nền tảng: PC đấu với điện thoại.",
   "m.dev": "Đang phát triển cho PC và Android.",

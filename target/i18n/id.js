@@ -34,7 +34,7 @@ window.HOC_L.id = {
   "m.rec": "Direkam di versi yang masih dikembangkan.",
   "md.t": "Dua mode, dua peta",
   "md.br": "Seluruh kota untuk diperebutkan. Kumpulkan perlengkapan dan jadilah yang terakhir bertahan.",
-  "md.arena": "Dua tim, ronde demi ronde, di zona industri.",
+  "md.arena": "Lima lawan lima, ronde demi ronde, di zona industri.",
   "m.img": "Gambar dari versi yang masih dikembangkan.",
   "m.cross": "Lintas platform: PC lawan ponsel.",
   "m.dev": "Sedang dikembangkan untuk PC dan Android.",

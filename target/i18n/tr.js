@@ -34,7 +34,7 @@ window.HOC_L.tr = {
   "m.rec": "Geliştirilmekte olan sürümde kaydedildi.",
   "md.t": "İki mod, iki harita",
   "md.br": "Savaşacak koca bir şehir. Ekipmanını topla ve ayakta kalan son kişi ol.",
-  "md.arena": "Bir sanayi bölgesinde iki takım, raunt üstüne raunt.",
+  "md.arena": "Bir sanayi bölgesinde beşe beş, raunt üstüne raunt.",
   "m.img": "Geliştirilmekte olan sürümden görüntüler.",
   "m.cross": "Platformlar arası: PC telefona karşı.",
   "m.dev": "PC ve Android için geliştiriliyor.",

@@ -34,7 +34,7 @@ window.HOC_L.pl = {
   "m.rec": "Nagrano w wersji rozwojowej.",
   "md.t": "Dwa tryby, dwie mapy",
   "md.br": "Całe miasto do walki. Zbierz sprzęt i zostań ostatnim na nogach.",
-  "md.arena": "Dwie drużyny, runda za rundą, w strefie przemysłowej.",
+  "md.arena": "Pięciu na pięciu, runda za rundą, w strefie przemysłowej.",
   "m.img": "Obrazy z wersji rozwojowej.",
   "m.cross": "Międzyplatformowo: PC kontra telefon.",
   "m.dev": "W produkcji na PC i Androida.",

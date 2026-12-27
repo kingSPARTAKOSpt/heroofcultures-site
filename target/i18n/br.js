@@ -34,7 +34,7 @@ window.HOC_L.br = {
   "m.rec": "Gravado na versão em desenvolvimento.",
   "md.t": "Dois modos, dois mapas",
   "md.br": "Uma cidade inteira em disputa. Pegue equipamento e seja o último de pé.",
-  "md.arena": "Duas equipes, rodada após rodada, em uma zona industrial.",
+  "md.arena": "Cinco contra cinco, rodada após rodada, em uma zona industrial.",
   "m.img": "Imagens da versão em desenvolvimento.",
   "m.cross": "Multiplataforma: PC contra celular.",
   "m.dev": "Em desenvolvimento para PC e Android.",

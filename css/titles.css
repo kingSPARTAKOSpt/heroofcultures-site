@@ -68,7 +68,7 @@ html { scroll-padding-top: var(--topo); }
   .fundo { height: 340px; }
   .cena img { height: 220px; object-position: 78% 50%; }
   .jogo { flex-direction: row; gap: 16px; background: rgba(20,28,48,.92); border-radius: 6px; padding: 10px; }
-  .jogo__capa { width: 126px; flex: none; }
+  .jogo__capa { width: 126px; flex: none; align-self: flex-start; }
   .jogo:hover .jogo__capa { transform: none; }
   .jogo__txt { text-align: left; padding: 2px 0 0; font-size: .95rem; }
   .jogo__txt strong { font-size: 1.12rem; }
@@ -311,3 +311,6 @@ html { scroll-padding-top: var(--topo); }
 .modos figcaption { padding: 16px 20px 20px; } .modos small, .modos strong, .modos span { display: block; } .modos small { color: var(--gold); font-size: .9rem; } .modos strong { font: 700 1.4rem/1.35 var(--f-display); margin-bottom: 4px; }
 #movel-media .galeria figcaption { position: static; padding: 12px 0 4px; background: none; text-shadow: none; }
 .pergaminho .nota { color: #5b4630; }
+.modos--3 { grid-template-columns: repeat(3, 1fr); } .modos--3 img { width: 100%; height: auto; aspect-ratio: 3/4; object-fit: cover; }
+.galeria__mini--7 { grid-template-columns: repeat(7, 1fr); }
+@media (max-width: 760px) { .modos--3 { grid-template-columns: 1fr; } .galeria__mini--7 { grid-template-columns: repeat(4, 1fr); } }
