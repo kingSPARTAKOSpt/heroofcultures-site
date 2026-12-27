@@ -1,6 +1,12 @@
 window.HOC_L = window.HOC_L || {};
 window.HOC_L.vi = {
  "strings": {
+  "p.demo": "Bản demo miễn phí",
+  "p.demo2": "Bản đầy đủ sắp ra mắt.",
+  "avail": "Đã có",
+  "soon": "Sắp ra mắt",
+  "p.paid": "Trả phí",
+  "p.free": "Miễn phí",
   "games.studio": "Studio Kỹ thuật số | Nhà phát hành",
   "games.hoc": "Chiến thuật",
   "games.enter": "Vào",

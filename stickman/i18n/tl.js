@@ -1,6 +1,12 @@
 window.HOC_L = window.HOC_L || {};
 window.HOC_L.tl = {
  "strings": {
+  "p.demo": "Libreng demo",
+  "p.demo2": "Parating na ang buong bersyon.",
+  "avail": "Available na",
+  "soon": "Parating na",
+  "p.paid": "May bayad",
+  "p.free": "Libre",
   "games.studio": "Digital Studio | Publisher",
   "games.hoc": "Strategy",
   "games.enter": "Pumasok",

@@ -1,6 +1,12 @@
 window.HOC_L = window.HOC_L || {};
 window.HOC_L.ru = {
  "strings": {
+  "p.demo": "Бесплатная демоверсия",
+  "p.demo2": "Полная версия скоро выйдет.",
+  "avail": "Доступно",
+  "soon": "Скоро",
+  "p.paid": "Платно",
+  "p.free": "Бесплатно",
   "games.studio": "Цифровая студия | Издатель",
   "games.hoc": "Стратегия",
   "games.enter": "Войти",

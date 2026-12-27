@@ -1,6 +1,12 @@
 window.HOC_L = window.HOC_L || {};
 window.HOC_L.tr = {
  "strings": {
+  "p.demo": "Ücretsiz demo",
+  "p.demo2": "Tam sürüm yakında geliyor.",
+  "avail": "Mevcut",
+  "soon": "Çok yakında",
+  "p.paid": "Ücretli",
+  "p.free": "Ücretsiz",
   "games.studio": "Dijital Stüdyo | Yayıncı",
   "games.hoc": "Strateji",
   "games.enter": "Gir",

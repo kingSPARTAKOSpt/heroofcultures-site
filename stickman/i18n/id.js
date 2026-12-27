@@ -1,6 +1,12 @@
 window.HOC_L = window.HOC_L || {};
 window.HOC_L.id = {
  "strings": {
+  "p.demo": "Demo gratis",
+  "p.demo2": "Versi lengkap segera hadir.",
+  "avail": "Tersedia",
+  "soon": "Segera hadir",
+  "p.paid": "Berbayar",
+  "p.free": "Gratis",
   "games.studio": "Studio Digital | Penerbit",
   "games.hoc": "Strategi",
   "games.enter": "Masuk",

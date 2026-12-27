@@ -258,7 +258,7 @@ html { scroll-padding-top: var(--topo); }
 .chamada .titulo__botoes { justify-content: center; margin-top: 22px; }
 [data-page=eleven] { --topo: 56px; }
 .letreiro { background: #000; }
-.letreiro img { display: block; width: min(100%, 900px); height: auto; margin: auto; }
+.letreiro img { display: block; width: min(100%, 560px); height: auto; margin: auto; }
 /* lojas previstas */
 .lojas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px clamp(24px, 5vw, 64px); }
 .lojas h3 { color: var(--gold-hi); font-size: 1.15rem; margin-bottom: 8px; }
@@ -296,3 +296,5 @@ html { scroll-padding-top: var(--topo); }
 .preco-jogo + .selos { margin-top: 12px; }
 .jogo__txt .etiqueta { margin: 0 auto 14px; font-size: .88rem; padding: 2px 11px; }
 @media (max-width: 760px) { .titulo__dentro .preco-jogo { justify-content: center; } .jogo__txt .etiqueta { margin: 0 0 10px; } }
+.cartaz .etiqueta, .irmao .etiqueta { display: table; margin: 10px 0 0; font-size: .88rem; padding: 2px 11px; }
+.cartaz .etiqueta span, .irmao .etiqueta span { display: inline; }

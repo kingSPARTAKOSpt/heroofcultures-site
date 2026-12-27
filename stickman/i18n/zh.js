@@ -1,6 +1,12 @@
 window.HOC_L = window.HOC_L || {};
 window.HOC_L.zh = {
  "strings": {
+  "p.demo": "免费试玩版",
+  "p.demo2": "完整版即将推出。",
+  "avail": "现已推出",
+  "soon": "即将推出",
+  "p.paid": "付费",
+  "p.free": "免费",
   "games.studio": "数字工作室 | 发行商",
   "games.hoc": "策略",
   "games.enter": "进入",

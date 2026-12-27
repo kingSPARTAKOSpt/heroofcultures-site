@@ -1,6 +1,12 @@
 window.HOC_L = window.HOC_L || {};
 window.HOC_L.hi = {
  "strings": {
+  "p.demo": "मुफ़्त डेमो",
+  "p.demo2": "पूरा संस्करण जल्द आ रहा है।",
+  "avail": "उपलब्ध",
+  "soon": "जल्द आ रहा है",
+  "p.paid": "सशुल्क",
+  "p.free": "मुफ़्त",
   "games.studio": "डिजिटल स्टूडियो | पब्लिशर",
   "games.hoc": "स्ट्रैटेजी",
   "games.enter": "प्रवेश करें",
