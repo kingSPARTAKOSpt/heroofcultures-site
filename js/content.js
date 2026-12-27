@@ -7,16 +7,17 @@ window.HOC = {
 
   /* ---- Links ---------------------------------------------------------- */
   links: {
+    // discord: o convite EJ8BTv39P expirou (visto em 2026-12-27). Pôr aqui um convite permanente e todos os botões voltam.
     // Epic Games Store page (works once the product is live on the store).
     epicStore: 'https://store.epicgames.com/p/hero-of-cultures-be3b3d',
-    discord: 'https://discord.gg/EJ8BTv39P',
+    discord: '',
     googlePlay: '',   // Android: coming soon
     itch: ''
   },
 
   // Social icons in the footer; only the ones with a URL are shown.
   social: {
-    discord: 'https://discord.gg/EJ8BTv39P',
+    discord: '',
     youtube: '',
     twitch: '',
     x: '',
@@ -27,6 +28,13 @@ window.HOC = {
 
   /* ---- News (newest first; the home page shows the first 3) ------------ */
   news: [
+    {
+      date: '2026-12', link: 'spartakos.html#trailer',
+      tag: { en: 'Spartakos', pt: 'Spartakos' },
+      title: { en: 'See Spartakos in action', pt: 'Vê o Spartakos em ação' },
+      text: { en: 'The new trailer: Gannicus against Crixus, the training of Spartakos, the escape from the ludus and a ride through the forest.', pt: 'O trailer novo: Gannicus contra Crixus, o treino do Spartakos, a fuga do ludus e uma cavalgada pela floresta.' },
+      image: 'img/spartakos/duelo-gannicus-crixus.webp'
+    },
     {
       date: '2026-12', link: 'diu.html#trailer',
       tag: { en: 'Battle of Diu · Discoveries', pt: 'Batalha de Diu · Descobrimentos' },
@@ -40,13 +48,6 @@ window.HOC = {
       title: { en: 'Battles on land and at sea', pt: 'Batalhas em terra e no mar' },
       text: { en: 'The new trailer shows armies, whole fleets and a beach landing, still in development.', pt: 'O trailer novo mostra exércitos, frotas inteiras e um desembarque na praia, ainda em desenvolvimento.' },
       image: 'img/titles/hoc2-real-frotas-ao-longe.webp'
-    },
-    {
-      date: '2026-12', link: 'spartakos.html#trailer',
-      tag: { en: 'Spartakos', pt: 'Spartakos' },
-      title: { en: 'See Spartakos in action', pt: 'Vê o Spartakos em ação' },
-      text: { en: 'The new trailer: the ludus of Batiatus, a ride through the forest, a duel in the yard and the old arena of Capua.', pt: 'O trailer novo: o ludus de Batiatus, uma cavalgada pela floresta, um duelo no pátio e a velha arena de Cápua.' },
-      image: 'img/spartakos/jogo-salao.webp'
     },
     {
       date: '2026-10', link: 'hoc2.html',

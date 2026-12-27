@@ -157,7 +157,7 @@ var NOME_2D = 'HoC\u00a0Mobile';
     ['mouseenter', 'focus'].forEach(function (e) { g.addEventListener(e, function () { ab.dataset.fundo = g.dataset.id; }); });
   });
   [['[data-epic]', C.links.epicStore], ['[data-itch]', C.links.itch], ['[data-discord]', C.links.discord]].forEach(function (p) {
-    document.querySelectorAll(p[0]).forEach(function (a) { a.href = p[1]; a.target = '_blank'; a.rel = 'noopener'; });
+    document.querySelectorAll(p[0]).forEach(function (a) { if (!p[1]) { a.remove(); return; } a.href = p[1]; a.target = '_blank'; a.rel = 'noopener'; });
   });
   document.querySelectorAll('.galeria').forEach(function (G) {
     var B = G.querySelectorAll('.galeria__mini button'), f = G.querySelector('figure');
@@ -187,6 +187,7 @@ var NOME_2D = 'HoC\u00a0Mobile';
   }
   if (lingua === 'pt') {
     traduzPagina(window.TEXTOS_PT);
+    document.title = (window.TEXTOS_PT || {})[document.title.trim()] || document.title;
     document.querySelectorAll('img[src*="-en.webp"]').forEach(function (i) { i.src = i.getAttribute('src').replace('-en.webp', '.webp'); });   /* capas com letras em português */
     document.querySelectorAll('video[src*="-en.mp4"]:not([data-so-en])').forEach(function (v) { v.poster = v.getAttribute('poster').replace('-en.', '-pt.'); v.src = v.getAttribute('src').replace('-en.', '-pt.'); });
     document.documentElement.lang = 'pt-PT';

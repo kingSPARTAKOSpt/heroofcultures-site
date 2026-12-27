@@ -4,11 +4,12 @@
  */
 window.HOC = {
   links: {
+    // discord: o convite EJ8BTv39P expirou (visto em 2026-12-27). Pôr aqui um convite permanente e todos os botões voltam.
     itch: '',         // https://kingspartakospt.itch.io/target once the itch page is public
-    discord: 'https://discord.gg/EJ8BTv39P'
+    discord: ''
   },
   social: {
-    discord: 'https://discord.gg/EJ8BTv39P'
+    discord: ''
   },
 
   /* "Eras" row reused as the Early Access road map. */
