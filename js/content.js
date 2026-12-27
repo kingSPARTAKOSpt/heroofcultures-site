@@ -83,7 +83,7 @@ window.HOC = {
       image: 'stickman/img/feature.webp'
     },
     {
-      title: 'GhettoDogs', nosso: true,
+      title: 'GhettoDogs', nosso: true, grupo: 'GhettoWorks',
       genre: { en: 'Fighting', pt: 'Luta' },
       platforms: 'PC',
       status: { en: 'Prototype', pt: 'Protótipo' },
@@ -92,7 +92,7 @@ window.HOC = {
       image: 'img/ghettodogs/capa.webp'
     },
     {
-      title: 'Ghetto Wars', nosso: true,
+      title: 'Ghetto Wars', nosso: true, grupo: 'GhettoWorks',
       genre: { en: 'Shooter', pt: 'Tiro' },
       platforms: 'PC',
       status: { en: 'Prototype', pt: 'Protótipo' },
@@ -101,7 +101,7 @@ window.HOC = {
       image: 'img/ghettowars/capa.webp'
     },
     {
-      title: 'Ghetto Runner', nosso: true,
+      title: 'Ghetto Runner', nosso: true, grupo: 'GhettoWorks',
       genre: { en: 'Runner', pt: 'Corrida' },
       platforms: 'PC',
       status: { en: 'Prototype', pt: 'Protótipo' },

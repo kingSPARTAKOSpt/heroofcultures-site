@@ -1,6 +1,6 @@
 /* Português das páginas Hero of Cultures: 'texto inglês': 'texto português' */
 window.TEXTOS_PT = {
- "A game by PraeliaLab": "Um jogo da PraeliaLab",
+ "A game by PraeliaLab with GhettoWorks": "Um jogo da PraeliaLab com a GhettoWorks",
  "Ghetto Runner cover": "Capa do Ghetto Runner",
  "A running game on the same streets as GhettoDogs. Do not stop.": "Um jogo de corrida nas mesmas ruas do GhettoDogs. Não pares.",
  "Run through the streets": "Corre pelas ruas",
