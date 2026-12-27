@@ -324,7 +324,7 @@ html { scroll-padding-top: var(--topo); }
 .irmao .preco-linha, .cartaz .preco-linha { display: flex; margin-top: 10px; } .irmao .preco-linha .etiqueta, .cartaz .preco-linha .etiqueta { margin: 0; }
 /* idade prevista: selo nosso no canto da capa, sem as cores do PEGI. O tamanho segue o da capa */
 .capa-selo { position: relative; display: block; flex: none; container-type: inline-size; }
-.capa-selo > img { display: block; }
+.capa-selo > img { display: block; } .capa-selo + * { position: relative; z-index: 1; }   /* o texto fica por cima da sombra da capa */
 .capa-selo .selo-idade { position: absolute; top: min(5cqw, 14px); left: min(5cqw, 14px); width: clamp(26px, 22cqw, 62px); aspect-ratio: 1; display: grid; place-items: center; border: 1px solid var(--gold); border-radius: 3px; background: #0b0f1a; color: #fff; box-shadow: 0 2px 8px #000a; transition: transform .3s ease; }
 .selo-idade b { font: 700 clamp(15px, 12cqw, 32px)/1 var(--f-body); letter-spacing: -.02em; white-space: nowrap; } .selo-idade i { font-style: normal; font-size: .72em; vertical-align: .22em; }
 .jogo:hover .selo-idade, .jogo:focus-visible .selo-idade { transform: translateY(-8px); }
