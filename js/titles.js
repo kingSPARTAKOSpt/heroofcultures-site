@@ -57,8 +57,8 @@ var NOME_2D = 'HoC\u00a0Mobile';
   }
   /* IDADE PREVISTA: só aqui. Selo nosso por cima da capa, sempre no canto superior esquerdo (em baixo tapava os nomes). É uma previsão nossa: o logótipo, a palavra e as cores do PEGI
      só se podem usar depois de cada jogo ter a sua classificação; nessa altura troca-se aqui pelo ícone oficial. Sem valor = sem selo (Eleven, Mythrealm e Stickman: não há dados).
-     hoc2: 18 vem do questionário IARC de 2026-10-12, feito com o Spartakos lá dentro; rever quando se refizer só para este jogo. */
-  var IDADE = { hoc: 12, hoc2: 18, spartakos: 18, diu: 16, descobrimentos: 16, target: 16, targetmobile: 16 };
+     Valores revistos pelo utilizador em 2026-12-27. O questionário IARC do HoC II de 2026-10-12 deu 18, mas foi feito com o Spartakos lá dentro; refazer só para este jogo. */
+  var IDADE = { hoc: 12, hoc2: 16, spartakos: 18, diu: 18, descobrimentos: 18, target: 16, targetmobile: 16 };
   var capa = function (img, id) {
     var n = IDADE[id]; if (!n) return img;
     return '<span class="capa-selo">' + img + '<span class="selo-idade"><b aria-hidden="true">' + n + '<i>+</i></b><span class="so-leitor"><span>Expected age rating</span>: ' + n + '+.</span></span></span>';
