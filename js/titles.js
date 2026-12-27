@@ -159,18 +159,6 @@ var NOME_2D = 'HoC\u00a0Mobile';
   [['[data-epic]', C.links.epicStore], ['[data-itch]', C.links.itch], ['[data-discord]', C.links.discord]].forEach(function (p) {
     document.querySelectorAll(p[0]).forEach(function (a) { a.href = p[1]; a.target = '_blank'; a.rel = 'noopener'; });
   });
-  /* Spartakos: imagens que ainda vão chegar. Ligam-se em separado, depois de aprovadas:
-     herois = img/spartakos/heroi-spartakos.webp, -crixus e -gannicus (900x1200, ao alto); galope = img/spartakos/galope.webp (1600x900), a última da galeria. */
-  var NOVAS = { herois: false, galope: false, v: 1 }, gal = $('imagens');
-  if (page === 'spartakos' && gal && NOVAS.galope) {
-    var gt = 'Ride through the forest', gd = 'On horseback, beyond the walls of the ludus.', mini = gal.querySelector('.galeria__mini');
-    mini.insertAdjacentHTML('beforeend', '<button aria-label="' + gt + '" aria-pressed="false" data-t="' + gt + '" data-d="' + gd + '"><img src="img/spartakos/galope.webp?v=' + NOVAS.v + '" alt="" width="1600" height="900"></button>');
-    mini.parentNode.className = 'galeria galeria--5';
-  }
-  if (page === 'spartakos' && gal && NOVAS.herois) gal.insertAdjacentHTML('afterend', '<section class="bloco" id="herois"><h2>The gladiators</h2><div class="modos modos--3">' +
-    [['spartakos', 'Spartakos', 'The Thracian.'], ['crixus', 'Crixus', 'The Gaul.'], ['gannicus', 'Gannicus', 'The Celt.']].map(function (h) {
-      return '<figure><img src="img/spartakos/heroi-' + h[0] + '.webp?v=' + NOVAS.v + '" alt="" width="900" height="1200" loading="lazy"><figcaption><strong>' + h[1] + '</strong><span>' + h[2] + '</span></figcaption></figure>';
-    }).join('') + '</div><p class="nota">Screenshots from the game. The art is still in development.</p></section>');
   document.querySelectorAll('.galeria').forEach(function (G) {
     var B = G.querySelectorAll('.galeria__mini button'), f = G.querySelector('figure');
     B.forEach(function (b) { b.onclick = function () {
@@ -181,7 +169,7 @@ var NOME_2D = 'HoC\u00a0Mobile';
   /* Trailers que ainda não chegaram. Pôr video/<página>-trailer-en e -pt (.mp4 e .jpg) e mudar pronto para true; até lá não aparece nada.
      soEn: true = só há vídeo em inglês e serve para todas as línguas (decisão do utilizador, 2026-12-27: os próximos trailers são só em inglês). */
   var TRAILERS = {
-    spartakos: { pronto: true, v: 5, soEn: true, titulo: 'Watch the trailer', nota: 'Recorded in the version in development.' },
+    spartakos: { pronto: true, v: 6, soEn: true, titulo: 'Watch the trailer', nota: 'Game footage and cinematic scenes. In development.' },
     diu: { pronto: true, titulo: 'Concept preview', nota: 'This video is a concept preview. The game is not playable yet.' },
     descobrimentos: { pronto: true, v: 3, titulo: 'Concept preview', nota: 'This video is a concept preview. The game is not playable yet.' }
   };
