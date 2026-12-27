@@ -47,7 +47,7 @@ html { scroll-padding-top: var(--topo); }
 .noticia div { padding: clamp(20px, 4vw, 48px); align-self: center; }
 .noticia small { color: var(--gold); font-weight: 700; }
 .noticia h3 { font-size: clamp(1.2rem, 2.2vw, 1.7rem); margin: 8px 0 14px; }
-.cartazes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 24px; }
+.cartazes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px; }
 .cartaz { position: relative; aspect-ratio: 16/9; border-radius: 6px; overflow: hidden; color: var(--text); text-decoration: none; display: flex; align-items: flex-end; }
 .cartaz img { position: absolute; inset: 0; transform: scale(1.06); width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
 .cartaz:hover img { transform: scale(1.1); }
@@ -256,7 +256,7 @@ html { scroll-padding-top: var(--topo); }
 .titulo__capa--larga { box-shadow: 0 26px 60px #000c; }
 @media (max-width: 760px) { .titulo__capa--larga { width: min(100%, 320px); } }
 .chamada .titulo__botoes { justify-content: center; margin-top: 22px; }
-[data-page=eleven] { --topo: 56px; }
+[data-page=eleven], [data-page=mythrealm] { --topo: 56px; }
 .letreiro { background: #000; }
 .letreiro img { display: block; width: min(100%, 560px); height: auto; margin: auto; }
 /* lojas previstas */
@@ -298,3 +298,9 @@ html { scroll-padding-top: var(--topo); }
 @media (max-width: 760px) { .titulo__dentro .preco-jogo { justify-content: center; } .jogo__txt .etiqueta { margin: 0 0 10px; } }
 .cartaz .etiqueta, .irmao .etiqueta { display: table; margin: 10px 0 0; font-size: .88rem; padding: 2px 11px; }
 .cartaz .etiqueta span, .irmao .etiqueta span { display: inline; }
+/* menu dos jogos no telemóvel: largura toda e filas mais baixas, para caberem todos */
+@media (max-width: 760px) { .topo .outros { position: static; } .outros__lista { left: 10px; right: 10px; width: auto; top: calc(100% + 2px); max-height: calc(100vh - 90px); } .topo .outros__lista a { padding: 5px 8px; min-height: 48px; } .outros__lista img { width: 71px; height: 40px; } .outros__lista .bolinha { margin: 3px auto; } }
+/* outros jogos: texto por baixo da imagem, para não tapar os nomes desenhados */
+.cartaz { display: block; aspect-ratio: auto; background: var(--panel); } .cartaz:hover { background: var(--panel-2); }
+.cartaz img { position: static; display: block; height: auto; aspect-ratio: 460/215; transform: none; } .cartaz:hover img { transform: none; }
+.cartaz > span { display: block; padding: 16px 20px 20px; background: none; }

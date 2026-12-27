@@ -96,6 +96,15 @@ window.HOC = {
       text: { en: 'Fast space battles. A game by PlayIEC.', pt: 'Batalhas rápidas no espaço. Um jogo do PlayIEC.' },
       link: 'eleven.html',
       image: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3813240/246108f3642e9a0fd8ec41c685baa9fe74858b18/header_alt_assets_1.jpg'
+    },
+    {   /* não é nosso: da Delta Video Games. Tirar este bloco, mythrealm.html e o item em titles.js se o autor não quiser */
+      title: 'Mythrealm',
+      genre: { en: 'Action RPG', pt: 'RPG de ação' },
+      platforms: 'PC',
+      status: { en: 'Early Access', pt: 'Early Access' },
+      text: { en: 'A fantasy action RPG. A game by Delta Video Games.', pt: 'Um RPG de ação e fantasia. Um jogo da Delta Video Games.' },
+      link: 'mythrealm.html',
+      image: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1689390/657cce19a013888e9e62a4025144c1975385c593/header.jpg'
     }
   ],
 
