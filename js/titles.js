@@ -101,7 +101,7 @@ var NOME_2D = 'HoC\u00a0Mobile';
   /* TARGET Mobile: vídeo e quatro imagens dentro da secção #mobile. Até chegarem, não aparece nada.
      Para ligar: pôr video/target-trailer-en e -pt (.mp4 e .jpg) e target/img/movel-1.webp a movel-4.webp (1600x900), e mudar trailer para true (as imagens já estão ligadas em pronto).
      Ao trocar um ficheiro, aumentar v. */
-  var MOVEL = { pronto: true, trailer: false, v: 1, imagens: [
+  var MOVEL = { pronto: false, trailer: false, v: 2, imagens: [
     ['Third person sees more', 'Peek over cover without stepping out.'],
     ['And gets seen', 'The other players see your outline, even behind a wall.'],
     ['The radar on your wrist', 'Marked players show up as red dots, up to 500 m away.'],
