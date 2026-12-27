@@ -163,6 +163,7 @@ html { scroll-padding-top: var(--topo); }
 .galeria--4 .galeria__mini { grid-template-columns: repeat(4, 1fr); }
 .galeria--5 .galeria__mini { grid-template-columns: repeat(5, 1fr); }
 .galeria--3 .galeria__mini { grid-template-columns: repeat(3, 1fr); }
+.galeria--2 .galeria__mini { grid-template-columns: repeat(2, 1fr); }
 .filme { display: block; width: 100%; height: auto; aspect-ratio: 16/9; border-radius: 6px; background: #000; }
 .irmaos__lista { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .irmao { display: flex; gap: 24px; align-items: center; padding: 14px; border-radius: 6px; background: var(--panel); color: var(--text); text-decoration: none; }
