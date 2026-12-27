@@ -195,6 +195,7 @@ window.TEXTOS_PT = {
  "Free": "Grátis",
  "Paid": "Pago",
  "€20": "20 €",
+ "€30": "30 €",
  "Planned price in Europe": "Preço previsto na Europa",
  "Extra culture packs sold separately": "Pacotes de culturas vendidos à parte",
  "Planned: co-op": "Previsto: co-op",
