@@ -83,20 +83,20 @@ window.HOC = {
       image: 'stickman/img/feature.webp'
     },
     {
-      title: 'GhettoDogs', nosso: true, grupo: 'GhettoWorks',
+      title: 'GhettoJam', nosso: true, grupo: 'GhettoWorks',
       genre: { en: 'Fighting', pt: 'Luta' },
       platforms: 'PC',
       status: { en: 'Prototype', pt: 'Protótipo' },
       text: { en: 'Prototype: street fighting. Choose your fighter and your clothes.', pt: 'Protótipo: luta de rua. Escolhe o teu lutador e a tua roupa.' },
-      link: 'ghettodogs.html',
-      image: 'img/ghettodogs/capa.webp'
+      link: 'ghettojam.html',
+      image: 'img/ghettojam/capa.webp'
     },
     {
       title: 'Ghetto Wars', nosso: true, grupo: 'GhettoWorks',
       genre: { en: 'Shooter', pt: 'Tiro' },
       platforms: 'PC',
       status: { en: 'Prototype', pt: 'Protótipo' },
-      text: { en: 'Prototype: a shooter for PC, on the same streets as GhettoDogs.', pt: 'Protótipo: um jogo de tiro para PC, nas mesmas ruas do GhettoDogs.' },
+      text: { en: 'Prototype: a shooter for PC, on the same streets as GhettoJam.', pt: 'Protótipo: um jogo de tiro para PC, nas mesmas ruas do GhettoJam.' },
       link: 'ghettowars.html',
       image: 'img/ghettowars/capa.webp'
     },

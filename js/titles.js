@@ -31,7 +31,7 @@ var NOME_2D = 'HoC\u00a0Mobile';
   /* o Stickman não é um título Hero of Cultures: fica só no separador "Other games" */
   var OUTRO = { href: 'stickman/', nome: 'Stickman Ultimate', capa: 'stickman/img/feature.webp', estado: 'Fighting' };
   /* também nosso, ainda sem imagens do jogo: a capa é um desenho */
-  var DOGS = { href: 'ghettodogs.html', nome: 'GhettoDogs', capa: 'img/ghettodogs/capa.webp', estado: 'Prototype' };
+  var DOGS = { href: 'ghettojam.html', nome: 'GhettoJam', capa: 'img/ghettojam/capa.webp', estado: 'Prototype' };
   var WARS = { href: 'ghettowars.html', nome: 'Ghetto Wars', capa: 'img/ghettowars/capa.webp', estado: 'Prototype' };
   /* estrela = jogo da PraeliaLab, na lista onde também há jogos de outros estúdios */
   var NOSSO = '<i class="nosso" title="PraeliaLab" aria-label="PraeliaLab">\u2605</i>';
@@ -42,7 +42,7 @@ var NOME_2D = 'HoC\u00a0Mobile';
   var item = function (h, i, n, s, c) { return '<a class="' + (c || '') + '" href="' + h + '"><img src="' + i + '" alt="" width="96" height="54"><span><strong>' + n + '</strong><small>' + s + '</small></span></a>'; };
   document.querySelectorAll('[data-nome2d]').forEach(function (e) { e.textContent = NOME_2D; });
   /* GhettoWorks: o colaborador com quem fazemos estes jogos. Pasta com seta, no menu e na página inicial; aberta quando se está numa das páginas. */
-  var GW = { ghettodogs: 1, ghettowars: 1 };
+  var GW = { ghettojam: 1, ghettowars: 1 };
   var pasta = '<details class="pasta"' + (GW[page] ? ' open' : '') + '><summary><img src="' + R + 'img/ghettoworks/capa.webp" alt="" width="96" height="54"><span><strong>GhettoWorks' + NOSSO + '</strong><small>Dogs · Wars</small></span></summary>' + [DOGS, WARS].map(function (x) { return item(x.href, x.capa, x.nome + NOSSO, x.estado); }).join('') + '</details>';
   $('topo').outerHTML = '<header class="topo"><a class="topo__marca" href="' + R + 'index.html"' + (page === 'home' ? ' aria-current="page"' : '') + '><img src="' + R + 'img/logo.webp" alt="Hero of Cultures: home" width="36" height="37"></a>' +
     '<nav class="topo__titulos" aria-label="Hero of Cultures titles">' + T.map(function (x, i) { return bola(x, i, T) + '<a data-menu="' + x.id + '" href="' + x.href + '"' + (x.dito ? ' class="versao" aria-label="' + x.dito + '"' : '') + (x.id === page ? ' aria-current="page"' : '') + '>' + (x.menu || x.curto) + '</a>'; }).join('') + '</nav>' +
@@ -70,13 +70,13 @@ var NOME_2D = 'HoC\u00a0Mobile';
   if ($('jogos')) $('jogos').insertAdjacentHTML('afterend', '<p class="idade-nota"><span>Expected age ratings.</span> <span>The final rating will be set before release.</span></p>');
   /* capas escritas no HTML das páginas */
   [['.titulo__capa', page], ['.ponte img', 'targetmobile']].forEach(function (c) { var e = document.querySelector(c[0]); if (e) e.outerHTML = capa(e.outerHTML, c[1]); });
-  if ($('irmaos')) $('irmaos').outerHTML = '<section class="bloco irmaos"><h2>' + (page === 'stickman' || page === 'ghettodogs' || page === 'ghettowars' || DONO ? 'Hero of Cultures' : 'More Hero of Cultures') + '</h2><div class="irmaos__lista">' + T.filter(function (x) { return x.id !== page && !(page === 'target' && x.id === 'targetmobile'); }).map(function (x) {
+  if ($('irmaos')) $('irmaos').outerHTML = '<section class="bloco irmaos"><h2>' + (page === 'stickman' || page === 'ghettojam' || page === 'ghettowars' || DONO ? 'Hero of Cultures' : 'More Hero of Cultures') + '</h2><div class="irmaos__lista">' + T.filter(function (x) { return x.id !== page && !(page === 'target' && x.id === 'targetmobile'); }).map(function (x) {
     return '<a class="irmao" href="' + x.href + '">' + capa('<img src="' + x.capa + '" alt="" width="600" height="800">', x.id) + '<span><strong>' + x.nome + '</strong><span>' + x.linha + '</span><small>' + x.estado + '</small><i data-preco="' + x.id + '"></i></span></a>';
   }).join('') + '</div>' + (IDADE[page] ? '' : '<p class="idade-nota"><span>Expected age ratings.</span> <span>The final rating will be set before release.</span></p>') + '</section>';
   $('pe').outerHTML = '<footer class="pe"><img src="' + R + 'img/praelialab.png?v=2" alt="PraeliaLab" width="120" height="80"><nav><a href="' + R + ({ target: 'target-', targetmobile: 'target-', stickman: 'stickman-' }[page] || '') + 'privacy.html">Privacy</a><a href="mailto:praelialab@gmail.com">Contact</a><a data-discord>Discord</a></nav><p>© 2026 PraeliaLab. <span>Hero of Cultures and HoC are trademarks of PraeliaLab. All rights reserved.</span>' + (page === 'stickman' ? ' <span>Stickman Ultimate is a trademark of PraeliaLab.</span>' : DONO ? ' <span>' + DONO + '</span>' : '') + '<br><span>Some covers, logos and illustrations on this page are AI-generated art. Screenshots come from the games.</span>' + ('<br><span>Steam, Google Play and Epic Games Store are trademarks of their owners.</span>') + '</p></footer>';
   if ($('cartazes')) {
   var cartaz = function (g) {
-    return '<a class="cartaz" href="' + g.link + '"><img src="' + (ARTE[g.title] || g.image) + '" alt=""><span><strong>' + g.title + (g.nosso ? NOSSO : '') + '</strong><span>' + t(g.text) + '</span><i data-preco="' + ({ Eleven: 'eleven', Mythrealm: 'mythrealm', GhettoDogs: 'ghettodogs', 'Ghetto Wars': 'ghettowars' }[g.title] || 'stickman') + '"></i></span></a>';
+    return '<a class="cartaz" href="' + g.link + '"><img src="' + (ARTE[g.title] || g.image) + '" alt=""><span><strong>' + g.title + (g.nosso ? NOSSO : '') + '</strong><span>' + t(g.text) + '</span><i data-preco="' + ({ Eleven: 'eleven', Mythrealm: 'mythrealm', GhettoJam: 'ghettojam', 'Ghetto Wars': 'ghettowars' }[g.title] || 'stickman') + '"></i></span></a>';
   };
   var doGW = C.moreGames.filter(function (g) { return g.grupo === 'GhettoWorks'; }), resto = C.moreGames.filter(function (g) { return !g.grupo; });
   $('cartazes').innerHTML = resto.map(cartaz).join('') + '<details class="pasta pasta--casa" id="ghettoworks" open><summary><strong>GhettoWorks' + NOSSO + '</strong></summary><div class="cartazes">' + doGW.map(cartaz).join('') + '</div></details>';

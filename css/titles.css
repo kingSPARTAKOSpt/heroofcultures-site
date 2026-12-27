@@ -361,7 +361,7 @@ div#modos:empty { display: none; } div#modos { margin: 34px 0 44px; } div#modos 
 @media (max-width: 760px) { .outros__lista .pasta summary { padding: 5px 8px; min-height: 48px; } }
 @media (prefers-reduced-motion: reduce) { .outros__lista .pasta summary::after { transition: none; } }
 .outros__lista { max-height: calc(100vh - 90px); overflow-y: auto; }
-[data-page=ghettodogs], [data-page=ghettowars] { --topo: 56px; }
+[data-page=ghettojam], [data-page=ghettowars] { --topo: 56px; }
 
 /* HoC II: DLC e preços previstos (2026-12-27) */
 .eras2__intro { font-size: 1.15rem; max-width: 42em; margin: -8px 0 34px; }
