@@ -55,6 +55,7 @@ window.TEXTOS_L = {
   "Expected age rating": "Classificação etária prevista",
   "The final rating will be set before release.": "A classificação final é definida antes do lançamento.",
   "Planned price in Europe": "Preço previsto na Europa",
+  "Expected age ratings.": "Classificações etárias previstas.",
   "GTX 1660 / RX 5600 XT or better": "GTX 1660 / RX 5600 XT ou superior",
   "GTX 1050 / RX 560 or better": "GTX 1050 / RX 560 ou superior"
  },
@@ -112,6 +113,7 @@ window.TEXTOS_L = {
   "Expected age rating": "Edad prevista",
   "The final rating will be set before release.": "La clasificación final se fijará antes del lanzamiento.",
   "Planned price in Europe": "Precio previsto en Europa",
+  "Expected age ratings.": "Edades previstas.",
   "GTX 1660 / RX 5600 XT or better": "GTX 1660 / RX 5600 XT o superior",
   "GTX 1050 / RX 560 or better": "GTX 1050 / RX 560 o superior"
  },
@@ -169,6 +171,7 @@ window.TEXTOS_L = {
   "Expected age rating": "Âge prévu",
   "The final rating will be set before release.": "La classification définitive sera fixée avant la sortie.",
   "Planned price in Europe": "Prix prévu en Europe",
+  "Expected age ratings.": "Âges prévus.",
   "GTX 1660 / RX 5600 XT or better": "GTX 1660 / RX 5600 XT ou mieux",
   "GTX 1050 / RX 560 or better": "GTX 1050 / RX 560 ou mieux"
  },
@@ -226,6 +229,7 @@ window.TEXTOS_L = {
   "Expected age rating": "Ожидаемый возрастной рейтинг",
   "The final rating will be set before release.": "Окончательный рейтинг будет присвоен до выхода игры.",
   "Planned price in Europe": "Планируемая цена в Европе",
+  "Expected age ratings.": "Возрастные рейтинги предварительные.",
   "GTX 1660 / RX 5600 XT or better": "GTX 1660 / RX 5600 XT или лучше",
   "GTX 1050 / RX 560 or better": "GTX 1050 / RX 560 или лучше"
  },
@@ -283,6 +287,7 @@ window.TEXTOS_L = {
   "Expected age rating": "Beklenen yaş sınırı",
   "The final rating will be set before release.": "Kesin derecelendirme çıkıştan önce belirlenecek.",
   "Planned price in Europe": "Avrupa için planlanan fiyat",
+  "Expected age ratings.": "Beklenen yaş sınırları.",
   "GTX 1660 / RX 5600 XT or better": "GTX 1660 / RX 5600 XT veya üstü",
   "GTX 1050 / RX 560 or better": "GTX 1050 / RX 560 veya üstü"
  },
@@ -340,6 +345,7 @@ window.TEXTOS_L = {
   "Expected age rating": "Przewidywana kategoria wiekowa",
   "The final rating will be set before release.": "Ostateczna klasyfikacja zostanie nadana przed premierą.",
   "Planned price in Europe": "Planowana cena w Europie",
+  "Expected age ratings.": "Przewidywane kategorie wiekowe.",
   "GTX 1660 / RX 5600 XT or better": "GTX 1660 / RX 5600 XT lub lepsza",
   "GTX 1050 / RX 560 or better": "GTX 1050 / RX 560 lub lepsza"
  },
@@ -397,6 +403,7 @@ window.TEXTOS_L = {
   "Expected age rating": "Perkiraan rating usia",
   "The final rating will be set before release.": "Rating akhir akan ditetapkan sebelum rilis.",
   "Planned price in Europe": "Perkiraan harga di Eropa",
+  "Expected age ratings.": "Perkiraan rating usia.",
   "GTX 1660 / RX 5600 XT or better": "GTX 1660 / RX 5600 XT atau lebih baik",
   "GTX 1050 / RX 560 or better": "GTX 1050 / RX 560 atau lebih baik"
  },
@@ -454,6 +461,7 @@ window.TEXTOS_L = {
   "Expected age rating": "Độ tuổi dự kiến",
   "The final rating will be set before release.": "Xếp hạng chính thức sẽ được xác định trước khi phát hành.",
   "Planned price in Europe": "Giá dự kiến tại châu Âu",
+  "Expected age ratings.": "Độ tuổi dự kiến.",
   "GTX 1660 / RX 5600 XT or better": "GTX 1660 / RX 5600 XT hoặc tốt hơn",
   "GTX 1050 / RX 560 or better": "GTX 1050 / RX 560 hoặc tốt hơn"
  },
@@ -511,6 +519,7 @@ window.TEXTOS_L = {
   "Expected age rating": "Inaasahang age rating",
   "The final rating will be set before release.": "Itatakda ang huling rating bago ang release.",
   "Planned price in Europe": "Planong presyo sa Europa",
+  "Expected age ratings.": "Mga inaasahang age rating.",
   "GTX 1660 / RX 5600 XT or better": "GTX 1660 / RX 5600 XT o mas mataas",
   "GTX 1050 / RX 560 or better": "GTX 1050 / RX 560 o mas mataas"
  },
@@ -568,6 +577,7 @@ window.TEXTOS_L = {
   "Expected age rating": "अनुमानित आयु रेटिंग",
   "The final rating will be set before release.": "अंतिम रेटिंग रिलीज़ से पहले तय होगी।",
   "Planned price in Europe": "यूरोप में नियोजित कीमत",
+  "Expected age ratings.": "अनुमानित आयु रेटिंग।",
   "GTX 1660 / RX 5600 XT or better": "GTX 1660 / RX 5600 XT या बेहतर",
   "GTX 1050 / RX 560 or better": "GTX 1050 / RX 560 या बेहतर"
  },
@@ -625,6 +635,7 @@ window.TEXTOS_L = {
   "Expected age rating": "预计年龄分级",
   "The final rating will be set before release.": "最终分级将在发售前确定。",
   "Planned price in Europe": "欧洲预计售价",
+  "Expected age ratings.": "预计年龄分级。",
   "GTX 1660 / RX 5600 XT or better": "GTX 1660 / RX 5600 XT 或更高",
   "GTX 1050 / RX 560 or better": "GTX 1050 / RX 560 或更高"
  }

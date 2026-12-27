@@ -55,14 +55,25 @@ var NOME_2D = 'HoC\u00a0Mobile';
     };
     traco(); addEventListener('hashchange', traco);
   }
+  /* IDADE PREVISTA: só aqui. Selo nosso por cima da capa, sempre no canto superior esquerdo (em baixo tapava os nomes). É uma previsão nossa: o logótipo, a palavra e as cores do PEGI
+     só se podem usar depois de cada jogo ter a sua classificação; nessa altura troca-se aqui pelo ícone oficial. Sem valor = sem selo (Eleven, Mythrealm e Stickman: não há dados).
+     hoc2: 18 vem do questionário IARC de 2026-10-12, feito com o Spartakos lá dentro; rever quando se refizer só para este jogo. */
+  var IDADE = { hoc: 12, hoc2: 18, spartakos: 18, diu: 16, descobrimentos: 16, target: 16, targetmobile: 16 };
+  var capa = function (img, id) {
+    var n = IDADE[id]; if (!n) return img;
+    return '<span class="capa-selo">' + img + '<span class="selo-idade"><b aria-hidden="true">' + n + '<i>+</i></b><span class="so-leitor"><span>Expected age rating</span>: ' + n + '+.</span></span></span>';
+  };
   if ($('jogos')) $('jogos').innerHTML = ['Strategy', 'Adventure', 'Competition'].map(function (g) {
     var l = T.filter(function (x) { return x.grupo === g; });
     return '<section class="grupo" style="--n:' + l.length + '"><h2>' + g + '</h2><div class="grupo__lista">' + l.map(function (x) {
-      return '<a class="jogo" data-id="' + x.id + '" href="' + x.href + '"><img class="jogo__capa" src="' + x.capa + '" alt="" width="600" height="800"><span class="jogo__txt"><strong>' + x.nome + '</strong><span>' + x.linha + '</span><small>' + x.estado + '</small><i class="preco-vaga" data-preco="' + x.id + '"></i><b class="btn ' + (x.id === 'hoc2' ? 'btn--gold' : 'btn--outline') + '">See the game</b></span></a>';
+      return '<a class="jogo" data-id="' + x.id + '" href="' + x.href + '">' + capa('<img class="jogo__capa" src="' + x.capa + '" alt="" width="600" height="800">', x.id) + '<span class="jogo__txt"><strong>' + x.nome + '</strong><span>' + x.linha + '</span><small>' + x.estado + '</small><i class="preco-vaga" data-preco="' + x.id + '"></i><b class="btn ' + (x.id === 'hoc2' ? 'btn--gold' : 'btn--outline') + '">See the game</b></span></a>';
     }).join('') + '</div></section>';
   }).join('');
+  if ($('jogos')) $('jogos').insertAdjacentHTML('afterend', '<p class="idade-nota"><span>Expected age ratings.</span> <span>The final rating will be set before release.</span></p>');
+  /* capas escritas no HTML das páginas */
+  [['.titulo__capa', page], ['.movel img', 'targetmobile']].forEach(function (c) { var e = document.querySelector(c[0]); if (e) e.outerHTML = capa(e.outerHTML, c[1]); });
   if ($('irmaos')) $('irmaos').outerHTML = '<section class="bloco irmaos"><h2>' + (page === 'stickman' || DONO ? 'Hero of Cultures' : 'More Hero of Cultures') + '</h2><div class="irmaos__lista">' + T.filter(function (x) { return x.id !== page && !(page === 'target' && x.id === 'targetmobile'); }).map(function (x) {
-    return '<a class="irmao" href="' + x.href + '"><img src="' + x.capa + '" alt="" width="600" height="800"><span><strong>' + x.nome + '</strong><span>' + x.linha + '</span><small>' + x.estado + '</small><i data-preco="' + x.id + '"></i></span></a>';
+    return '<a class="irmao" href="' + x.href + '">' + capa('<img src="' + x.capa + '" alt="" width="600" height="800">', x.id) + '<span><strong>' + x.nome + '</strong><span>' + x.linha + '</span><small>' + x.estado + '</small><i data-preco="' + x.id + '"></i></span></a>';
   }).join('') + '</div></section>';
   $('pe').outerHTML = '<footer class="pe"><img src="' + R + 'img/praelialab.png?v=2" alt="PraeliaLab" width="120" height="80"><nav><a href="' + R + ({ target: 'target-', stickman: 'stickman-' }[page] || '') + 'privacy.html">Privacy</a><a href="mailto:praelialab@gmail.com">Contact</a><a data-discord>Discord</a></nav><p>© 2026 PraeliaLab. <span>Hero of Cultures and HoC are trademarks of PraeliaLab. All rights reserved.</span>' + (page === 'stickman' ? ' <span>Stickman Ultimate is a trademark of PraeliaLab.</span>' : DONO ? ' <span>' + DONO + '</span>' : '') + '<br><span>Some covers, logos and illustrations on this page are AI-generated art. Screenshots come from the games.</span>' + ('<br><span>Steam, Google Play and Epic Games Store are trademarks of their owners.</span>') + '</p></footer>';
   if ($('cartazes')) $('cartazes').innerHTML = C.moreGames.map(function (g) {
@@ -84,19 +95,10 @@ var NOME_2D = 'HoC\u00a0Mobile';
   var PRECO = { hoc: [1, '', 'Extra culture packs sold separately'], hoc2: [0, '€20', 'Planned price in Europe'], spartakos: [0, '€30', 'Planned price in Europe | Planned: co-op'], diu: [0, '€30', 'Planned price in Europe | Planned: co-op'], descobrimentos: [0, '€30', 'Planned price in Europe | Planned: co-op'], target: [0, '€20', 'Planned price in Europe'], targetmobile: [1],
     /* itch.io, 2026-12-27: o que lá está é a demo grátis; a versão completa vem depois, ainda sem preço */
     stickman: [1, '', 'The full version is coming soon.', 'p.demo', 'Free demo'], eleven: [0], mythrealm: [0] };
-  /* IDADE PREVISTA: só aqui. É uma previsão nossa, com desenho nosso: o logótipo e as cores do PEGI só se podem usar depois de cada jogo ter a sua classificação.
-     Quando um jogo a tiver, troca-se aqui pelo ícone oficial. Sem valor = sem etiqueta (Eleven, Mythrealm e Stickman: não há dados).
-     hoc2: 18 vem do questionário IARC de 2026-10-12, feito com o Spartakos lá dentro; rever quando se refizer só para este jogo. */
-  var IDADE = { hoc: 12, hoc2: 18, spartakos: 18, diu: 16, descobrimentos: 16, target: 16, targetmobile: 16 };
-  var idade = function (id, curto) {
-    var n = IDADE[id] && IDADE[id] + '+'; if (!n) return '';
-    var q = '<b class="idade__n" aria-hidden="true">' + n + '</b>', x = '<span>Expected age rating</span><span class="so-leitor">: ' + n + '</span>';
-    return curto ? q + '<small class="idade__txt">' + x + '</small>' : '<p class="idade-jogo">' + q + '<span><strong>' + x + '</strong><small>The final rating will be set before release.</small></span></p>';
-  };
   var preco = function (id, curto) {
     var p = PRECO[id]; if (!p) return '';
     var e = '<b class="etiqueta' + (p[0] ? ' etiqueta--gratis' : '') + '"><span data-i18n="' + (p[3] || (p[0] ? 'p.free' : 'p.paid')) + '">' + (p[4] || (p[0] ? 'Free' : 'Paid')) + '</span>' + (p[1] ? ' · <span>' + p[1] + '</span>' : '') + '</b>';
-    return curto ? '<span class="preco-linha">' + e + idade(id, true) + '</span>' : '<p class="preco-jogo">' + e + (p[2] ? '<small' + (p[3] ? ' data-i18n="' + p[3] + '2"' : '') + '>' + p[2].split(' | ').map(function (n) { return '<span>' + n + '</span>'; }).join(' · ') + '</small>' : '') + '</p>';
+    return curto ? '<span class="preco-linha">' + e + '</span>' : '<p class="preco-jogo">' + e + (p[2] ? '<small' + (p[3] ? ' data-i18n="' + p[3] + '2"' : '') + '>' + p[2].split(' | ').map(function (n) { return '<span>' + n + '</span>'; }).join(' · ') + '</small>' : '') + '</p>';
   };
   var selos = function (l) {
     return '<ul class="selos">' + l.map(function (x) {
@@ -104,9 +106,9 @@ var NOME_2D = 'HoC\u00a0Mobile';
     }).join('') + '</ul>';
   };
   var botoes = document.querySelector('.titulo__botoes');
-  if (LOJAS[page] && botoes) botoes.insertAdjacentHTML('afterend', preco(page) + selos(LOJAS[page]) + idade(page));
+  if (LOJAS[page] && botoes) botoes.insertAdjacentHTML('afterend', preco(page) + selos(LOJAS[page]) + (IDADE[page] ? '<p class="idade-nota"><span>Expected age ratings.</span> <span>The final rating will be set before release.</span></p>' : ''));
   document.querySelectorAll('[data-preco]').forEach(function (e) { e.outerHTML = preco(e.dataset.preco, true); });
-  document.querySelectorAll('[data-lojas]').forEach(function (e) { e.innerHTML = preco(e.dataset.lojas) + selos(LOJAS[e.dataset.lojas]) + idade(e.dataset.lojas); });
+  document.querySelectorAll('[data-lojas]').forEach(function (e) { e.innerHTML = preco(e.dataset.lojas) + selos(LOJAS[e.dataset.lojas]); });
   /* TARGET Mobile: vídeo e imagens dentro da secção #mobile; ligam-se em separado (trailer, fotos).
      Ficheiros: video/target-trailer-en e -pt (.mp4 e .jpg); target/img/movel-1.webp, -2, ... uma por legenda (1600x900). Ao trocar um ficheiro, aumentar v.
      soEn: true = o vídeo inglês serve para todas as línguas.
@@ -147,7 +149,7 @@ var NOME_2D = 'HoC\u00a0Mobile';
   };
   if (LINGUAS.length > 2 && lingua !== 'en' && lingua !== 'pt') {
     var carrega = function (src, depois) { var s = document.createElement('script'); s.src = src; s.onload = s.onerror = depois; document.head.appendChild(s); };
-    carrega(R + 'js/titles-mais.js?v=3', function () { carrega('i18n/' + lingua + '.js?v=20261228d', function () { textos(); traduzPagina((window.TEXTOS_L || {})[lingua]); }); });
+    carrega(R + 'js/titles-mais.js?v=4', function () { carrega('i18n/' + lingua + '.js?v=20261228d', function () { textos(); traduzPagina((window.TEXTOS_L || {})[lingua]); }); });
     document.documentElement.lang = { br: 'pt-BR', tl: 'fil', zh: 'zh-CN' }[lingua] || lingua;
   } else textos();
   var ab = document.querySelector('.abertura');

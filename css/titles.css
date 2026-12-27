@@ -318,18 +318,20 @@ html { scroll-padding-top: var(--topo); }
 @media (min-width: 761px) { .eras2--quatro { grid-template-columns: 1fr 1fr; row-gap: 34px; } }
 @media (min-width: 1000px) { .eras2--quatro { grid-template-columns: repeat(4, 1fr); } }
 .versao-video { display: block; width: fit-content; margin: 0 0 8px; padding: 2px 10px; border: 1px solid var(--gold); border-radius: 3px; color: var(--gold-hi); font-size: .9rem; font-weight: 700; } #movel-media .nota + .versao-video { margin-top: 34px; }
-/* idade prevista: desenho nosso, sem as cores do PEGI */
-.idade__n { display: inline-grid; place-items: center; min-width: 34px; height: 26px; padding: 0 4px; border: 1px solid #b9bdc9; border-radius: 4px; background: rgba(11,15,26,.72); color: #fff; font: 700 .86rem/1 var(--f-body); }
-.preco-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; }
-.preco-linha .etiqueta { white-space: nowrap; }
-.idade__txt { color: #b9bdc9; font-size: .85rem; }
+/* preço no cartão */
+.preco-linha { display: flex; } .preco-linha .etiqueta { white-space: nowrap; }
 .jogo__txt .preco-linha { justify-content: center; margin-bottom: 14px; } .jogo__txt .preco-linha .etiqueta { margin: 0; }
-.jogo__txt .preco-linha .idade__txt { flex: 0 0 100%; margin: 0; font-size: .8rem; line-height: 1.3; }
-.idade-jogo { display: flex; align-items: center; gap: 12px; margin: 14px 0 0; }
-.idade-jogo .idade__n { flex: none; min-width: 44px; height: 38px; font-size: 1.05rem; }
-.idade-jogo strong, .idade-jogo small { display: block; line-height: 1.35; } .idade-jogo strong { font: 700 .98rem/1.35 var(--f-body); } .idade-jogo small { color: #b9bdc9; font-size: .88rem; }
-.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-@media (max-width: 760px) { .jogo__txt .preco-linha { justify-content: flex-start; margin-bottom: 10px; } .titulo__dentro .idade-jogo { justify-content: center; text-align: left; } }
 .irmao .preco-linha, .cartaz .preco-linha { display: flex; margin-top: 10px; } .irmao .preco-linha .etiqueta, .cartaz .preco-linha .etiqueta { margin: 0; }
-.irmao .idade__txt, .irmao .idade__txt span { display: inline; margin: 0; }
-@media (max-width: 760px) { .irmao .idade__txt { flex: 0 0 100%; } }
+/* idade prevista: selo nosso no canto da capa, sem as cores do PEGI. O tamanho segue o da capa */
+.capa-selo { position: relative; display: block; flex: none; container-type: inline-size; }
+.capa-selo > img { display: block; }
+.capa-selo .selo-idade { position: absolute; top: min(5cqw, 14px); left: min(5cqw, 14px); width: clamp(26px, 22cqw, 62px); aspect-ratio: 1; display: grid; place-items: center; border: 1px solid var(--gold); border-radius: 3px; background: #0b0f1a; color: #fff; box-shadow: 0 2px 8px #000a; transition: transform .3s ease; }
+.selo-idade b { font: 700 clamp(15px, 12cqw, 32px)/1 var(--f-body); letter-spacing: -.02em; white-space: nowrap; } .selo-idade i { font-style: normal; font-size: .72em; vertical-align: .22em; }
+.jogo:hover .selo-idade, .jogo:focus-visible .selo-idade { transform: translateY(-8px); }
+.titulo__dentro .capa-selo { width: 100%; } .movel .capa-selo { width: clamp(120px, 20vw, 200px); } .movel .capa-selo img { width: 100%; }
+.irmao .capa-selo { width: 130px; } .irmao .capa-selo img { width: 100%; }
+.idade-nota { margin: 14px 0 0; color: #b9bdc9; font-size: .88rem; } .jogos + .idade-nota { margin-top: 22px; text-align: center; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 760px) { .jogo__txt .preco-linha { justify-content: flex-start; margin-bottom: 10px; } .jogo .capa-selo { width: 126px; align-self: flex-start; } .jogo:hover .selo-idade, .jogo:focus-visible .selo-idade { transform: none; }
+  .titulo__dentro .capa-selo { width: 168px; margin: auto; } .titulo__dentro .idade-nota { text-align: center; } .irmao .capa-selo { width: 96px; } }
+@media (prefers-reduced-motion: reduce) { .capa-selo .selo-idade { transition: none; } }
