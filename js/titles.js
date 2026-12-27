@@ -175,7 +175,7 @@ var NOME_2D = 'HoC\u00a0Mobile';
   /* Trailers que ainda não chegaram. Pôr video/<página>-trailer-en e -pt (.mp4 e .jpg) e mudar pronto para true; até lá não aparece nada.
      soEn: true = só há vídeo em inglês e serve para todas as línguas (decisão do utilizador, 2026-12-27: os próximos trailers são só em inglês). */
   var TRAILERS = {
-    spartakos: { pronto: true, v: 7, soEn: true, titulo: 'Watch the trailer', nota: 'Game footage and cinematic scenes. In development.' },
+    spartakos: { pronto: true, v: 8, soEn: true, titulo: 'Watch the trailer', nota: 'Game footage and cinematic scenes. In development.' },
     diu: { pronto: true, titulo: 'Concept preview', nota: 'This video is a concept preview. The game is not playable yet.' },
     descobrimentos: { pronto: true, v: 3, titulo: 'Concept preview', nota: 'This video is a concept preview. The game is not playable yet.' }
   };
