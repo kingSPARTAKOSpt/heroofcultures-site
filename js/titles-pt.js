@@ -162,7 +162,7 @@ window.TEXTOS_PT = {
  "In development for PC and Android.": "Em desenvolvimento, para PC e Android.",
  "Cross-platform: PC against phone.": "Multiplataforma: PC contra telemóvel.",
  "Trailer": "Trailer",
- "Watch the trailer": "Vê o trailer", "Previous video": "Vídeo anterior", "Music:": "Música:", "(edited)": "(editada)", "Next video": "Vídeo seguinte",
+ "Watch the trailer": "Vê o trailer", "Previous video": "Vídeo anterior", "Previous map": "Mapa anterior", "Next map": "Mapa seguinte", "Music:": "Música:", "(edited)": "(editada)", "Next video": "Vídeo seguinte",
  "HoC Mobile trailer": "Trailer do HoC Mobile",
  "Countries as an old map": "Países em mapa antigo",
  "Illustration of the look we are preparing for the countries map.": "Ilustração do aspeto que estamos a preparar para o mapa dos países.",

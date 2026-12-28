@@ -408,3 +408,7 @@ div#modos:empty { display: none; } div#modos { margin: 34px 0 44px; } div#modos 
 .breve--ja { border-color: rgba(232, 184, 92, .55); color: #e8b85c; }
 /* HoC Mobile: ideias do mundo aberto */
 .mundo { list-style: none; margin: 26px 0 20px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 22px 28px; } .mundo li { border-top: 2px solid var(--gold); padding-top: 12px; } .mundo strong { display: block; font: 700 1.15rem/1.35 var(--f-display); margin-bottom: 4px; }
+/* TARGET: os dois mapas vistos de cima */
+.mapas { position: relative; } .mapas figure { margin: 0; } .mapas figure[hidden] { display: none; } .mapas img { display: block; aspect-ratio: 16/9; object-fit: cover; }
+.mapas figcaption { display: flex; align-items: baseline; justify-content: center; gap: 12px; padding: 12px 64px 0; } .mapas figcaption strong { font: 700 1.3rem/1.3 var(--f-display); }
+.mapas .roda__s { position: absolute; bottom: -10px; } .mapas .roda__s:first-of-type { left: 0; } .mapas .roda__s:last-of-type { right: 0; } .mapas { padding-bottom: 14px; }

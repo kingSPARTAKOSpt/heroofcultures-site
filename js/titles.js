@@ -157,6 +157,10 @@ var NOME_2D = 'HoC\u00a0Mobile';
     [['br', 'Battle Royale', 'A whole city to fight over. Gear up and be the last one standing.'], ['arena', 'Arena', 'Five against five, round after round, in an industrial zone.']].map(function (m) {
       return '<figure><img src="' + PASTA + 'img/modo-' + m[0] + '.webp?v=' + MODOS.v + '" alt="' + m[1] + '" width="1600" height="900" loading="lazy"><figcaption><small data-i18n="map.kicker">In development</small><strong>' + m[1] + '</strong><span data-i18n="md.' + m[0] + '">' + m[2] + '</span></figcaption></figure>';
     }).join('') + '</div>';
+  if ($('mapas')) (function () {
+    var f = $('mapas').querySelectorAll('figure'), i = 0;
+    $('mapas').querySelectorAll('.roda__s').forEach(function (b) { b.onclick = function () { f[i].hidden = true; i = (i + 1) % f.length; f[i].hidden = false; }; });
+  })();
   if (page === 'targetmobile' || page === 'target') {
     var foto = function (i, x) { return '<img src="' + PASTA + 'img/movel-' + (i + 1) + '.webp?v=' + MOVEL.fotosV + '" alt="" width="1600" height="900" loading="lazy"' + (x || '') + '>'; };
     if (page === 'target') document.querySelector('section.titulo').insertAdjacentHTML('afterend', '<section class="bloco" id="trailer-pc"></section>');
