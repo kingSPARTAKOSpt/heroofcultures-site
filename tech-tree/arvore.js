@@ -11,9 +11,11 @@
   /* culturas à vista que têm a unidade e imagem própria dela */
   var comImg = function (f) { return vivas().filter(function (c) { return c.unidades.indexOf(f) >= 0 && D3[f].de.indexOf(c.regiao) >= 0; }); };
   /* a imagem 3D da unidade; com so: true (navios) não se mostra a de outra cultura */
-  var mod = function (f) { return D3[f] && D3[f].so && !livre() && vivas().some(function (c) { return c.unidades.indexOf(f) >= 0; }) && !comImg(f).length ? null : D3[f]; };
+  /* Novo Mundo: nunca se mostra um guerreiro da Antiguidade no lugar de um capitão ou de um cavaleiro (utilizador, 2026-12-28: as imagens têm de bater certo) */
+  var foraDoTempo = function (f) { var v = livre() ? [] : vivas().filter(function (c) { return c.unidades.indexOf(f) >= 0; }); return v.length > 0 && v.every(function (c) { return c.epoca === 'novo_mundo'; }) && !comImg(f).length; };
+  var mod = function (f) { if (D3[f] && foraDoTempo(f)) return null; return D3[f] && D3[f].so && !livre() && vivas().some(function (c) { return c.unidades.indexOf(f) >= 0; }) && !comImg(f).length ? null : D3[f]; };
   var fich = function (f) { var p = D3[f].por, c = p && !livre() && comImg(f)[0]; return c && p[c.regiao] || f; };
-  var tema = guardar('hoc-tema-hoc'); if (!TEMAS.some(function (x) { return x.id === tema; })) tema = TEMAS[0].id;
+  var tema = TEMAS[0].id;   /* um só aspecto à vista: os outros temas são internos (utilizador, 2026-12-28) */
   /* escolha actual: unidade, forma do grupo e o que a ficha explica (unidade, forma, especial ou habilidade) */
   var zoom = 'perto', olhar = 'lado';   /* vista do jogo: 'cima' ou 'lado' (isométrica) */
   var vista = 'unidades', ed = A.edificios[0], edCult = A.culturas[0].id;
@@ -63,13 +65,6 @@
     }).join('') + '</div>';
   }
   function desenharCulturas() {
-    if (h2()) {
-      var reg = A.culturas.map(function (c) { return c.regiao; }).filter(function (r, i, l) { return l.indexOf(r) === i; });
-      $('culturas').innerHTML = '<div class="cu2"><button type="button" class="cu" data-c="">' + ui('todas') + '</button>' + A.culturas.map(function (c) { return '<button type="button" class="cu" data-c="' + c.id + '">' + t(c.nome) + '</button>'; }).join('') + '</div>' +
-        '<div class="eixo2"><div class="via">' + A.culturas.map(function (c) { return '<i data-i="' + c.id + '" style="left:' + pos(c.anos[0]) + ';width:' + ((c.anos[1] - c.anos[0]) / (T.ate - T.de) * 100).toFixed(2) + '%;top:' + reg.indexOf(c.regiao) * 8 + 'px"></i>'; }).join('') + '<u id="fio"></u>' +
-        '<input type="range" id="ano" min="' + T.de + '" max="' + T.ate + '" step="25" value="' + (ano == null ? 100 : ano) + '" aria-label="' + ui('linha') + '">' + T.marcas.map(function (m) { return '<em style="left:' + pos(m) + '">' + data(m) + '</em>'; }).join('') + '</div>' + faixaEras() + '</div><p class="quando" id="quando"></p>';
-      return;
-    }
     $('culturas').innerHTML = A.culturas.map(function (c, i) {
       return '<button type="button" class="lt' + (i && A.culturas[i - 1].regiao !== c.regiao ? ' lt--regiao' : '') + '" data-c="' + c.id + '"><b>' + t(c.nome) + (epocaDe(c) ? '<small class="' + temAcesso(epocaDe(c)) + '">' + acesso(epocaDe(c)) + '</small>' : '') + '</b><span class="via"><i style="left:' + pos(c.anos[0]) + ';right:calc(100% - ' + pos(c.anos[1]) + ')"></i></span><span class="so-leitor">' + data(c.anos[0]) + ' – ' + data(c.anos[1]) + '</span></button>';
     }).join('') + '<div class="lt lt--eixo"><button type="button" class="todas" data-c="">' + ui('todas') + '</button><div class="via"><input type="range" id="ano" min="' + T.de + '" max="' + T.ate + '" step="25" value="' + (ano == null ? 100 : ano) + '" aria-label="' + ui('linha') + '">' +
@@ -342,7 +337,7 @@
     document.documentElement.lang = lang === 'pt' ? 'pt-PT' : 'en';
     document.querySelectorAll('[data-ui]').forEach(function (e) { e.textContent = ui(e.dataset.ui); });
     $('arvore').setAttribute('aria-label', ui('titulo')); $('culturas').setAttribute('aria-label', ui('cultura'));
-    $('temas').hidden = h2();
+    $('temas').hidden = true;
     $('temas').innerHTML = '<span>' + ui('tema') + '</span>' + TEMAS.map(function (x) { return '<button type="button" data-t="' + x.id + '">' + (x.img ? '<img src="' + x.img + '" alt="">' : '') + t(x.nome) + '</button>'; }).join('');
     vestir(); desenharCulturas(); desenharArvore(); ficha();
   }
