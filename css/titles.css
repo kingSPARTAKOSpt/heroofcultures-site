@@ -384,9 +384,9 @@ div#modos:empty { display: none; } div#modos { margin: 34px 0 44px; } div#modos 
 /* Experience: uma capa com setas e miniaturas */
 .jogo[hidden] { display: none; }
 @media (min-width: 761px) { .jogos { align-items: flex-start; } .grupo--exp { width: calc(var(--capa) * 1.8); } .exp__palco { position: relative; } .exp__palco .jogo { width: var(--capa); margin: auto; } .exp__seta { position: absolute; top: calc(var(--capa) * .667 - 28px); } }
-.exp__seta { left: 0; z-index: 2; width: 44px; height: 56px; padding: 0 0 6px; border: 1px solid rgba(232,184,92,.6); border-radius: 4px; background: rgba(11,15,26,.82); color: var(--gold-hi); font: 400 2.4rem/1 var(--f-body); cursor: pointer; }
+.exp__seta { left: 0; z-index: 2; width: 44px; height: 56px; padding: 0 0 6px; border: 0; border-radius: 4px; background: linear-gradient(180deg,#f7dc93,#e0a93f 55%,#b8862f); box-shadow: 0 4px 14px rgba(0,0,0,.55); color: #1a1206; font: 700 2.7rem/1 var(--f-body); cursor: pointer; }
 .exp__seta--d { left: auto; right: 0; }
-.exp__seta:hover, .exp__seta:focus-visible { background: var(--gold); color: #1a1206; }
+.exp__seta:hover, .exp__seta:focus-visible { background: linear-gradient(180deg,#fff0c0,#f2c25c 55%,#d09c3c); }
 .exp__minis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 16px; }
 .exp__minis button { padding: 0; border: 0; border-radius: 3px; background: none; cursor: pointer; opacity: .62; }
 .exp__minis img { display: block; width: 100%; height: auto; border-radius: 3px; }
