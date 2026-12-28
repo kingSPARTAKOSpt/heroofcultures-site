@@ -472,7 +472,7 @@ window.TEXTOS_PT = {
  "Fifteen seconds to prepare and ten minutes of fighting at most. Defeat the enemy army, or have more men left when time runs out.": "Quinze segundos para te preparares e, no máximo, dez minutos de luta. Ganha quem derrotar o exército inimigo ou, no fim do tempo, quem tiver mais homens.",
  "PC against phone": "PC contra telemóvel",
  "Both in the same match, with the same rules. You can also play against the computer.": "Os dois na mesma partida, com as mesmas regras. Também podes jogar contra o computador.",
- "Real-time strategy with heroes, armies and eras.": "Estratégia em tempo real com heróis, exércitos e eras.",
+ "Real-time strategy with heroes, armies and timeline.": "Estratégia em tempo real com heróis, exércitos e linha do tempo.",
  "Wishlist it on the Epic Games Store": "Põe na lista de desejos da Epic",
  "Early Access on PC in 2027.": "Early Access no PC em 2027.",
  "Coming soon to Android. When it arrives, it will be cross-platform: PC against phone.": "Em breve no Android. Quando chegar, será multiplataforma: PC contra telemóvel.",
