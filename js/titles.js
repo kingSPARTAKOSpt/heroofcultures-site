@@ -22,7 +22,7 @@ var NOME_2D = 'HoC\u00a0Mobile';
   var T = window.TITULOS = [
     { id: 'hoc', href: 'hoc.html', curto: NOME_2D, nome: NOME_2D, capa: 'img/titles/capa-hoc-mobile-2.webp', grupo: 'Strategy', linha: 'Quick battles in 2D.', estado: 'Coming soon' },
     { id: 'hoc2', href: 'hoc2.html', curto: 'HoC II', nome: 'Hero of Cultures\u00a0II', capa: 'img/titles/capa-hoc2.webp', grupo: 'Strategy', linha: 'Real-time strategy in 3D.', estado: 'Coming soon' },
-    { id: 'spartakos', href: 'spartakos.html', curto: 'Spartakos', nome: 'Spartakos', capa: 'img/titles/capa-spartakos-2.webp', grupo: 'Experience', linha: 'From the arena to freedom.', estado: 'Coming soon' },
+    { id: 'spartakos', href: 'spartakos.html', curto: 'Spartakos', nome: 'Spartakos', capa: 'img/titles/capa-spartakos-2.webp', grupo: 'Experience', linha: 'From the sand to the freedom.', estado: 'Coming soon' },
     { id: 'diu', href: 'diu.html', curto: 'Diu', nome: 'Battle of Diu', capa: 'img/titles/capa-diu-2-en.webp', grupo: 'Experience', linha: 'The naval battle of 1509.', estado: 'In development' },
     { id: 'descobrimentos', href: 'discoveries.html', curto: 'Discoveries', nome: 'Discoveries', capa: 'img/titles/capa-descobrimentos-2-en.webp', grupo: 'Experience', linha: 'Beyond the known world.', estado: 'In development' },
     { id: 'troia', href: 'troy.html', curto: 'Troy', nome: 'Troy', capa: 'img/titles/capa-troia-en.webp', grupo: 'Experience', linha: 'Hector, Achilles and the Trojan.', estado: 'In development' },
@@ -168,7 +168,7 @@ var NOME_2D = 'HoC\u00a0Mobile';
   };
   if (LINGUAS.length > 2 && lingua !== 'en' && lingua !== 'pt') {
     var carrega = function (src, depois) { var s = document.createElement('script'); s.src = src; s.onload = s.onerror = depois; document.head.appendChild(s); };
-    carrega(R + 'js/titles-mais.js?v=9', function () { carrega(PASTA + 'i18n/' + lingua + '.js?v=20261229c', function () { textos(); traduzPagina((window.TEXTOS_L || {})[lingua]); }); });
+    carrega(R + 'js/titles-mais.js?v=10', function () { carrega(PASTA + 'i18n/' + lingua + '.js?v=20261229c', function () { textos(); traduzPagina((window.TEXTOS_L || {})[lingua]); }); });
     document.documentElement.lang = { br: 'pt-BR', tl: 'fil', zh: 'zh-CN' }[lingua] || lingua;
   } else textos();
   var ab = document.querySelector('.abertura');
