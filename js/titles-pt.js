@@ -647,7 +647,7 @@ window.TEXTOS_PT = {
  "Alexander cover": "Capa de Alexandre",
  "The walls that held": "As muralhas que resistiram",
  "The walls held for ten years.": "As muralhas resistiram dez anos.",
- "They could not stop the Trojan.": "Caíram por dentro.",
+ "They could not stop the Trojan.": "Não resistiram ao Cavalo de Troia.",
  "From Macedon": "Da Macedónia",
  "to India.": "à Índia.",
  "An adventure in the war of Troy, between the walls of Hector and the ships of Achilles.": "Uma aventura na guerra de Troia, entre as muralhas de Heitor e os navios de Aquiles.",
