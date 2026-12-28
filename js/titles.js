@@ -20,7 +20,7 @@ var NOME_2D = 'HoC\u00a0Mobile';
   var DONO = { eleven: 'Eleven and its images belong to PlayIEC.', mythrealm: 'Mythrealm and its images belong to Delta Video Games and indie.io.' }[page];
   var $ = function (id) { return document.getElementById(id); };
   var T = window.TITULOS = [
-    { id: 'hoc', href: 'hoc.html', curto: NOME_2D, nome: NOME_2D, capa: 'img/titles/capa-hoc-mobile.webp', grupo: 'Strategy', linha: 'Quick battles in 2D.', estado: 'Coming soon' },
+    { id: 'hoc', href: 'hoc.html', curto: NOME_2D, nome: NOME_2D, capa: 'img/titles/capa-hoc-mobile-2.webp', grupo: 'Strategy', linha: 'Quick battles in 2D.', estado: 'Coming soon' },
     { id: 'hoc2', href: 'hoc2.html', curto: 'HoC II', nome: 'Hero of Cultures\u00a0II', capa: 'img/titles/capa-hoc2.webp', grupo: 'Strategy', linha: 'Real-time strategy in 3D.', estado: 'Coming soon' },
     { id: 'spartakos', href: 'spartakos.html', curto: 'Spartakos', nome: 'Spartakos', capa: 'img/titles/capa-spartakos.webp', grupo: 'Experience', linha: 'From the arena to freedom.', estado: 'Coming soon' },
     { id: 'diu', href: 'diu.html', curto: 'Diu', nome: 'Battle of Diu', capa: 'img/titles/capa-diu-en.webp', grupo: 'Experience', linha: 'The naval battle of 1509.', estado: 'In development' },
