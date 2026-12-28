@@ -668,7 +668,7 @@ window.TEXTOS_PT = {
  "The story comes from the Iliad and other ancient poems. The ruins of Troy can be seen today in Hisarlik, in Turkey.": "A história vem da Ilíada e de outros poemas antigos. As ruínas de Troia podem ver-se hoje em Hisarlik, na Turquia.",
  "Concept art. Not gameplay.": "Arte de conceito. Não é o jogo.",
  "Two Greek warriors, with the wooden horse and the walls of Troy behind them": "Dois guerreiros gregos, com o cavalo de madeira e as muralhas de Troia atrás",
- "An adventure with the king who never stopped marching east.": "Uma aventura com o rei que nunca parou de marchar para leste.",
+ "An adventure through the rise of the empire of Alexander the Great.": "Uma aventura pela ascensão do império de Alexandre, o Grande.",
  "Coming later. The title may still change. The pictures are concept art: there is no gameplay yet.": "Mais tarde. O título ainda pode mudar. As imagens são arte de conceito: ainda não há jogo para mostrar.",
  "The road east": "O caminho para leste",
  "336 BC": "336 a.C.",
