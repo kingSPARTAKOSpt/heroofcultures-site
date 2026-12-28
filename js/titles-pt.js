@@ -485,8 +485,8 @@ window.TEXTOS_PT = {
  "Be there from day one": "Está lá desde o primeiro dia",
  "AI-generated art is used only during Early Access and will be fully replaced for the official release.": "A arte gerada por IA é usada apenas durante o Early Access e será totalmente substituída no lançamento oficial.",
  "System requirements": "Requisitos do sistema",
- "What Rome could not pay.": "O que Roma não poderia pagar.",
- "He wanted freedom.": "Ele queria a liberdade.",
+ "Rome almost paid": "Roma quase pagou",
+ "the cost of freedom.": "o preço da liberdade.",
 
  "See inside the game": "Ver o jogo por dentro",
  "From the ludus to the forest": "Do ludus à floresta",
