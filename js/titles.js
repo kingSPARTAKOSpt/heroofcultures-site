@@ -22,12 +22,16 @@ var NOME_2D = 'HoC\u00a0Mobile';
   var T = window.TITULOS = [
     { id: 'hoc', href: 'hoc.html', curto: NOME_2D, nome: NOME_2D, capa: 'img/titles/capa-hoc-mobile.webp', grupo: 'Strategy', linha: 'Quick battles in 2D.', estado: 'In development' },
     { id: 'hoc2', href: 'hoc2.html', curto: 'HoC II', nome: 'Hero of Cultures\u00a0II', capa: 'img/titles/capa-hoc2.webp', grupo: 'Strategy', linha: 'Real-time strategy in 3D.', estado: 'Early Access · 2027' },
-    { id: 'spartakos', href: 'spartakos.html', curto: 'Spartakos', nome: 'Spartakos', capa: 'img/titles/capa-spartakos.webp', grupo: 'Adventure', linha: 'From the arena to freedom.', estado: 'In development' },
-    { id: 'diu', href: 'diu.html', curto: 'Diu', nome: 'Battle of Diu', capa: 'img/titles/capa-diu-en.webp', grupo: 'Adventure', linha: 'The naval battle of 1509.', estado: 'Coming later' },
-    { id: 'descobrimentos', href: 'discoveries.html', curto: 'Discoveries', nome: 'Discoveries', capa: 'img/titles/capa-descobrimentos-en.webp', grupo: 'Adventure', linha: 'Beyond the known world.', estado: 'Coming later' },
+    { id: 'spartakos', href: 'spartakos.html', curto: 'Spartakos', nome: 'Spartakos', capa: 'img/titles/capa-spartakos.webp', grupo: 'Experience', linha: 'From the arena to freedom.', estado: 'In development' },
+    { id: 'diu', href: 'diu.html', curto: 'Diu', nome: 'Battle of Diu', capa: 'img/titles/capa-diu-en.webp', grupo: 'Experience', linha: 'The naval battle of 1509.', estado: 'Coming later' },
+    { id: 'descobrimentos', href: 'discoveries.html', curto: 'Discoveries', nome: 'Discoveries', capa: 'img/titles/capa-descobrimentos-en.webp', grupo: 'Experience', linha: 'Beyond the known world.', estado: 'Coming later' },
+    { id: 'troia', href: 'troy.html', curto: 'Troy', nome: 'Troy', capa: 'img/titles/capa-troia-en.webp', grupo: 'Experience', linha: 'Hector, Achilles and the horse.', estado: 'Coming later' },
+    { id: 'alexandre', href: 'alexander.html', curto: 'Alexander', nome: 'Alexander', capa: 'img/titles/capa-alexandre-en.webp', grupo: 'Experience', linha: 'From Macedon to India.', estado: 'Coming later' },
     { id: 'target', href: 'target/', curto: '<span class="hoc-target"><b>TARGET</b></span>', nome: '<span class="hoc-target"><i>Hero of Cultures</i> <b>TARGET</b></span>', capa: 'img/titles/capa-target.webp', grupo: 'Competition', linha: 'Battle royale for 100 players.', estado: 'Coming to Early Access' },
     { id: 'targetmobile', menu: '<svg viewBox="0 0 10 16" width="10" height="16" aria-hidden="true"><rect x=".75" y=".75" width="8.5" height="14.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 12.6h2" stroke="currentColor" stroke-width="1.3"/></svg>Mobile', dito: 'TARGET Mobile', href: 'target-mobile/', curto: '<span class="hoc-target"><b>TARGET</b></span>\u00a0Mobile', nome: '<span class="hoc-target"><i>Hero of Cultures</i> <b>TARGET</b></span> Mobile', capa: 'img/titles/capa-target-mobile.webp', grupo: 'Competition', linha: 'Cross-platform: PC against phone.', estado: 'In development' }
   ];
+  /* sexto título Experience, ainda por revelar: só aparece na página inicial, sem ligação */
+  var SEGREDO = { id: 'segredo', nome: 'To be revealed', capa: 'img/titles/capa-segredo.webp', grupo: 'Experience', linha: 'Another story is on its way.', estado: 'Coming later' };
   /* o Stickman não é um título Hero of Cultures: fica só no separador "Other games" */
   var OUTRO = { href: 'stickman/', nome: 'Stickman Ultimate', capa: 'stickman/img/feature.webp', estado: 'Fighting' };
   /* também nosso, ainda sem imagens do jogo: a capa é um desenho */
@@ -44,8 +48,11 @@ var NOME_2D = 'HoC\u00a0Mobile';
   /* GhettoWorks: o colaborador com quem fazemos estes jogos. Pasta com seta, no menu e na página inicial; aberta quando se está numa das páginas. */
   var GW = { ghettojam: 1, ghettowars: 1 };
   var pasta = '<details class="pasta"' + (GW[page] ? ' open' : '') + '><summary><img src="' + R + 'img/ghettoworks/capa.webp" alt="" width="96" height="54"><span><strong>GhettoWorks' + NOSSO + '</strong><small>Dogs · Wars</small></span></summary>' + [DOGS, WARS].map(function (x) { return item(x.href, x.capa, x.nome + NOSSO, x.estado); }).join('') + '</details>';
+  var EXP = T.filter(function (x) { return x.grupo === 'Experience'; });
   $('topo').outerHTML = '<header class="topo"><a class="topo__marca" href="' + R + 'index.html"' + (page === 'home' ? ' aria-current="page"' : '') + '><img src="' + R + 'img/logo.webp" alt="Hero of Cultures: home" width="36" height="37"></a>' +
-    '<nav class="topo__titulos" aria-label="Hero of Cultures titles">' + T.map(function (x, i) { return bola(x, i, T) + '<a data-menu="' + x.id + '" href="' + x.href + '"' + (x.dito ? ' class="versao" aria-label="' + x.dito + '"' : '') + (x.id === page ? ' aria-current="page"' : '') + '>' + (x.menu || x.curto) + '</a>'; }).join('') + '</nav>' +
+    '<nav class="topo__titulos" aria-label="Hero of Cultures titles">' + T.map(function (x, i) {
+      if (x.grupo === 'Experience') return i && T[i - 1].grupo === x.grupo ? '' : bola(x, i, T) + '<details class="outros exp"><summary' + (EXP.some(function (e) { return e.id === page; }) ? ' class="aqui"' : '') + '>Experience</summary><div class="outros__lista">' + EXP.map(function (e) { return item(e.href, e.capa, e.nome, e.linha, e.id === page ? 'aqui' : ''); }).join('') + '</div></details>';
+      return bola(x, i, T) + '<a data-menu="' + x.id + '" href="' + x.href + '"' + (x.dito ? ' class="versao" aria-label="' + x.dito + '"' : '') + (x.id === page ? ' aria-current="page"' : '') + '>' + (x.menu || x.curto) + '</a>'; }).join('') + '</nav>' +
     '<nav class="topo__links" aria-label="More"><a class="topo__nov" href="' + R + 'index.html#news">News</a><details class="outros"><summary><span class="so-pc">Other games</span><span class="so-tel">Games</span></summary><div class="outros__lista">' +
     T.map(function (x, i) { return bola(x, i, T).replace('bolinha', 'bolinha so-tel') + item(x.href, x.capa, x.grupo === 'Competition' ? x.curto : x.nome, x.estado, 'so-tel'); }).join('') + '<i class="bolinha so-tel" aria-hidden="true"></i>' + item(OUTRO.href, OUTRO.capa, OUTRO.nome + NOSSO, OUTRO.estado) + pasta + item(R + 'eleven.html', 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3813240/246108f3642e9a0fd8ec41c685baa9fe74858b18/header_alt_assets_1.jpg', 'Eleven', 'By PlayIEC') + item(R + 'mythrealm.html', 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1689390/657cce19a013888e9e62a4025144c1975385c593/header.jpg', 'Mythrealm', 'By Delta Video Games') + '</div></details><a class="topo__discord" data-discord>Discord</a><select class="topo__lingua" id="lingua" aria-label="Language">' + LINGUAS.map(function (l) { return '<option value="' + l + '">' + l.toUpperCase() + '</option>'; }).join('') + '</select></nav></header>' + (DONO || GW[page] ? '' : '<p class="gamesnote" data-i18n="games.note">Solo-developed since 2021 — over 5 years of work.</p>')   /* o Eleven não é nosso */;
   /* o menu e as listas entram depois de o browser saltar para a secção: acerta a posição no fim */
@@ -56,16 +63,22 @@ var NOME_2D = 'HoC\u00a0Mobile';
   /* IDADE PREVISTA: só aqui. Selo nosso por cima da capa, sempre no canto superior esquerdo (em baixo tapava os nomes). É uma previsão nossa: o logótipo, a palavra e as cores do PEGI
      só se podem usar depois de cada jogo ter a sua classificação; nessa altura troca-se aqui pelo ícone oficial. Sem valor = sem selo (Eleven, Mythrealm e Stickman: não há dados).
      Valores revistos pelo utilizador em 2026-12-27. O questionário IARC do HoC II de 2026-10-12 deu 18, mas foi feito com o Spartakos lá dentro; refazer só para este jogo. */
-  var IDADE = { hoc: 12, hoc2: 16, spartakos: 18, diu: 18, descobrimentos: 18, target: 16, targetmobile: 16 };
+  var IDADE = { hoc: 12, hoc2: 16, spartakos: 18, diu: 18, descobrimentos: 18, troia: 18, alexandre: 18, target: 16, targetmobile: 16 };
   var capa = function (img, id) {
     var n = IDADE[id]; if (!n) return img;
     return '<span class="capa-selo">' + img + '<span class="selo-idade"><b aria-hidden="true">' + n + '<i>+</i></b><span class="so-leitor"><span>Expected age rating</span>: ' + n + '+.</span></span></span>';
   };
-  if ($('jogos')) $('jogos').innerHTML = ['Strategy', 'Adventure', 'Competition'].map(function (g) {
+  /* cartão de um jogo na página inicial; sem href = ainda por revelar */
+  var cartao = function (x) {
+    var e = x.href ? 'a' : 'div';
+    return '<' + e + ' class="jogo" data-id="' + x.id + '"' + (x.href ? ' href="' + x.href + '"' : '') + '>' + capa('<img class="jogo__capa" src="' + x.capa + '" alt="" width="600" height="800">', x.id) + '<span class="jogo__txt"><strong>' + x.nome + '</strong><span>' + x.linha + '</span><small>' + x.estado + '</small><i class="preco-vaga" data-preco="' + x.id + '"></i>' + (x.href ? '<b class="btn ' + (x.id === 'hoc2' ? 'btn--gold' : 'btn--outline') + '">See the game</b>' : '') + '</span></' + e + '>';
+  };
+  if ($('jogos')) $('jogos').innerHTML = ['Strategy', 'Experience', 'Competition'].map(function (g) {
     var l = T.filter(function (x) { return x.grupo === g; });
-    return '<section class="grupo" style="--n:' + l.length + '"><h2>' + g + '</h2><div class="grupo__lista">' + l.map(function (x) {
-      return '<a class="jogo" data-id="' + x.id + '" href="' + x.href + '">' + capa('<img class="jogo__capa" src="' + x.capa + '" alt="" width="600" height="800">', x.id) + '<span class="jogo__txt"><strong>' + x.nome + '</strong><span>' + x.linha + '</span><small>' + x.estado + '</small><i class="preco-vaga" data-preco="' + x.id + '"></i><b class="btn ' + (x.id === 'hoc2' ? 'btn--gold' : 'btn--outline') + '">See the game</b></span></a>';
-    }).join('') + '</div></section>';
+    if (g !== 'Experience') return '<section class="grupo" style="--n:' + l.length + '"><h2>' + g + '</h2><div class="grupo__lista">' + l.map(cartao).join('') + '</div></section>';
+    /* Experience: uma capa grande de cada vez, com setas e miniaturas (pedido do utilizador, 2026-12-28) */
+    l.push(SEGREDO);
+    return '<section class="grupo grupo--exp" aria-label="Experience"><h2>' + g + '</h2><div class="exp__palco"><button class="exp__seta" data-passo="-1" aria-label="Previous game">\u2039</button>' + l.map(cartao).join('') + '<button class="exp__seta exp__seta--d" data-passo="1" aria-label="Next game">\u203a</button></div><div class="exp__minis">' + l.map(function (x) { return '<button data-ver="' + x.id + '" aria-label="' + x.nome + '"><img src="' + x.capa + '" alt="" width="600" height="800"></button>'; }).join('') + '</div></section>';
   }).join('');
   if ($('jogos')) $('jogos').insertAdjacentHTML('afterend', '<p class="idade-nota"><span>Expected age ratings.</span> <span>The final rating will be set before release.</span></p>');
   /* capas escritas no HTML das páginas */
@@ -92,9 +105,9 @@ var NOME_2D = 'HoC\u00a0Mobile';
     epic: ['Epic Games Store', 'M3.537 0C2.165 0 1.66.506 1.66 1.879V18.44a4.262 4.262 0 00.02.433c.031.3.037.59.316.92.027.033.311.245.311.245.153.075.258.13.43.2l8.335 3.491c.433.199.614.276.928.27h.002c.314.006.495-.071.928-.27l8.335-3.492c.172-.07.277-.124.43-.2 0 0 .284-.211.311-.243.28-.33.285-.621.316-.92a4.261 4.261 0 00.02-.434V1.879c0-1.373-.506-1.88-1.878-1.88zm13.366 3.11h.68c1.138 0 1.688.553 1.688 1.696v1.88h-1.374v-1.8c0-.369-.17-.54-.523-.54h-.235c-.367 0-.537.17-.537.539v5.81c0 .369.17.54.537.54h.262c.353 0 .523-.171.523-.54V8.619h1.373v2.143c0 1.144-.562 1.71-1.7 1.71h-.694c-1.138 0-1.7-.566-1.7-1.71V4.82c0-1.144.562-1.709 1.7-1.709zm-12.186.08h3.114v1.274H6.117v2.603h1.648v1.275H6.117v2.774h1.74v1.275h-3.14zm3.816 0h2.198c1.138 0 1.7.564 1.7 1.708v2.445c0 1.144-.562 1.71-1.7 1.71h-.799v3.338h-1.4zm4.53 0h1.4v9.201h-1.4zm-3.13 1.235v3.392h.575c.354 0 .523-.171.523-.54V4.965c0-.368-.17-.54-.523-.54zm-3.74 10.147a1.708 1.708 0 01.591.108 1.745 1.745 0 01.49.299l-.452.546a1.247 1.247 0 00-.308-.195.91.91 0 00-.363-.068.658.658 0 00-.28.06.703.703 0 00-.224.163.783.783 0 00-.151.243.799.799 0 00-.056.299v.008a.852.852 0 00.056.31.7.7 0 00.157.245.736.736 0 00.238.16.774.774 0 00.303.058.79.79 0 00.445-.116v-.339h-.548v-.565H7.37v1.255a2.019 2.019 0 01-.524.307 1.789 1.789 0 01-.683.123 1.642 1.642 0 01-.602-.107 1.46 1.46 0 01-.478-.3 1.371 1.371 0 01-.318-.455 1.438 1.438 0 01-.115-.58v-.008a1.426 1.426 0 01.113-.57 1.449 1.449 0 01.312-.46 1.418 1.418 0 01.474-.309 1.58 1.58 0 01.598-.111 1.708 1.708 0 01.045 0zm11.963.008a2.006 2.006 0 01.612.094 1.61 1.61 0 01.507.277l-.386.546a1.562 1.562 0 00-.39-.205 1.178 1.178 0 00-.388-.07.347.347 0 00-.208.052.154.154 0 00-.07.127v.008a.158.158 0 00.022.084.198.198 0 00.076.066.831.831 0 00.147.06c.062.02.14.04.236.061a3.389 3.389 0 01.43.122 1.292 1.292 0 01.328.17.678.678 0 01.207.24.739.739 0 01.071.337v.008a.865.865 0 01-.081.382.82.82 0 01-.229.285 1.032 1.032 0 01-.353.18 1.606 1.606 0 01-.46.061 2.16 2.16 0 01-.71-.116 1.718 1.718 0 01-.593-.346l.43-.514c.277.223.578.335.9.335a.457.457 0 00.236-.05.157.157 0 00.082-.142v-.008a.15.15 0 00-.02-.077.204.204 0 00-.073-.066.753.753 0 00-.143-.062 2.45 2.45 0 00-.233-.062 5.036 5.036 0 01-.413-.113 1.26 1.26 0 01-.331-.16.72.72 0 01-.222-.243.73.73 0 01-.082-.36v-.008a.863.863 0 01.074-.359.794.794 0 01.214-.283 1.007 1.007 0 01.34-.185 1.423 1.423 0 01.448-.066 2.006 2.006 0 01.025 0zm-9.358.025h.742l1.183 2.81h-.825l-.203-.499H8.623l-.198.498h-.81zm2.197.02h.814l.663 1.08.663-1.08h.814v2.79h-.766v-1.602l-.711 1.091h-.016l-.707-1.083v1.593h-.754zm3.469 0h2.235v.658h-1.473v.422h1.334v.61h-1.334v.442h1.493v.658h-2.255zm-5.3.897l-.315.793h.624zm-1.145 5.19h8.014l-4.09 1.348z']
   };
   var EPICS = [['epic', 'PC'], ['epic', 'Android']], TODAS = [['steam', 'PC'], ['epic', 'PC'], ['play', 'Android'], ['epic', 'Android']];
-  var LOJAS = { hoc: TODAS, hoc2: EPICS, spartakos: EPICS, diu: EPICS, descobrimentos: EPICS, target: [['epic', 'PC']], targetmobile: TODAS, stickman: [['itch', 'PC', 1], ['play', 'Android']], eleven: [['steam', 'Windows', 1]], mythrealm: [['steam', 'Windows', 'Early Access']] };   /* 1 = já disponível */
-  /* preço previsto: [grátis?, valor, linha pequena]. PREÇOS SÓ AQUI (decisão do utilizador, 2026-12-27: aventuras €30 cada, TARGET de PC e HoC II €20). ' | ' separa duas notas. */
-  var PRECO = { hoc: [1, '', 'All cultures included | Ranked mode sold separately'], hoc2: [0, '€20', 'Planned price in Europe'], spartakos: [0, '€30', 'Planned price in Europe | Planned: co-op'], diu: [0, '€30', 'Planned price in Europe | Planned: co-op'], descobrimentos: [0, '€30', 'Planned price in Europe | Planned: co-op'], target: [0, '€20', 'Planned price in Europe'], targetmobile: [1, '', 'Clothes included | Competitive mode sold separately'],
+  var LOJAS = { hoc: TODAS, hoc2: EPICS, spartakos: EPICS, diu: EPICS, descobrimentos: EPICS, troia: EPICS, alexandre: EPICS, target: [['epic', 'PC']], targetmobile: TODAS, stickman: [['itch', 'PC', 1], ['play', 'Android']], eleven: [['steam', 'Windows', 1]], mythrealm: [['steam', 'Windows', 'Early Access']] };   /* 1 = já disponível */
+  /* preço previsto: [grátis?, valor, linha pequena]. PREÇOS SÓ AQUI (decisão do utilizador, 2026-12-27: TARGET de PC e HoC II €20; 2026-12-28: títulos Experience entre €20 e €40, conforme o tamanho e o que cada um tem). ' | ' separa duas notas. */
+  var PRECO = { hoc: [1, '', 'All cultures included | Ranked mode sold separately'], hoc2: [0, '€20', 'Planned price in Europe'], spartakos: [0, '€30', 'Planned price in Europe | Planned: co-op'], diu: [0, '€20', 'Planned price in Europe | Planned: co-op'], descobrimentos: [0, '€30', 'Planned price in Europe | Planned: co-op'], troia: [0, '€40', 'Planned price in Europe'], alexandre: [0, '€40', 'Planned price in Europe'], target: [0, '€20', 'Planned price in Europe'], targetmobile: [1, '', 'Clothes included | Competitive mode sold separately'],
     /* itch.io, 2026-12-27: o que lá está é a demo grátis; a versão completa vem depois, ainda sem preço */
     stickman: [1, '', 'The full version is coming soon.', 'p.demo', 'Free demo'], eleven: [0], mythrealm: [0] };
   var preco = function (id, curto) {
@@ -159,6 +172,21 @@ var NOME_2D = 'HoC\u00a0Mobile';
     document.documentElement.lang = { br: 'pt-BR', tl: 'fil', zh: 'zh-CN' }[lingua] || lingua;
   } else textos();
   var ab = document.querySelector('.abertura');
+  var palco = document.querySelector('.grupo--exp');
+  if (palco) {
+    var cs = [].slice.call(palco.querySelectorAll('.jogo')), ms = palco.querySelectorAll('[data-ver]'), qual = 0;
+    var mostra = function (i, fundo) {
+      qual = (i + cs.length) % cs.length;
+      cs.forEach(function (c, k) { c.hidden = k !== qual; ms[k].setAttribute('aria-pressed', k === qual); });
+      if (fundo) ab.dataset.fundo = cs[qual].dataset.id;
+    };
+    palco.querySelectorAll('.exp__seta').forEach(function (b) { b.onclick = function () { mostra(qual + +b.dataset.passo, 1); }; });
+    ms.forEach(function (m, k) { m.onclick = function () { mostra(k, 1); }; });
+    var x0 = null;
+    palco.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    palco.addEventListener('touchend', function (e) { var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 60) mostra(qual + (d < 0 ? 1 : -1), 1); }, { passive: true });
+    mostra(0);
+  }
   document.querySelectorAll('.jogo').forEach(function (g) {
     ['mouseenter', 'focus'].forEach(function (e) { g.addEventListener(e, function () { ab.dataset.fundo = g.dataset.id; }); });
   });
@@ -182,6 +210,17 @@ var NOME_2D = 'HoC\u00a0Mobile';
   var tr = TRAILERS[page], abre = document.querySelector(tr && tr.em || 'section.titulo');
   if (tr && tr.pronto && abre) abre.insertAdjacentHTML('afterend', '<section class="bloco" id="trailer"><h2>' + tr.titulo + '</h2><video class="filme"' + (tr.soEn ? ' data-so-en' : '') + ' controls playsinline preload="none" width="1280" height="720" poster="' + R + 'video/' + page + '-trailer-en.jpg?v=' + (tr.v || 2) + '" src="' + R + 'video/' + page + '-trailer-en.mp4?v=' + (tr.v || 2) + '" aria-label="' + tr.titulo + '"></video><p class="nota">' + tr.nota + '</p></section>');
 
+  /* De que trata cada título Experience: texto curto e o peso previsto de cada parte, de 0 a 5. */
+  var PARTES = ['Sword combat', 'Great battles', 'Ships and sea', 'Exploration', 'Cinematic scenes'];
+  var FOCO = {
+    spartakos: [[5, 2, 0, 3, 3], 'You are Gannicus, Crixus and Spartakos. Train in the ludus, win duels in the arena, ride through the forest and lead the escape.', 'The one with the most sword fighting.'],
+    diu: [[3, 4, 5, 1, 3], 'You are Francisco de Almeida. Lead the fleet, fire the cannons, board the enemy ships and fight on deck.', 'The one for ships and cannons: a shorter adventure around one great battle.'],
+    descobrimentos: [[2, 1, 5, 5, 4], 'You sail with Bartolomeu Dias and Nicolau Coelho. Steer the caravel, get through storms and explore coasts that were not on the maps.', 'The one for travel and exploration, with more story than war.'],
+    troia: [[5, 4, 1, 2, 4], 'The war of Troy, with Hector on the walls and Achilles on the beach. Duels between heroes, assaults on the city and the wooden horse.', 'The one for duels between heroes and a great siege.'],
+    alexandre: [[4, 5, 1, 4, 3], 'You are Alexander. Ride at the head of the cavalry, open the way for the phalanx and cross the Persian Empire to India.', 'The one for great battles and a long campaign.']
+  };
+  if (FOCO[page] && document.querySelector('section.titulo')) document.querySelector('section.titulo').insertAdjacentHTML('afterend', '<section class="bloco foco" id="foco"><h2>What this game is about</h2><div class="foco__dentro"><div><p>' + FOCO[page][1] + '</p><p class="foco__forte">' + FOCO[page][2] + '</p></div><ul>' + PARTES.map(function (n, i) { var v = FOCO[page][0][i]; return '<li><span>' + n + '</span><i class="foco__pontos" aria-hidden="true">' + [1, 2, 3, 4, 5].map(function (k) { return '<b' + (k <= v ? ' class="s"' : '') + '></b>'; }).join('') + '</i><span class="so-leitor">' + v + '/5</span></li>'; }).join('') + '</ul></div><p class="nota">Planned. It can still change while the games are in development.</p></section>');
+
   /* traduz todos os textos da página que estejam no dicionário */
   function traduzPagina(P) {
     var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n; P = P || {};
@@ -200,8 +239,8 @@ var NOME_2D = 'HoC\u00a0Mobile';
   }
   $('lingua').value = lingua;
   $('lingua').onchange = function () { try { localStorage.setItem('hoc-lang', this.value); } catch (e) {} location.reload(); };
-  var d = document.querySelector('.outros');
-  document.addEventListener('click', function (e) { if (!d.contains(e.target)) d.open = false; });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') d.open = false; });
+  var ds = document.querySelectorAll('.outros');
+  document.addEventListener('click', function (e) { ds.forEach(function (d) { if (!d.contains(e.target)) d.open = false; }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ds.forEach(function (d) { d.open = false; }); });
   if (location.hash && document.querySelector(location.hash)) document.querySelector(location.hash).scrollIntoView();
 })();

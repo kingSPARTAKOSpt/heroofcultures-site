@@ -29,6 +29,13 @@ window.HOC = {
   /* ---- News (newest first; the home page shows the first 3) ------------ */
   news: [
     {
+      date: '2026-12', link: 'troy.html',
+      tag: { en: 'Experience', pt: 'Experience' },
+      title: { en: 'Troy and Alexander are on the way', pt: 'Troia e Alexandre estão a caminho' },
+      text: { en: 'Two new adventures join Spartakos, Battle of Diu and Discoveries, and one more is still to be revealed.', pt: 'Duas aventuras novas juntam-se ao Spartakos, à Batalha de Diu e aos Descobrimentos, e há mais uma por revelar.' },
+      image: 'img/titles/fundo-troia.webp'
+    },
+    {
       date: '2026-12', link: 'spartakos.html#trailer',
       tag: { en: 'Spartakos', pt: 'Spartakos' },
       title: { en: 'See Spartakos in action', pt: 'Vê o Spartakos em ação' },
