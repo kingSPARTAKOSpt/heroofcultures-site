@@ -63,7 +63,7 @@ window.TEXTOS_L = {
   "The whole city is below you.": "A cidade inteira está abaixo de você.",
   "Peeking gives you away": "Espiar entrega você",
   "Cross the river": "Atravesse o rio",
-  "Or take the train": "Ou pegue o trem",
+  "Clear the street": "Limpe a rua", "Your radar shows who is close.": "Seu radar mostra quem está perto.",
   "Same rule, shorter match.": "A mesma regra, em partidas mais curtas.",
   "GTX 1660 / RX 5600 XT or better": "GTX 1660 / RX 5600 XT ou superior",
   "GTX 1050 / RX 560 or better": "GTX 1050 / RX 560 ou superior"
@@ -130,7 +130,7 @@ window.TEXTOS_L = {
   "The whole city is below you.": "Tienes toda la ciudad debajo.",
   "Peeking gives you away": "Asomarte te delata",
   "Cross the river": "Cruza el río",
-  "Or take the train": "O toma el tren",
+  "Clear the street": "Limpia la calle", "Your radar shows who is close.": "Tu radar muestra quién está cerca.",
   "Same rule, shorter match.": "La misma regla, en partidas más cortas.",
   "GTX 1660 / RX 5600 XT or better": "GTX 1660 / RX 5600 XT o superior",
   "GTX 1050 / RX 560 or better": "GTX 1050 / RX 560 o superior"
@@ -197,7 +197,7 @@ window.TEXTOS_L = {
   "The whole city is below you.": "Toute la ville est sous tes pieds.",
   "Peeking gives you away": "Te pencher te trahit",
   "Cross the river": "Traverse la rivière",
-  "Or take the train": "Ou prends le train",
+  "Clear the street": "Nettoie la rue", "Your radar shows who is close.": "Ton radar montre qui est proche.",
   "Same rule, shorter match.": "La même règle, en parties plus courtes.",
   "GTX 1660 / RX 5600 XT or better": "GTX 1660 / RX 5600 XT ou mieux",
   "GTX 1050 / RX 560 or better": "GTX 1050 / RX 560 ou mieux"
@@ -264,7 +264,7 @@ window.TEXTOS_L = {
   "The whole city is below you.": "Под тобой весь город.",
   "Peeking gives you away": "Выглянул — выдал себя",
   "Cross the river": "Переправься через реку",
-  "Or take the train": "Или поезжай на поезде",
+  "Clear the street": "Зачисти улицу", "Your radar shows who is close.": "Радар показывает, кто рядом.",
   "Same rule, shorter match.": "То же правило, но матчи короче.",
   "GTX 1660 / RX 5600 XT or better": "GTX 1660 / RX 5600 XT или лучше",
   "GTX 1050 / RX 560 or better": "GTX 1050 / RX 560 или лучше"
@@ -331,7 +331,7 @@ window.TEXTOS_L = {
   "The whole city is below you.": "Bütün şehir altında.",
   "Peeking gives you away": "Gözetlemek seni ele verir",
   "Cross the river": "Nehri geç",
-  "Or take the train": "Ya da trene bin",
+  "Clear the street": "Sokağı temizle", "Your radar shows who is close.": "Radarın yakındakileri gösterir.",
   "Same rule, shorter match.": "Aynı kural, daha kısa maç.",
   "GTX 1660 / RX 5600 XT or better": "GTX 1660 / RX 5600 XT veya üstü",
   "GTX 1050 / RX 560 or better": "GTX 1050 / RX 560 veya üstü"
@@ -398,7 +398,7 @@ window.TEXTOS_L = {
   "The whole city is below you.": "Całe miasto masz pod sobą.",
   "Peeking gives you away": "Wyglądanie cię zdradza",
   "Cross the river": "Przepraw się przez rzekę",
-  "Or take the train": "Albo wsiądź do pociągu",
+  "Clear the street": "Oczyść ulicę", "Your radar shows who is close.": "Radar pokazuje, kto jest blisko.",
   "Same rule, shorter match.": "Ta sama zasada, krótszy mecz.",
   "GTX 1660 / RX 5600 XT or better": "GTX 1660 / RX 5600 XT lub lepsza",
   "GTX 1050 / RX 560 or better": "GTX 1050 / RX 560 lub lepsza"
@@ -465,7 +465,7 @@ window.TEXTOS_L = {
   "The whole city is below you.": "Seluruh kota ada di bawahmu.",
   "Peeking gives you away": "Mengintip membuatmu ketahuan",
   "Cross the river": "Seberangi sungai",
-  "Or take the train": "Atau naik kereta",
+  "Clear the street": "Bersihkan jalan", "Your radar shows who is close.": "Radar menunjukkan siapa yang dekat.",
   "Same rule, shorter match.": "Aturan sama, pertandingan lebih singkat.",
   "GTX 1660 / RX 5600 XT or better": "GTX 1660 / RX 5600 XT atau lebih baik",
   "GTX 1050 / RX 560 or better": "GTX 1050 / RX 560 atau lebih baik"
@@ -532,7 +532,7 @@ window.TEXTOS_L = {
   "The whole city is below you.": "Cả thành phố ở ngay dưới bạn.",
   "Peeking gives you away": "Ló ra nhìn là bị lộ",
   "Cross the river": "Vượt sông",
-  "Or take the train": "Hoặc đi tàu hỏa",
+  "Clear the street": "Dọn sạch con phố", "Your radar shows who is close.": "Radar cho thấy ai đang ở gần.",
   "Same rule, shorter match.": "Cùng luật chơi, trận ngắn hơn.",
   "GTX 1660 / RX 5600 XT or better": "GTX 1660 / RX 5600 XT hoặc tốt hơn",
   "GTX 1050 / RX 560 or better": "GTX 1050 / RX 560 hoặc tốt hơn"
@@ -599,7 +599,7 @@ window.TEXTOS_L = {
   "The whole city is below you.": "Nasa ibaba mo ang buong lungsod.",
   "Peeking gives you away": "Nabubuking ka kapag sumilip",
   "Cross the river": "Tawirin ang ilog",
-  "Or take the train": "O sumakay sa tren",
+  "Clear the street": "Linisin ang kalye", "Your radar shows who is close.": "Ipinapakita ng radar kung sino ang malapit.",
   "Same rule, shorter match.": "Parehong patakaran, mas maikling laban.",
   "GTX 1660 / RX 5600 XT or better": "GTX 1660 / RX 5600 XT o mas mataas",
   "GTX 1050 / RX 560 or better": "GTX 1050 / RX 560 o mas mataas"
@@ -666,7 +666,7 @@ window.TEXTOS_L = {
   "The whole city is below you.": "पूरा शहर आपके नीचे है।",
   "Peeking gives you away": "झाँकने से आप पकड़े जाते हैं",
   "Cross the river": "नदी पार करें",
-  "Or take the train": "या ट्रेन पकड़ें",
+  "Clear the street": "सड़क साफ़ करो", "Your radar shows who is close.": "रडार दिखाता है कि पास कौन है।",
   "Same rule, shorter match.": "वही नियम, छोटा मैच।",
   "GTX 1660 / RX 5600 XT or better": "GTX 1660 / RX 5600 XT या बेहतर",
   "GTX 1050 / RX 560 or better": "GTX 1050 / RX 560 या बेहतर"
@@ -733,7 +733,7 @@ window.TEXTOS_L = {
   "The whole city is below you.": "整座城市就在你脚下。",
   "Peeking gives you away": "探头会暴露自己",
   "Cross the river": "横渡河流",
-  "Or take the train": "或者搭乘火车",
+  "Clear the street": "肃清街道", "Your radar shows who is close.": "雷达会显示谁在附近。",
   "Same rule, shorter match.": "规则相同，对局更短。",
   "GTX 1660 / RX 5600 XT or better": "GTX 1660 / RX 5600 XT 或更高",
   "GTX 1050 / RX 560 or better": "GTX 1050 / RX 560 或更高"
