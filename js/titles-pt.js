@@ -159,7 +159,7 @@ window.TEXTOS_PT = {
  "Contact": "Contacto",
  "Command groups,": "Comanda grupos,",
  "not loose soldiers.": "não soldados soltos.",
- "Strategy battles in 2D. You have a hundred ancient soldiers, ten groups and a hero.": "Batalhas de estratégia em 2D. Tens cem soldados antigos, dez grupos e um herói.",
+ "2D Battles. You have a hundred units, groups and a hero.": "Batalhas em 2D. Tens cem unidades, grupos e um herói.",
  "Try it here": "Experimenta aqui",
  "In development for PC and Android.": "Em desenvolvimento, para PC e Android.",
  "Cross-platform: PC against phone.": "Multiplataforma: PC contra telemóvel.",
