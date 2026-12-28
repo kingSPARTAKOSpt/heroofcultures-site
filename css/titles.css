@@ -418,3 +418,4 @@ div#modos:empty { display: none; } div#modos { margin: 34px 0 44px; } div#modos 
 /* menu Experience: etiqueta discreta nos títulos que ainda vêm a caminho */
 .breve { margin-left: auto; padding: 2px 8px; border: 1px solid rgba(233, 228, 216, .28); border-radius: 3px; color: #b9bdc9; font: 600 .76rem/1.4 var(--f-body); white-space: nowrap; }
 @media (min-width: 761px) { .topo .exp .outros__lista { width: 440px; } } .exp .outros__lista a > span { min-width: 0; } .exp .outros__lista a > span small { white-space: normal; } .breve { flex: none; }
+.breve--ja { border-color: rgba(232, 184, 92, .55); color: #e8b85c; }
