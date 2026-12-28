@@ -129,17 +129,17 @@ var NOME_2D = 'HoC\u00a0Mobile';
      soEn: true = o vídeo inglês serve para todas as línguas.
      O vídeo target-trailer FICA sempre (decisão do utilizador, 2026-12-27). O trailer novo entra antes dele: video/target-mobile-trailer-en (.mp4 e .jpg), só em inglês, e NOVO.movel a true.
      NOVO.pc: futuro trailer do TARGET de PC, no cimo da página: video/target-pc-trailer-en (.mp4 e .jpg). Cada vídeo diz de que versão é. */
-  var NOVO = { movel: true, movelV: 2, pc: true, pcV: 1 };
+  var NOVO = { movel: true, movelV: 3, pc: true, pcV: 1 };
   var filme = function (f, v, so, nome) { return '<video class="filme"' + (so ? ' data-so-en' : '') + ' controls playsinline preload="none" width="1280" height="720" poster="' + R + 'video/' + f + '-en.jpg?v=' + v + '" src="' + R + 'video/' + f + '-en.mp4?v=' + v + '" aria-label="' + nome + '"></video><p class="nota" data-i18n="m.rec">Recorded in the version in development.</p>'; };
   if (page === 'target' && NOVO.pc) document.querySelector('section.titulo').insertAdjacentHTML('afterend', '<section class="bloco" id="trailer-pc"><small class="versao-video">TARGET · PC</small><h2 data-i18n="m.trailer">Watch the trailer</h2>' + filme('target-pc-trailer', NOVO.pcV, true, 'TARGET PC trailer') + '</section>');
   /* fotosV só para as imagens. Planos montados (avião, barco, comboio) dizem sempre "Cinematic scene, in development."; os outros são do jogo a correr. */
   var CINE = 'Cinematic scene, in development.';
-  var MOVEL = { trailer: true, fotos: true, v: 3, fotosV: 5, soEn: false, imagens: [
+  var MOVEL = { trailer: true, fotos: true, v: 3, fotosV: 6, soEn: false, imagens: [
     ['Jump out over the city', CINE],
     ['Pick where you land', 'The whole city is below you.'],
     ['Peeking gives you away', 'The other players see your outline, even behind a wall.'],
     ['Cross the river', CINE],
-    ['Clear the street', 'Your radar shows who is close.'],
+    ['Clear the street', 'Rivals in first person do not show on your radar.'],
     ['Arena', 'Same rule, shorter match.']
   ] };
  /* Os dois modos, também em target-mobile/. Para ligar: target/img/modo-br.webp e modo-arena.webp (1600x900) e pronto a true.
@@ -168,7 +168,7 @@ var NOME_2D = 'HoC\u00a0Mobile';
   };
   if (LINGUAS.length > 2 && lingua !== 'en' && lingua !== 'pt') {
     var carrega = function (src, depois) { var s = document.createElement('script'); s.src = src; s.onload = s.onerror = depois; document.head.appendChild(s); };
-    carrega(R + 'js/titles-mais.js?v=8', function () { carrega(PASTA + 'i18n/' + lingua + '.js?v=20261229c', function () { textos(); traduzPagina((window.TEXTOS_L || {})[lingua]); }); });
+    carrega(R + 'js/titles-mais.js?v=9', function () { carrega(PASTA + 'i18n/' + lingua + '.js?v=20261229c', function () { textos(); traduzPagina((window.TEXTOS_L || {})[lingua]); }); });
     document.documentElement.lang = { br: 'pt-BR', tl: 'fil', zh: 'zh-CN' }[lingua] || lingua;
   } else textos();
   var ab = document.querySelector('.abertura');

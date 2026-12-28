@@ -406,7 +406,7 @@ window.TEXTOS_PT = {
  "The whole city is below you.": "Tens a cidade inteira por baixo de ti.",
  "Peeking gives you away": "Espreitar denuncia-te",
  "Cross the river": "Atravessa o rio",
- "Clear the street": "Limpa a rua", "Your radar shows who is close.": "O radar mostra quem está perto.",
+ "Clear the street": "Limpa a rua", "Rivals in first person do not show on your radar.": "Os adversários em primeira pessoa não aparecem no teu radar.",
  "Same rule, shorter match.": "A mesma regra, em partidas mais curtas.",
  "Spartakos trains at the post under the eye of the Doctore": "O Spartakos treina no poste sob o olhar do Doctore",
  "Spartakos rides through the forest": "O Spartakos cavalga pela floresta",
