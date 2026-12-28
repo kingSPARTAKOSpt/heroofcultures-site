@@ -595,7 +595,7 @@ window.TEXTOS_PT = {
  "Another story is on its way.": "Há outra história a caminho.",
  "Previous game": "Jogo anterior",
  "Next game": "Jogo seguinte",
- "Hector, Achilles and the horse.": "Heitor, Aquiles e o cavalo.",
+ "Hector, Achilles and the Trojan horse.": "Heitor, Aquiles e o cavalo de Troia.",
  "From Macedon to India.": "Da Macedónia à Índia.",
  "Sword combat": "Combate com espada",
  "Great battles": "Grandes batalhas",
