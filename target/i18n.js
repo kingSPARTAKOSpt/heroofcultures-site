@@ -6,7 +6,7 @@ window.HOC_PT = {
   'cta.play': 'Jogar',
   'hero.badge': 'Early Access',
   'hero.headline': 'Espreita.<br><em>Torna-te o alvo.</em>',
-  'hero.lead': 'Battle royale para 100 jogadores na primeira pessoa, com escudos e espadas. Espreita na terceira pessoa - e os adversários próximos que estão na primeira veem-te através das paredes.',
+  'hero.lead': 'Battle royale para 100 jogadores com escudos e espadas. Espreita na terceira pessoa - e os adversários próximos que estão na primeira veem-te através das paredes.',
   'hero.available': 'Disponível em',
   'cta.get': 'Joga no Early Access',
   'rule.kicker': 'A regra em',
