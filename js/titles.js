@@ -127,7 +127,7 @@ var NOME_2D = 'HoC\u00a0Mobile';
      soEn: true = o vídeo inglês serve para todas as línguas.
      Um só vídeo por página (utilizador, 2026-12-29); o target-trailer antigo saiu da página e fica guardado. Trailer: video/target-mobile-trailer-en (.mp4 e .jpg), só em inglês, e NOVO.movel a true.
      NOVO.pc: futuro trailer do TARGET de PC, no cimo da página: video/target-pc-trailer-en (.mp4 e .jpg). Cada vídeo diz de que versão é. */
-  var NOVO = { movel: true, movelV: 8, pc: true, pcV: 8 };
+  var NOVO = { movel: true, movelV: 9, pc: true, pcV: 9 };
   var filme = function (f, v, so, nome) { return '<video class="filme"' + (so ? ' data-so-en' : '') + ' controls playsinline preload="none" width="1280" height="720" poster="' + R + 'video/' + f + '-en.jpg?v=' + v + '" src="' + R + 'video/' + f + '-en.mp4?v=' + v + '" aria-label="' + nome + '"></video><p class="nota" data-i18n="m.rec">Recorded in the version in development.</p>'; };
   /* fotosV só para as imagens. Planos montados (avião, barco, comboio) dizem sempre "Cinematic scene, in development."; os outros são do jogo a correr. */
   var CINE = 'Cinematic scene, in development.';
@@ -205,15 +205,16 @@ var NOME_2D = 'HoC\u00a0Mobile';
   /* Trailers que ainda não chegaram. Pôr video/<página>-trailer-en e -pt (.mp4 e .jpg) e mudar pronto para true; até lá não aparece nada.
      soEn: true = só há vídeo em inglês e serve para todas as línguas (decisão do utilizador, 2026-12-27: os próximos trailers são só em inglês). */
   var TRAILERS = {
-    spartakos: { pronto: true, v: 13, soEn: true, titulo: 'Watch the trailer', nota: 'Game footage and cinematic scenes. In development.' },
-    diu: { pronto: true, v: 3, soEn: true, titulo: 'Concept preview', nota: 'This video is a concept preview. The game is not playable yet.' },
+    spartakos: { pronto: true, v: 14, soEn: true, titulo: 'Watch the trailer', nota: 'Game footage and cinematic scenes. In development.' },
+    diu: { pronto: true, v: 4, soEn: true, titulo: 'Concept preview', nota: 'This video is a concept preview. The game is not playable yet.' },
     descobrimentos: { pronto: true, v: 5, soEn: true, titulo: 'Concept preview', nota: 'This video is a concept preview. The game is not playable yet.' }
   };
   var tr = TRAILERS[page], abre = document.querySelector(tr && tr.em || 'section.titulo');
   if (tr && tr.pronto && abre) abre.insertAdjacentHTML('afterend', '<section class="bloco" id="trailer"><h2>' + tr.titulo + '</h2><video class="filme"' + (tr.soEn ? ' data-so-en' : '') + ' controls playsinline preload="none" width="1280" height="720" poster="' + R + 'video/' + page + '-trailer-en.jpg?v=' + (tr.v || 2) + '" src="' + R + 'video/' + page + '-trailer-en.mp4?v=' + (tr.v || 2) + '" aria-label="' + tr.titulo + '"></video><p class="nota">' + tr.nota + '</p></section>');
 
-  /* Música dos trailers (escolhida pelo utilizador, 2026-12-28): CC BY 4.0, o crédito tem de aparecer sempre junto do vídeo. */
-  var MUSICA = { 'spartakos-trailer': ['Song Of The Forge', 0], 'diu-trailer': ['Hyperion', 0], 'descobrimentos-trailer': ['Ride The Wind', 0], 'target-pc-trailer': ['Undaunted', 1], 'target-mobile-trailer': ['Cut and Run', 1], 'hoc2-trailer': ['Crusade', 1] };
+  /* Música dos trailers (escolhida pelo utilizador, 2026-12-28): CC BY 4.0, o crédito tem de aparecer sempre junto do vídeo.
+     Os que não estão aqui usam música dos pacotes do estúdio, sem crédito (2026-12-29). */
+  var MUSICA = { 'descobrimentos-trailer': ['Ride The Wind', 0], 'hoc2-trailer': ['Crusade', 1] };
   var AUTOR = [['Scott Buckley', 'https://www.scottbuckley.com.au'], ['Kevin MacLeod', 'https://incompetech.com']];
   document.querySelectorAll('video.filme').forEach(function (v) {
     var m = MUSICA[(v.getAttribute('src').match(/([^\/]+)-en\.mp4/) || [])[1]]; if (!m) return;
