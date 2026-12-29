@@ -125,7 +125,7 @@ var NOME_2D = 'HoC\u00a0Mobile';
      soEn: true = o vídeo inglês serve para todas as línguas.
      Um só vídeo por página (utilizador, 2026-12-29); o target-trailer antigo saiu da página e fica guardado. Trailer: video/target-mobile-trailer-en (.mp4 e .jpg), só em inglês, e NOVO.movel a true.
      NOVO.pc: futuro trailer do TARGET de PC, no cimo da página: video/target-pc-trailer-en (.mp4 e .jpg). Cada vídeo diz de que versão é. */
-  var NOVO = { movel: true, movelV: 7, pc: true, pcV: 7 };
+  var NOVO = { movel: true, movelV: 7, pc: true, pcV: 8 };
   var filme = function (f, v, so, nome) { return '<video class="filme"' + (so ? ' data-so-en' : '') + ' controls playsinline preload="none" width="1280" height="720" poster="' + R + 'video/' + f + '-en.jpg?v=' + v + '" src="' + R + 'video/' + f + '-en.mp4?v=' + v + '" aria-label="' + nome + '"></video><p class="nota" data-i18n="m.rec">Recorded in the version in development.</p>'; };
   /* fotosV só para as imagens. Planos montados (avião, barco, comboio) dizem sempre "Cinematic scene, in development."; os outros são do jogo a correr. */
   var CINE = 'Cinematic scene, in development.';
