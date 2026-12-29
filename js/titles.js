@@ -123,22 +123,10 @@ var NOME_2D = 'HoC\u00a0Mobile';
   /* TARGET Mobile: vídeo e imagens na página target-mobile/; ligam-se em separado (trailer, fotos).
      Ficheiros: video/target-trailer-en e -pt (.mp4 e .jpg); target/img/movel-1.webp, -2, ... uma por legenda (1600x900). Ao trocar um ficheiro, aumentar v.
      soEn: true = o vídeo inglês serve para todas as línguas.
-     O vídeo target-trailer FICA sempre (decisão do utilizador, 2026-12-27). O trailer novo entra antes dele: video/target-mobile-trailer-en (.mp4 e .jpg), só em inglês, e NOVO.movel a true.
+     Um só vídeo por página (utilizador, 2026-12-29); o target-trailer antigo saiu da página e fica guardado. Trailer: video/target-mobile-trailer-en (.mp4 e .jpg), só em inglês, e NOVO.movel a true.
      NOVO.pc: futuro trailer do TARGET de PC, no cimo da página: video/target-pc-trailer-en (.mp4 e .jpg). Cada vídeo diz de que versão é. */
   var NOVO = { movel: true, movelV: 6, pc: true, pcV: 7 };
   var filme = function (f, v, so, nome) { return '<video class="filme"' + (so ? ' data-so-en' : '') + ' controls playsinline preload="none" width="1280" height="720" poster="' + R + 'video/' + f + '-en.jpg?v=' + v + '" src="' + R + 'video/' + f + '-en.mp4?v=' + v + '" aria-label="' + nome + '"></video><p class="nota" data-i18n="m.rec">Recorded in the version in development.</p>'; };
-  /* Um trailer por página (utilizador, 2026-12-28): o trailer aparece primeiro; as setas, fora da caixa do vídeo, passam para o vídeo que mostra a regra. */
-  var regraFilme = function () { return '<div hidden>' + (page === 'target' ? '<small class="versao-video">TARGET Mobile</small>' : '') + '<h2 data-i18n="m.regra">Peeking in third person and the wrist radar</h2>' + filme('target-trailer', MOVEL.v, MOVEL.soEn, 'TARGET Mobile: peeking and the radar') + '</div>'; };
-  var roda = function (sec) {
-    var s = sec.querySelectorAll('.roda__v > div'), i = 0;
-    sec.querySelectorAll('.roda__s').forEach(function (b, k) {
-      b.onclick = function () {
-        s[i].querySelector('video').pause(); s[i].hidden = true;
-        i = (i + (k ? 1 : s.length - 1)) % s.length; s[i].hidden = false;
-      };
-    });
-  };
-  var comSetas = function (x) { return '<div class="roda"><button class="roda__s" type="button" aria-label="Previous video">‹</button><div class="roda__v"><div>' + x + '</div>' + regraFilme() + '</div><button class="roda__s" type="button" aria-label="Next video">›</button></div>'; };
   /* fotosV só para as imagens. Planos montados (avião, barco, comboio) dizem sempre "Cinematic scene, in development."; os outros são do jogo a correr. */
   var CINE = 'Cinematic scene, in development.';
   var MOVEL = { trailer: true, fotos: true, v: 3, fotosV: 6, soEn: false, imagens: [
@@ -165,8 +153,7 @@ var NOME_2D = 'HoC\u00a0Mobile';
     var foto = function (i, x) { return '<img src="' + PASTA + 'img/movel-' + (i + 1) + '.webp?v=' + MOVEL.fotosV + '" alt="" width="1600" height="900" loading="lazy"' + (x || '') + '>'; };
     if (page === 'target') document.querySelector('section.titulo').insertAdjacentHTML('afterend', '<section class="bloco" id="trailer-pc"></section>');
     var caixa = $('trailer-pc') || $('trailer');
-    caixa.innerHTML = comSetas(page === 'target' ? '<small class="versao-video">TARGET · PC</small><h2 data-i18n="m.trailer">Watch the trailer</h2>' + filme('target-pc-trailer', NOVO.pcV, true, 'TARGET PC trailer') : '<h2 data-i18n="m.trailer">Watch the trailer</h2>' + filme('target-mobile-trailer', NOVO.movelV, true, 'TARGET Mobile trailer'));
-    roda(caixa);
+    caixa.innerHTML = page === 'target' ? '<small class="versao-video">TARGET · PC</small><h2 data-i18n="m.trailer">Watch the trailer</h2>' + filme('target-pc-trailer', NOVO.pcV, true, 'TARGET PC trailer') : '<h2 data-i18n="m.trailer">Watch the trailer</h2>' + filme('target-mobile-trailer', NOVO.movelV, true, 'TARGET Mobile trailer');
     if (MOVEL.fotos && $('fotos')) $('fotos').innerHTML = '<div class="galeria galeria--' + MOVEL.imagens.length + '"><figure>' + foto(0) + '<figcaption aria-live="polite"><strong>' + MOVEL.imagens[0][0] + '</strong><span>' + MOVEL.imagens[0][1] + '</span></figcaption></figure><div class="galeria__mini">' +
       MOVEL.imagens.map(function (x, i) { return '<button aria-label="' + x[0] + '" aria-pressed="' + !i + '" data-t="' + x[0] + '" data-d="' + x[1] + '">' + foto(i) + '</button>'; }).join('') + '</div></div><p class="nota" data-i18n="m.img">Pictures from the version in development.</p>';
   }
