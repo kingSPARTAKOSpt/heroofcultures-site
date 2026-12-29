@@ -207,20 +207,12 @@ var NOME_2D = 'HoC\u00a0Mobile';
   var TRAILERS = {
     spartakos: { pronto: true, v: 14, soEn: true, titulo: 'Watch the trailer', nota: 'Game footage and cinematic scenes. In development.' },
     diu: { pronto: true, v: 4, soEn: true, titulo: 'Concept preview', nota: 'This video is a concept preview. The game is not playable yet.' },
-    descobrimentos: { pronto: true, v: 5, soEn: true, titulo: 'Concept preview', nota: 'This video is a concept preview. The game is not playable yet.' }
+    descobrimentos: { pronto: true, v: 6, soEn: true, titulo: 'Concept preview', nota: 'This video is a concept preview. The game is not playable yet.' }
   };
   var tr = TRAILERS[page], abre = document.querySelector(tr && tr.em || 'section.titulo');
   if (tr && tr.pronto && abre) abre.insertAdjacentHTML('afterend', '<section class="bloco" id="trailer"><h2>' + tr.titulo + '</h2><video class="filme"' + (tr.soEn ? ' data-so-en' : '') + ' controls playsinline preload="none" width="1280" height="720" poster="' + R + 'video/' + page + '-trailer-en.jpg?v=' + (tr.v || 2) + '" src="' + R + 'video/' + page + '-trailer-en.mp4?v=' + (tr.v || 2) + '" aria-label="' + tr.titulo + '"></video><p class="nota">' + tr.nota + '</p></section>');
 
-  /* Música dos trailers (escolhida pelo utilizador, 2026-12-28): CC BY 4.0, o crédito tem de aparecer sempre junto do vídeo.
-     Os que não estão aqui usam música dos pacotes do estúdio, sem crédito (2026-12-29). */
-  var MUSICA = { 'descobrimentos-trailer': ['Ride The Wind', 0], 'hoc2-trailer': ['Crusade', 1] };
-  var AUTOR = [['Scott Buckley', 'https://www.scottbuckley.com.au'], ['Kevin MacLeod', 'https://incompetech.com']];
-  document.querySelectorAll('video.filme').forEach(function (v) {
-    var m = MUSICA[(v.getAttribute('src').match(/([^\/]+)-en\.mp4/) || [])[1]]; if (!m) return;
-    var d = AUTOR[m[1]], n = v.nextElementSibling;
-    (n && n.classList.contains('nota') ? n : v).insertAdjacentHTML('afterend', '<p class="nota nota--musica"><span>Music:</span> "' + m[0] + '", <a href="' + d[1] + '" target="_blank" rel="noopener">' + d[0] + '</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> <span>(edited)</span></p>');
-  });
+  /* Música dos trailers: toda dos pacotes do estúdio, sem crédito obrigatório (2026-12-29). */
 
   /* De que trata cada título Experience: texto curto e o peso previsto de cada parte, de 0 a 5. */
   var PARTES = ['Sword combat', 'Great battles', 'Ships and sea', 'Exploration', 'Cinematic scenes'];
