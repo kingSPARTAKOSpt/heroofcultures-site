@@ -438,3 +438,16 @@ div#modos:empty { display: none; } div#modos { margin: 34px 0 44px; } div#modos 
 .videos__seta--a { left: 8px; } .videos__seta--d { right: 8px; }
 .videos__nome:focus-visible, .videos__seta:focus-visible { outline: 2px solid #f0d08a; outline-offset: 2px; }
 @media (max-width: 640px) { .videos__seta { width: 38px; height: 46px; font-size: 28px; } }
+
+/* Como se joga com outros: faixa com ícones por cima do preço e linha curta nos cartões (2026-12-30) */
+.joga { display: flex; align-items: center; gap: 16px; width: fit-content; max-width: 100%; margin: 24px 0 0; padding: 10px 20px 10px 12px; border-left: 3px solid var(--gold); background: linear-gradient(90deg, rgba(232,184,92,.2), rgba(232,184,92,.04)); text-align: left; }
+.joga__ic { display: inline-flex; align-items: center; gap: 5px; flex: none; color: var(--gold-hi); }
+.joga__ic svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.joga__ic .joga__liga { width: 22px; height: 22px; color: #f2efe8; }
+.joga__txt strong { display: block; color: #fff; font: 700 1.22rem/1.2 var(--f-body); }
+.joga__txt span { display: block; color: #d3d6df; font-size: 1rem; line-height: 1.35; }
+.joga-linha { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; color: #f2efe8; font-size: .95rem; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.joga-linha .joga__ic { gap: 1px; } .joga-linha .joga__ic svg { width: 20px; height: 20px; stroke-width: 2; } .joga-linha .joga__liga { width: 14px; height: 14px; }
+.joga-linha em { color: #b9bdc9; font-style: normal; font-weight: 400; }
+.jogo__txt .joga-linha { justify-content: center; } .irmao .joga-linha { margin: 10px 0 0; }
+@media (max-width: 760px) { .joga { margin-left: auto; margin-right: auto; } .jogo__txt .joga-linha { justify-content: flex-start; } }

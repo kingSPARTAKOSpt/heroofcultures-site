@@ -111,9 +111,19 @@ var NOME_2D = 'HoC\u00a0Mobile';
   var EPICS = [['epic', 'PC'], ['epic', 'Android']], TODAS = [['steam', 'PC'], ['epic', 'PC'], ['play', 'Android'], ['epic', 'Android']];
   var LOJAS = { hoc: TODAS, hoc2: EPICS, spartakos: EPICS, diu: EPICS, descobrimentos: EPICS, troia: EPICS, alexandre: EPICS, target: [['epic', 'PC']], targetmobile: TODAS, stickman: [['itch', 'PC', 1], ['play', 'Android']], eleven: [['steam', 'Windows', 1]], mythrealm: [['steam', 'Windows', 'Early Access']] };   /* 1 = já disponível */
   /* preço previsto: [grátis?, valor, linha pequena]. PREÇOS SÓ AQUI (decisão do utilizador, 2026-12-28: cada jogo base deixa pelo menos €10 limpos depois de IVA, loja e imposto; contas para a Epic, na Steam seria cerca de €30; DLC ficam como estão; Experience mudado pelo utilizador em 2026-12-29: Discoveries 25, Diu e Troy 30, Spartakos 40; Alexander 25 em 2026-12-30). ' | ' separa duas notas. */
-  var PRECO = { hoc: [1, '', 'All cultures included | Ranked mode sold separately'], hoc2: [0, '€25', 'Planned price in Europe | Three eras included, two as DLC'], spartakos: [0, '€40', 'Planned price in Europe | Planned: co-op'], diu: [0, '€30', 'Planned price in Europe | Planned: co-op'], descobrimentos: [0, '€25', 'Planned price in Europe | Planned: co-op'], troia: [0, '€30', 'Planned price in Europe'], alexandre: [0, '€25', 'Planned price in Europe'], target: [0, '€25', 'Planned price in Europe'], targetmobile: [1, '', 'Clothes included | Competitive mode sold separately'],
+  var PRECO = { hoc: [1, '', 'All cultures included | Ranked mode sold separately'], hoc2: [0, '€25', 'Planned price in Europe | Three eras included, two as DLC'], spartakos: [0, '€40', 'Planned price in Europe'], diu: [0, '€30', 'Planned price in Europe'], descobrimentos: [0, '€25', 'Planned price in Europe'], troia: [0, '€30', 'Planned price in Europe'], alexandre: [0, '€25', 'Planned price in Europe'], target: [0, '€25', 'Planned price in Europe'], targetmobile: [1, '', 'Clothes included | Competitive mode sold separately'],
     /* itch.io, 2026-12-27: o que lá está é a demo grátis; a versão completa vem depois, ainda sem preço */
     stickman: [1, '', 'The full version is coming soon.', 'p.demo', 'Free demo'], eleven: [0], mythrealm: [0] };
+  /* COMO SE JOGA COM OUTROS (pedido do utilizador, 2026-12-30): entre plataformas, 100 jogadores ou co-op. O co-op ainda não está feito, por isso diz sempre "Planned". */
+  var GENTE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 11.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM2 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6M16 11.300a3 3 0 1 0-.8-5.900M17.500 14.300c2.600.4 4.500 2.500 4.500 5.700"/></svg>';
+  var LIGA = '<svg class="joga__liga" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.500h15M15.500 5l3.500 3.500M20 15.500H5M8.500 19 5 15.500"/></svg>';
+  var CRUZA = [ONDE.pc + LIGA + ONDE.tel, 'Cross-platform multiplayer', 'PC against phone'], COOP = [GENTE, 'Co-op', 'Planned'];
+  var JOGA = { hoc: CRUZA, hoc2: CRUZA, targetmobile: CRUZA, target: [ONDE.pc + GENTE, '100 players', 'Multiplayer on PC'], spartakos: COOP, diu: COOP, descobrimentos: COOP, troia: COOP, alexandre: COOP };
+  var joga = function (id, curto) {
+    var j = JOGA[id]; if (!j) return '';
+    return curto ? '<span class="joga-linha"><span class="joga__ic">' + j[0] + '</span><span>' + (j === CRUZA ? 'Cross-platform' : j[1]) + '</span>' + (j === COOP ? '<em>' + j[2] + '</em>' : '') + '</span>'
+      : '<p class="joga"><span class="joga__ic">' + j[0] + '</span><span class="joga__txt"><strong>' + j[1] + '</strong><span>' + j[2] + '</span></span></p>';
+  };
   var preco = function (id, curto) {
     var p = PRECO[id]; if (!p) return '';
     var e = '<b class="etiqueta' + (p[0] ? ' etiqueta--gratis' : '') + '"><span data-i18n="' + (p[3] || (p[0] ? 'p.free' : 'p.paid')) + '">' + (p[4] || (p[0] ? 'Free' : 'Paid')) + '</span>' + (p[1] ? ' · <span>' + p[1] + '</span>' : '') + '</b>';
@@ -129,9 +139,9 @@ var NOME_2D = 'HoC\u00a0Mobile';
     }).join('') + '</div>';
   };
   var botoes = document.querySelector('.titulo__botoes');
-  if (LOJAS[page] && botoes) botoes.insertAdjacentHTML('afterend', preco(page) + selos(LOJAS[page]) + (IDADE[page] ? '<p class="idade-nota"><span>Expected age ratings.</span> <span>The final rating will be set before release.</span></p>' : ''));
-  document.querySelectorAll('[data-preco]').forEach(function (e) { e.outerHTML = preco(e.dataset.preco, true); });
-  document.querySelectorAll('[data-lojas]').forEach(function (e) { e.innerHTML = preco(e.dataset.lojas) + selos(LOJAS[e.dataset.lojas]); });
+  if (LOJAS[page] && botoes) botoes.insertAdjacentHTML('afterend', joga(page) + preco(page) + selos(LOJAS[page]) + (IDADE[page] ? '<p class="idade-nota"><span>Expected age ratings.</span> <span>The final rating will be set before release.</span></p>' : ''));
+  document.querySelectorAll('[data-preco]').forEach(function (e) { e.outerHTML = joga(e.dataset.preco, true) + preco(e.dataset.preco, true); });
+  document.querySelectorAll('[data-lojas]').forEach(function (e) { e.innerHTML = joga(e.dataset.lojas) + preco(e.dataset.lojas) + selos(LOJAS[e.dataset.lojas]); });
   /* TARGET Mobile: vídeo e imagens na página target-mobile/; ligam-se em separado (trailer, fotos).
      Ficheiros: video/target-trailer-en e -pt (.mp4 e .jpg); target/img/movel-1.webp, -2, ... uma por legenda (1600x900). Ao trocar um ficheiro, aumentar v.
      soEn: true = o vídeo inglês serve para todas as línguas.

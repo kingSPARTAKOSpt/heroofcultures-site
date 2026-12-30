@@ -292,7 +292,7 @@ window.TEXTOS_PT = {
  "Stronger anti-cheat protection": "Proteção anti-cheat reforçada",
  "Leaderboards for each season of the year": "Tabelas de pontuação por cada temporada do ano",
  "Planned. Ranked mode is not in the game yet.": "Previsto. O modo competitivo ainda não está no jogo.",
- "Planned: co-op": "Previsto: co-op",
+ "Cross-platform": "Multiplataforma", "Cross-platform multiplayer": "Multijogador entre plataformas", "PC against phone": "PC contra telemóvel", "Multiplayer on PC": "Multijogador no PC", "Co-op": "Co-op", "Planned": "Previsto",
  "The voyage": "A viagem",
  "From Lisbon to Cochin, around Africa.": "De Lisboa a Cochim, à volta de África.",
  "The two fleets off Diu, drawn like an old map.": "As duas frotas ao largo de Diu, desenhadas como num mapa antigo.",
