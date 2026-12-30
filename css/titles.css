@@ -429,3 +429,12 @@ div#modos:empty { display: none; } div#modos { margin: 34px 0 44px; } div#modos 
 /* anos da história à frente do nome (2026-12-29) */
 .anos { color: var(--muted); font-size: .72em; font-weight: 400; letter-spacing: 0; text-transform: none; white-space: nowrap; }
 .titulo__texto .anos { color: var(--gold-hi); font-size: 1em; font-weight: 700; }
+
+.videos__nomes { display: flex; gap: 10px; margin: 0 0 14px; flex-wrap: wrap; }
+.videos__nome { min-height: 44px; padding: 0 18px; border: 1px solid rgba(255,255,255,.28); border-radius: 6px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.videos__nome.s { border-color: #d6b25e; color: #f0d08a; }
+.videos__caixa { position: relative; }
+.videos__seta { position: absolute; top: 0; bottom: 0; margin: auto; transform: translateY(-20px); width: 44px; height: 60px; border: 0; border-radius: 6px; background: rgba(8,11,20,.62); color: #fff; font-size: 34px; line-height: 1; cursor: pointer; }
+.videos__seta--a { left: 8px; } .videos__seta--d { right: 8px; }
+.videos__nome:focus-visible, .videos__seta:focus-visible { outline: 2px solid #f0d08a; outline-offset: 2px; }
+@media (max-width: 640px) { .videos__seta { width: 38px; height: 46px; font-size: 28px; } }

@@ -137,8 +137,17 @@ var NOME_2D = 'HoC\u00a0Mobile';
      soEn: true = o vídeo inglês serve para todas as línguas.
      Um só vídeo por página (utilizador, 2026-12-29); o target-trailer antigo saiu da página e fica guardado. Trailer: video/target-mobile-trailer-en (.mp4 e .jpg), só em inglês, e NOVO.movel a true.
      NOVO.pc: futuro trailer do TARGET de PC, no cimo da página: video/target-pc-trailer-en (.mp4 e .jpg). Cada vídeo diz de que versão é. */
-  var NOVO = { movel: true, movelV: 9, pc: true, pcV: 9 };
+  var NOVO = { movel: true, movelV: 9, a55V: 1, pc: true, pcV: 9 };
   var filme = function (f, v, so, nome) { return '<video class="filme"' + (so ? ' data-so-en' : '') + ' controls playsinline preload="none" width="1280" height="720" poster="' + R + 'video/' + f + '-en.jpg?v=' + v + '" src="' + R + 'video/' + f + '-en.mp4?v=' + v + '" aria-label="' + nome + '"></video><p class="nota" data-i18n="m.rec">Recorded in the version in development.</p>'; };
+  /* dois trailers da mesma página, um de cada vez (pedido do utilizador, 2026-12-30): setas ou nome; ao mudar, o que tocava pára. */
+  var videos = function (l) { return '<div class="videos"><div class="videos__nomes">' + l.map(function (x, i) { return '<button type="button" class="videos__nome' + (i ? '' : ' s') + '" aria-pressed="' + !i + '">' + x[2] + '</button>'; }).join('') + '</div><div class="videos__caixa">' + l.map(function (x, i) { return '<div class="videos__um"' + (i ? ' hidden' : '') + '>' + filme(x[0], x[1], true, 'TARGET Mobile trailer, ' + x[2]).replace(/<p class="nota".*$/, '<p class="nota">' + x[3] + '</p>') + '</div>'; }).join('') + '<button type="button" class="videos__seta videos__seta--a" aria-label="Previous trailer">\u2039</button><button type="button" class="videos__seta videos__seta--d" aria-label="Next trailer">\u203a</button></div></div>'; };
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.videos button'); if (!b) return;
+    var c = b.closest('.videos'), nomes = [].slice.call(c.querySelectorAll('.videos__nome')), um = [].slice.call(c.querySelectorAll('.videos__um'));
+    var de = um.findIndex(function (u) { return !u.hidden; }), i = nomes.indexOf(b);
+    if (i < 0) i = (de + (b.classList.contains('videos__seta--a') ? -1 : 1) + um.length) % um.length;
+    um.forEach(function (u, k) { if (k !== i) u.querySelector('video').pause(); u.hidden = k !== i; nomes[k].classList.toggle('s', k === i); nomes[k].setAttribute('aria-pressed', k === i); });
+  });
   /* fotosV só para as imagens. Planos montados (avião, barco, comboio) dizem sempre "Cinematic scene, in development."; os outros são do jogo a correr. */
   var CINE = 'Cinematic scene, in development.';
   var MOVEL = { trailer: true, fotos: true, v: 3, fotosV: 6, soEn: false, imagens: [
@@ -165,7 +174,7 @@ var NOME_2D = 'HoC\u00a0Mobile';
     var foto = function (i, x) { return '<img src="' + PASTA + 'img/movel-' + (i + 1) + '.webp?v=' + MOVEL.fotosV + '" alt="" width="1600" height="900" loading="lazy"' + (x || '') + '>'; };
     if (page === 'target') document.querySelector('section.titulo').insertAdjacentHTML('afterend', '<section class="bloco" id="trailer-pc"></section>');
     var caixa = $('trailer-pc') || $('trailer');
-    caixa.innerHTML = page === 'target' ? '<small class="versao-video">TARGET · PC</small><h2 data-i18n="m.trailer">Watch the trailer</h2>' + filme('target-pc-trailer', NOVO.pcV, true, 'TARGET PC trailer') : '<h2 data-i18n="m.trailer">Watch the trailer</h2>' + filme('target-mobile-trailer', NOVO.movelV, true, 'TARGET Mobile trailer');
+    caixa.innerHTML = page === 'target' ? '<small class="versao-video">TARGET · PC</small><h2 data-i18n="m.trailer">Watch the trailer</h2>' + filme('target-pc-trailer', NOVO.pcV, true, 'TARGET PC trailer') : '<h2 data-i18n="m.trailer">Watch the trailer</h2>' + videos([['target-mobile-a55-trailer', NOVO.a55V, 'On the phone', 'Filmed on a Samsung Galaxy A55. In development.'], ['target-mobile-trailer', NOVO.movelV, 'On PC', 'Recorded on PC, in the version in development.']]);
     if (MOVEL.fotos && $('fotos')) $('fotos').innerHTML = '<div class="galeria galeria--' + MOVEL.imagens.length + '"><figure>' + foto(0) + '<figcaption aria-live="polite"><strong>' + MOVEL.imagens[0][0] + '</strong><span>' + MOVEL.imagens[0][1] + '</span></figcaption></figure><div class="galeria__mini">' +
       MOVEL.imagens.map(function (x, i) { return '<button aria-label="' + x[0] + '" aria-pressed="' + !i + '" data-t="' + x[0] + '" data-d="' + x[1] + '">' + foto(i) + '</button>'; }).join('') + '</div></div><p class="nota" data-i18n="m.img">Pictures from the version in development.</p>';
   }
