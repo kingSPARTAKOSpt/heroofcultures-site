@@ -28,7 +28,7 @@
   var icone = function (f) { return '<img src="img/T_HoC_HUDIcon_' + f.icone + '.png" alt="">'; };
   var formaDe = function (id) { return A.especiais[id] || A.formas.filter(function (f) { return f.id === id; })[0]; };
   /* culturas à vista: a escolhida, as que existem na data escolhida, ou todas */
-  var vivas = function () { return A.culturas.filter(function (c) { return cultura ? c.id === cultura : epoca ? c.epoca === epoca : ano == null || (c.anos[0] <= ano && ano <= c.anos[1]); }); };
+  var vivas = function () { return A.culturas.filter(function (c) { return cultura ? c.id === cultura : epoca ? naEra(c, epoca) : ano == null || (c.anos[0] <= ano && ano <= c.anos[1]); }); };
   var livre = function () { return cultura == null && ano == null && epoca == null; };
   var aCultura = function () { var v = vivas(); return v.length === 1 ? v[0] : null; };
   var tem = function (id) { return livre() || vivas().some(function (c) { return !c.unidades || c.unidades.indexOf(id) >= 0; }); };
@@ -54,13 +54,14 @@
   var T = A.tempo, pos = function (a) { return ((a - T.de) / (T.ate - T.de) * 100).toFixed(2) + '%'; };
   function data(a) { return a < 0 ? -a + (lang === 'pt' ? ' a.C.' : ' BC') : Math.max(a, 1) + (a < 1000 ? (lang === 'pt' ? ' d.C.' : ' AD') : ''); }
   /* eras da História: por baixo da linha do tempo, cada uma cobre os anos das suas culturas */
+  var naEra = function (c, id) { var e = A.epocas.filter(function (x) { return x.id === id; })[0]; return e.anos ? c.anos[0] < e.anos[1] && c.anos[1] > e.anos[0] : c.epoca === id; };
   var epocaDe = function (c) { return A.epocas.filter(function (e) { return e.id === c.epoca; })[0]; };
   function temAcesso(e) { return h2() ? e.acesso_hoc2 || e.acesso : 'base'; }
   function acesso(e, longo) { return ui(temAcesso(e) === 'base' ? (longo ? 'baseTxt_' : 'base_') + (h2() ? 'hoc2' : 'hoc') : 'dlc'); }
   function faixaEras() {
     return '<div class="epcs" role="group" aria-label="' + ui('epocas') + '"><span class="epcs__t">' + ui('epocas') + '</span>' + A.epocas.map(function (e) {
-      var l = A.culturas.filter(function (c) { return c.epoca === e.id; }), n = function (x) { return ((x - T.de) / (T.ate - T.de)).toFixed(4); };
-      var a = Math.min.apply(null, l.map(function (c) { return c.anos[0]; })), b = Math.max.apply(null, l.map(function (c) { return c.anos[1]; }));
+      var l = A.culturas.filter(function (c) { return naEra(c, e.id); }), n = function (x) { return ((x - T.de) / (T.ate - T.de)).toFixed(4); };
+      var a = Math.min.apply(null, l.map(function (c) { return c.anos[0]; })), b = Math.max.apply(null, l.map(function (c) { return c.anos[1]; })); if (e.anos) { a = e.anos[0]; b = e.anos[1]; }
       return '<button type="button" class="epc epc--' + temAcesso(e) + '" data-p="' + e.id + '" style="--a:' + n(a) + ';--l:' + ((b - a) / (T.ate - T.de)).toFixed(4) + '"><i></i><b>' + t(e.nome) + '</b><small>' + acesso(e) + '</small></button>';
     }).join('') + '</div>';
   }
@@ -73,7 +74,7 @@
   function marcarTempo() {
     var v = vivas();
     document.querySelectorAll('#culturas [data-c]:not([data-c=""]), #culturas [data-i]').forEach(function (b) { b.classList.toggle('apagada', !v.some(function (c) { return c.id === (b.dataset.c || b.dataset.i); })); });
-    document.querySelectorAll('.epc').forEach(function (b) { b.classList.toggle('apagada', !v.some(function (c) { return c.epoca === b.dataset.p; })); });
+    document.querySelectorAll('.epc').forEach(function (b) { b.classList.toggle('apagada', !v.some(function (c) { return naEra(c, b.dataset.p); })); });
     $('fio').style.left = pos(ano || 0); $('fio').hidden = ano == null;
     var c = cultura && aCultura(), e = c ? epocaDe(c) : A.epocas.filter(function (x) { return x.id === epoca; })[0];
     if (ano == null) $('ano').value = c ? (c.anos[0] + c.anos[1]) / 2 : 100;   /* cursor a meio da cultura escolhida */

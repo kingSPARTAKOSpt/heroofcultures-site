@@ -13,7 +13,9 @@ window.ARVORE = {
      A barra vai do primeiro ao último ano das culturas da era; não se escrevem datas para a era. */
   epocas: [
     { id: 'primeiros',  acesso: 'dlc',  nome: { pt: 'Primeiros Reinos', en: 'The First Kingdoms' } },
-    { id: 'antigos',    acesso: 'base', nome: { pt: 'Impérios Antigos', en: 'Ancient Empires' } },
+    /* Impérios Antigos dividido onde começa a Grécia Clássica (utilizador, 2026-12-30). Com anos, a era apanha todas as culturas que viveram nesses anos; as barras das culturas não mudam. */
+    { id: 'antigos',    acesso: 'base', anos: [-814, -480], nome: { pt: 'Impérios Antigos', en: 'Ancient Empires' } },
+    { id: 'classicos',  acesso: 'base', anos: [-480, -27], nome: { pt: 'Impérios Clássicos', en: 'Classic Empires' } },
     { id: 'romano',     acesso: 'dlc',  nome: { pt: 'Império Romano', en: 'Roman Empire' } },
     { id: 'novo_mundo', acesso: 'dlc', acesso_hoc2: 'base',  nome: { pt: 'Novo Mundo', en: 'New World' } }
   ],
@@ -30,14 +32,14 @@ window.ARVORE = {
     { id: 'imperio_novo', regiao: 'egipto', epoca: 'primeiros', nome: { pt: 'Império Novo (Egito)', en: 'New Kingdom (Egypt)' }, anos: [-1550, -1070], desenhos: ['eg'], casas: 'egipcios', edificios: null,
       unidades: ['lanceiro', 'arqueiro', 'carro', 'heroi', 'aldeao', 'gale_egipcia', 'barca_nilo'],
       nomes: { heroi: { pt: 'Faraó', en: 'Pharaoh' } } },
-    { id: 'egipto_ptolemaico', regiao: 'egipto', epoca: 'antigos', nome: { pt: 'Egito Ptolemaico', en: 'Ptolemaic Egypt' }, anos: [-305, -30], desenhos: ['eg', 'mk', 'gr'], casas: 'egipcios', edificios: null,
+    { id: 'egipto_ptolemaico', regiao: 'egipto', epoca: 'classicos', nome: { pt: 'Egito Ptolemaico', en: 'Ptolemaic Egypt' }, anos: [-305, -30], desenhos: ['eg', 'mk', 'gr'], casas: 'egipcios', edificios: null,
       unidades: ['piqueiro', 'arqueiro', 'peltasta', 'cavalaria_ligeira', 'heroi', 'aldeao', 'trirreme', 'quinquerreme'], especiais: { piqueiro: ['falange'] },
       nomes: { piqueiro: { pt: 'Falangita', en: 'Phalangite' }, heroi: { pt: 'Faraó', en: 'Pharaoh' } } },
     { id: 'grecia_antiga', regiao: 'grecia', epoca: 'antigos', nome: { pt: 'Grécia Antiga', en: 'Ancient Greece' }, anos: [-800, -480], desenhos: ['gr'], casas: 'gregos', edificios: null,
       unidades: ['hoplita', 'arqueiro', 'cavalaria_ligeira', 'heroi', 'aldeao', 'pentecontera', 'trirreme'] },
-    { id: 'grecia_classica', regiao: 'grecia', epoca: 'antigos', nome: { pt: 'Grécia Clássica', en: 'Classical Greece' }, anos: [-480, -323], desenhos: ['gr'], casas: 'gregos', edificios: null,
+    { id: 'grecia_classica', regiao: 'grecia', epoca: 'classicos', nome: { pt: 'Grécia Clássica', en: 'Classical Greece' }, anos: [-480, -323], desenhos: ['gr'], casas: 'gregos', edificios: null,
       unidades: ['hoplita', 'arqueiro', 'peltasta', 'cavalaria_ligeira', 'heroi', 'aldeao', 'pentecontera', 'trirreme'] },
-    { id: 'macedonios', regiao: 'grecia', epoca: 'antigos', nome: { pt: 'Macedónios', en: 'Macedonians' }, anos: [-359, -168], desenhos: ['mk', 'gr'], casas: 'gregos', edificios: null,
+    { id: 'macedonios', regiao: 'grecia', epoca: 'classicos', nome: { pt: 'Macedónios', en: 'Macedonians' }, anos: [-359, -168], desenhos: ['mk', 'gr'], casas: 'gregos', edificios: null,
       unidades: ['piqueiro', 'arqueiro', 'peltasta', 'cavalaria_ligeira', 'cavalaria_pesada', 'heroi', 'aldeao', 'trirreme', 'quinquerreme'], especiais: { piqueiro: ['falange'] },
       nomes: { piqueiro: { pt: 'Falangita', en: 'Phalangite' }, cavalaria_pesada: { pt: 'Compa\u00adnheiro', en: 'Companion' }, heroi: { pt: 'Rei', en: 'King' } } },
     /* Cartago: decidida em 2026-12-27. Datas tradicionais: fundação e fim da Terceira Guerra Púnica. No HoC II só o quinquerreme já existe em 3D.
@@ -45,7 +47,7 @@ window.ARVORE = {
     { id: 'cartago', regiao: 'cartago', epoca: 'antigos', nome: { pt: 'Cartago', en: 'Carthage' }, anos: [-814, -146], desenhos: ['gr', 'mk', 'vermelho'], casas: 'gregos', edificios: null,
       unidades: ['hoplita', 'peltasta', 'cavalaria_ligeira', 'cavalaria_pesada', 'heroi', 'aldeao', 'trirreme', 'quinquerreme'], especiais: { hoplita: ['falange'] },
       nomes: { hoplita: { pt: 'Lanceiro líbio', en: 'Libyan spearman' }, peltasta: { pt: 'Lançador de dardos', en: 'Javelin thrower' }, cavalaria_ligeira: { pt: 'Cavalaria númida', en: 'Numidian cavalry' }, heroi: { pt: 'General', en: 'General' } } },
-    { id: 'republica_romana', regiao: 'roma', epoca: 'antigos', nome: { pt: 'República Romana', en: 'Roman Republic' }, anos: [-509, -27], desenhos: ['ro'], casas: 'romanos', edificios: null,
+    { id: 'republica_romana', regiao: 'roma', epoca: 'classicos', nome: { pt: 'República Romana', en: 'Roman Republic' }, anos: [-509, -27], desenhos: ['ro'], casas: 'romanos', edificios: null,
       unidades: ['legionario', 'peltasta', 'cavalaria_ligeira', 'heroi', 'aldeao', 'trirreme', 'quinquerreme'],
       nomes: { peltasta: { pt: 'Vélite', en: 'Velite' }, heroi: { pt: 'Cônsul', en: 'Consul' } } },
     { id: 'imperio_romano', regiao: 'roma', epoca: 'romano', nome: { pt: 'Império Romano', en: 'Roman Empire' }, anos: [-27, 476], desenhos: ['ro'], casas: 'romanos', edificios: null,

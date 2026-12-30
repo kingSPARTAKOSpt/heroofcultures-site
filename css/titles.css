@@ -325,7 +325,7 @@ div#modos:empty { display: none; } div#modos { margin: 34px 0 44px; } div#modos 
 @media (max-width: 760px) { #herois .modos--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } #herois figcaption { padding: 10px 8px 12px; } #herois figcaption strong { font-size: .98rem; } #herois figcaption span { font-size: .92rem; } }
 .eras2 em.dlc { background: none; color: var(--gold-hi); box-shadow: inset 0 0 0 1px var(--gold); }
 @media (min-width: 761px) { .eras2--quatro { grid-template-columns: 1fr 1fr; row-gap: 34px; } }
-@media (min-width: 1000px) { .eras2--quatro { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1000px) { .eras2--quatro { grid-template-columns: repeat(4, 1fr); } .eras2--cinco { grid-template-columns: repeat(5, 1fr); } }
 .versao-video { display: block; width: fit-content; margin: 0 0 8px; padding: 2px 10px; border: 1px solid var(--gold); border-radius: 3px; color: var(--gold-hi); font-size: .9rem; font-weight: 700; } #movel-media .nota + .versao-video { margin-top: 34px; }
 /* preço no cartão */
 .preco-linha { display: flex; } .preco-linha .etiqueta { white-space: nowrap; }
@@ -410,7 +410,7 @@ div#modos:empty { display: none; } div#modos { margin: 34px 0 44px; } div#modos 
 .eras2--tempo .e-dlc { border-top-style: dashed; } .eras2--tempo .e-dlc::before { background: #14100b; box-shadow: inset 0 0 0 3px var(--gold); }
 .fita-eras { display: block; max-width: 640px; margin: 20px 0 0; color: var(--text); text-decoration: none; }
 .fita-eras__t { display: block; margin-bottom: 10px; font-size: .95rem; }
-.fita-eras__l { display: grid; grid-template-columns: repeat(4, 1fr); }
+.fita-eras__l { display: grid; grid-template-columns: repeat(5, 1fr); }
 .fita-eras__l > span { padding: 10px 12px 0 0; border-top: 4px solid var(--gold); } .fita-eras__l > .e-dlc { border-top-style: dashed; }
 .fita-eras small, .fita-eras strong { display: block; } .fita-eras small { font-size: .82rem; } .fita-eras strong { color: var(--gold-hi); font-size: 1rem; line-height: 1.25; }
 .fita-eras em { display: inline-block; margin-top: 6px; padding: 1px 8px; border-radius: 3px; background: var(--gold); color: #1a1206; font: 700 .8rem/1.5 var(--f-body); } .fita-eras .e-dlc em { background: none; color: var(--gold-hi); box-shadow: inset 0 0 0 1px var(--gold); }
