@@ -92,7 +92,11 @@
   function marcarTempo() {
     var v = vivas();
     document.querySelectorAll('#culturas [data-c]:not([data-c=""]), #culturas [data-i]').forEach(function (b) { b.classList.toggle('apagada', !v.some(function (c) { return c.id === (b.dataset.c || b.dataset.i); })); });
-    document.querySelectorAll('.epc').forEach(function (b) { b.classList.toggle('apagada', !v.some(function (c) { return naEra(c, b.dataset.p); })); });
+    /* escolhida uma era, idade ou arte, só ela fica acesa, mesmo que outra tenha culturas em comum (utilizador, 2026-12-30); com um ano, as idades e artes desse ano */
+    document.querySelectorAll('.epc').forEach(function (b) {
+      var id = b.dataset.p, e = qual(id);
+      b.classList.toggle('apagada', epoca ? id !== epoca : ano != null && modo !== 'eras' ? ano < e.anos[0] || ano >= e.anos[1] : !v.some(function (c) { return naEra(c, id); }));
+    });
     $('fio').style.left = pos(ano || 0); $('fio').hidden = ano == null; $('fio').parentNode.style.height = document.querySelector('.lt--eixo').offsetTop + 14 + 'px';
     var c = cultura && aCultura(), e = c ? epocaDe(c) : epoca && qual(epoca);
     if (ano == null) $('ano').value = c ? (c.anos[0] + c.anos[1]) / 2 : e && e.anos ? (e.anos[0] + e.anos[1]) / 2 : 100;   /* cursor a meio da cultura escolhida */
