@@ -302,13 +302,12 @@
 .mapa .modos2__g { display: inline-flex; border: 2px solid var(--tinta); }
 .mapa .modos2 button { min-height: 38px; padding: 0 14px; background: var(--papel-claro); font-weight: 700; } .mapa .modos2 button + button { border-left: 1px solid var(--tinta); }
 .mapa .modos2 button:hover { background: var(--erva); } .mapa .modos2 [aria-pressed=true], .mapa .modos2 [aria-pressed=true]:hover { background: var(--tinta); color: var(--papel-claro); }
-.mapa .modos2__p { border-width: 1px; } .mapa .modos2__p button { font-weight: 400; }
 .mapa .epc__t { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .mapa .epc--estreita { padding-left: 1px; padding-right: 1px; } .mapa .epc--estreita small { white-space: nowrap; }
-.mapa .epcs--filas { height: calc(var(--filas) * 58px); }
+.mapa .epcs--filas { height: calc(var(--filas) * 50px); }
 @media (min-width: 1024px) {
-  .mapa .epcs--filas .epc { top: calc(var(--r) * 58px); height: 52px; }
-  .mapa .epc--lado .epc__t { position: absolute; right: calc(100% + 9px); top: 9px; align-items: flex-end; white-space: nowrap; }
+  .mapa .epcs--filas .epc { top: calc(var(--r) * 50px); height: 44px; padding-top: 6px; }
+  .mapa .epc--lado .epc__t { position: absolute; right: calc(100% + 9px); top: 4px; align-items: flex-end; white-space: nowrap; }
 }
 @media (max-width: 1023px) {
   .mapa .modos2 { padding-left: 10px; } .mapa .epcs { padding-top: calc(18px + var(--filas) * 10px) !important; height: auto; }
@@ -317,4 +316,5 @@
 @media (max-width: 420px) { .mapa .modos2 button { padding: 0 11px; } }
 .mapa2 .modos2__g { border: 1px solid #e8b85c; border-radius: 4px; overflow: hidden; } .mapa2 .modos2 button { background: #18213a; color: var(--gold-hi); } .mapa2 .modos2 button + button { border-color: #e8b85c; }
 .mapa2 .modos2 button:hover { background: #222c4a; } .mapa2 .modos2 [aria-pressed=true], .mapa2 .modos2 [aria-pressed=true]:hover { background: #e8b85c; color: #17110a; }
-.mapa2 .modos2__p { border-color: rgba(232, 184, 92, .45); } .mapa2 .modos2__p [aria-pressed=true], .mapa2 .modos2__p [aria-pressed=true]:hover { background: #2a3454; color: #fff; }
+@media (min-width: 1024px) and (max-width: 1279px) { .mapa .epcs--filas .epc { padding-left: 0; padding-right: 0; overflow: visible; } .mapa .epcs--filas .epc__t { white-space: nowrap; } .mapa .epcs--filas .epc__t b { font-size: .8rem; } .mapa .epcs--filas .epc__t small { font-size: .74rem; } }
+.mapa .epcs--filas small { white-space: nowrap; }
