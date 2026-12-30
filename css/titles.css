@@ -282,9 +282,8 @@ html { scroll-padding-top: var(--topo); }
 .selos svg { fill: #e9ebf1; flex: none; }
 .selos strong { display: block; font: 700 .98rem/1.25 var(--f-body); }
 .selos small { display: block; font-size: .85rem; line-height: 1.3; color: #b9bdc9; }
-.titulo__dentro .selos + .titulo__estado { margin-top: 16px; }
+.titulo__dentro .plataformas + .titulo__estado { margin-top: 16px; }
 @media (max-width: 760px) { .titulo__dentro .selos { display: grid; grid-template-columns: 1fr 1fr; text-align: left; } .selos li { padding: 9px 10px; gap: 9px; } .selos li:only-child { grid-column: 1 / -1; justify-self: center; } .selos strong { font-size: .9rem; } .selos small { font-size: .78rem; } }
-@media (min-width: 761px) { .selos:has(li:nth-child(4)) { display: grid; grid-template-columns: repeat(2, max-content); } }
 @media (max-width: 760px) { .selos li { padding: 9px 7px; gap: 7px; } .selos svg { width: 21px; height: 21px; } .selos strong { font-size: .86rem; } .selos small { font-size: .73rem; } #mobile .selos { display: grid; grid-template-columns: 1fr 1fr; } }
 /* a história lê-se junto com o vídeo */
 #trailer:has(+ :is(#arvore, #historia, #eras-jogo)) { padding-bottom: 0; }
@@ -294,7 +293,15 @@ html { scroll-padding-top: var(--topo); }
 .etiqueta--gratis { border-color: #7fcf9a; color: #a6e6bb; }
 .preco-jogo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 22px 0 0; }
 .preco-jogo small { color: #b9bdc9; font-size: .92rem; }
-.preco-jogo + .selos { margin-top: 12px; }
+.preco-jogo + .plataformas { margin-top: 12px; }
+/* lojas em duas secções, com o estilo da faixa das capas */
+.plataformas { display: flex; flex-wrap: wrap; gap: 14px; margin: 22px 0 0; }
+.plataformas__grupo { flex: 0 1 auto; border: 1px solid var(--gold); border-radius: 6px; overflow: hidden; background: rgba(11,15,26,.72); }
+.plataformas__grupo h3 { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; padding: 8px 14px; border-bottom: 1px solid var(--gold); background: linear-gradient(#1c2438, #0b0f1a); color: var(--gold-hi); font: 700 1rem/1 var(--f-body); letter-spacing: .03em; }
+.plataformas__grupo h3 svg { width: 1.3em; height: 1.3em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.plataformas .selos { margin: 0; padding: 10px; }
+@media (max-width: 760px) { .plataformas { display: grid; gap: 12px; text-align: left; } .plataformas .selos, .titulo__dentro .plataformas .selos, #mobile .plataformas .selos { display: grid; grid-template-columns: 1fr 1fr; } }
+.plataformas .selos li { justify-content: flex-start; } .plataformas:has(li + li) { display: grid; width: fit-content; } @media (max-width: 760px) { .plataformas, .plataformas:has(li + li) { width: auto; } }
 .jogo__txt .etiqueta { margin: 0 auto 14px; font-size: .88rem; padding: 2px 11px; }
 @media (max-width: 760px) { .titulo__dentro .preco-jogo { justify-content: center; } .jogo__txt .etiqueta { margin: 0 0 10px; } }
 .cartaz .etiqueta, .irmao .etiqueta { display: table; margin: 10px 0 0; font-size: .88rem; padding: 2px 11px; }
@@ -330,9 +337,12 @@ div#modos:empty { display: none; } div#modos { margin: 34px 0 44px; } div#modos 
 .capa-selo .selo-idade { position: absolute; top: min(5cqw, 14px); left: min(5cqw, 14px); width: clamp(26px, 22cqw, 62px); aspect-ratio: 1; display: grid; place-items: center; border: 1px solid var(--gold); border-radius: 3px; background: #0b0f1a; color: #fff; box-shadow: 0 2px 8px #000a; transition: transform .3s ease; }
 .selo-idade b { font: 700 clamp(15px, 12cqw, 32px)/1 var(--f-body); letter-spacing: -.02em; white-space: nowrap; } .selo-idade i { font-style: normal; font-size: .72em; vertical-align: .22em; }
 .jogo:hover .selo-idade, .jogo:focus-visible .selo-idade { transform: translateY(-8px); }
-/* onde se joga: computador e telemóvel, no canto direito, à altura do selo da idade */
-.capa-selo .selo-onde { position: absolute; top: min(5cqw, 14px); right: min(5cqw, 14px); display: flex; align-items: center; gap: clamp(1px, 1.5cqw, 5px); height: clamp(20px, 14cqw, 40px); padding: 0 clamp(3px, 2.5cqw, 8px); border: 1px solid var(--gold); border-radius: 3px; background: #0b0f1a; color: #fff; box-shadow: 0 2px 8px #000a; transition: transform .3s ease; }
-.selo-onde svg { width: clamp(14px, 10cqw, 28px); height: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* onde se joga: faixa no topo da capa, como nas caixas de jogos */
+.capa-selo .selo-onde { --faixa: clamp(20px, 13cqw, 42px); position: absolute; inset: 0 0 auto; display: flex; height: var(--faixa); overflow: hidden; border: 1px solid var(--gold); border-radius: 6px 6px 0 0; background: linear-gradient(#1c2438, #0b0f1a); color: var(--gold-hi); box-shadow: 0 3px 10px #0009; transition: transform .3s ease; }
+.capa-selo .selo-onde > span { flex: 1; flex-direction: row; margin: 0; padding: 0; color: inherit; display: flex; align-items: center; justify-content: center; gap: clamp(3px, 2.5cqw, 8px); font: 700 clamp(10px, 6.6cqw, 21px)/1 var(--f-body); letter-spacing: .03em; white-space: nowrap; }
+.capa-selo .selo-onde > span + span { flex: 1.35; border-left: 1px solid color-mix(in srgb, var(--gold) 55%, transparent); }
+.capa-selo .selo-onde svg { width: 1.3em; height: 1.3em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.capa-selo .selo-idade { top: calc(clamp(20px, 13cqw, 42px) + min(4cqw, 10px)); }
 .jogo:hover .selo-onde, .jogo:focus-visible .selo-onde { transform: translateY(-8px); }
 .titulo__dentro .capa-selo { width: 100%; } .movel .capa-selo { width: clamp(120px, 20vw, 200px); } .movel .capa-selo img { width: 100%; }
 .irmao .capa-selo { width: 130px; } .irmao .capa-selo img { width: 100%; }
