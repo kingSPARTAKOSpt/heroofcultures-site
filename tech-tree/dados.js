@@ -76,7 +76,8 @@ window.ARVORE = {
     { id: 'cartago_punica', regiao: 'cartago', epoca: 'classicos', nome: { pt: 'Cartago Púnica', en: 'Punic Carthage' }, anos: [-480, -146], desenhos: ['gr', 'mk', 'vermelho'], casas: 'gregos', edificios: null,
       unidades: ['hoplita', 'peltasta', 'cavalaria_ligeira', 'cavalaria_pesada', 'heroi', 'aldeao', 'trirreme', 'quinquerreme'], especiais: { hoplita: ['falange'] },
       nomes: { hoplita: { pt: 'Lanceiro líbio', en: 'Libyan spearman' }, peltasta: { pt: 'Lançador de dardos', en: 'Javelin thrower' }, cavalaria_ligeira: { pt: 'Cavalaria númida', en: 'Numidian cavalry' }, heroi: { pt: 'General', en: 'General' } } },
-    { id: 'republica_romana', regiao: 'roma', epoca: 'classicos', nome: { pt: 'República Romana', en: 'Roman Republic' }, anos: [-509, -27], desenhos: ['ro'], casas: 'romanos', edificios: null,
+    /* República Romana nos Impérios Antigos, incluída no HoC II (utilizador, 2026-12-30) */
+    { id: 'republica_romana', regiao: 'roma', epoca: 'antigos', nome: { pt: 'República Romana', en: 'Roman Republic' }, anos: [-509, -27], desenhos: ['ro'], casas: 'romanos', edificios: null,
       unidades: ['legionario', 'peltasta', 'cavalaria_ligeira', 'heroi', 'aldeao', 'trirreme', 'quinquerreme'],
       nomes: { peltasta: { pt: 'Vélite', en: 'Velite' }, heroi: { pt: 'Cônsul', en: 'Consul' } } },
     { id: 'imperio_romano', regiao: 'roma', epoca: 'romano', nome: { pt: 'Império Romano', en: 'Roman Empire' }, anos: [-27, 476], desenhos: ['ro'], casas: 'romanos', edificios: null,
