@@ -2,7 +2,7 @@
 window.TEXTOS_PT = {
  "Run through the streets": "Corre pelas ruas",
  "Alleys, walls and graffiti, always moving forward.": "Becos, muros e graffiti, sempre em frente.",
- "On the phone": "No telemóvel", "On PC": "No computador", "Filmed on a low-end device. In development.": "Filmado num telemóvel de gama baixa. Em desenvolvimento.", "Recorded on PC, in the version in development.": "Gravado no computador, na versão em desenvolvimento.",
+ "On the phone": "No telemóvel", "On PC": "No computador", "Filmed on a mid-range PC. In development.": "Filmado num PC de gama média. Em desenvolvimento.", "Filmed on a low-end device. In development.": "Filmado num telemóvel de gama baixa. Em desenvolvimento.", "Recorded on PC, in the version in development.": "Gravado no computador, na versão em desenvolvimento.",
     "Dodge, jump, slide": "Desvia-te, salta, desliza",
  "Get past every obstacle to reach the finish.": "Passa todos os obstáculos até chegares à meta.",
  "Ghetto Wars cover": "Capa do Ghetto Wars",
