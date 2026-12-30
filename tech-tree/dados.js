@@ -44,7 +44,11 @@ window.ARVORE = {
       nomes: { piqueiro: { pt: 'Falangita', en: 'Phalangite' }, cavalaria_pesada: { pt: 'Compa\u00adnheiro', en: 'Companion' }, heroi: { pt: 'Rei', en: 'King' } } },
     /* Cartago: decidida em 2026-12-27. Datas tradicionais: fundação e fim da Terceira Guerra Púnica. No HoC II só o quinquerreme já existe em 3D.
        Ainda não há desenhos cartagineses: soldados, trirreme e edifícios vêm dos gregos; quinquerreme dos macedónios. */
-    { id: 'cartago', regiao: 'cartago', epoca: 'antigos', nome: { pt: 'Cartago', en: 'Carthage' }, anos: [-814, -146], desenhos: ['gr', 'mk', 'vermelho'], casas: 'gregos', edificios: null,
+    /* Cartago dividida em 480 a.C., batalha de Hímera (utilizador, 2026-12-30). A quinquerreme só aparece por volta de 400 a.C., por isso fica só na segunda. */
+    { id: 'cartago', regiao: 'cartago', epoca: 'antigos', nome: { pt: 'Cartago Antiga', en: 'Early Carthage' }, anos: [-814, -480], desenhos: ['gr', 'mk', 'vermelho'], casas: 'gregos', edificios: null,
+      unidades: ['hoplita', 'peltasta', 'cavalaria_ligeira', 'cavalaria_pesada', 'heroi', 'aldeao', 'trirreme'], especiais: { hoplita: ['falange'] },
+      nomes: { hoplita: { pt: 'Lanceiro líbio', en: 'Libyan spearman' }, peltasta: { pt: 'Lançador de dardos', en: 'Javelin thrower' }, cavalaria_ligeira: { pt: 'Cavalaria númida', en: 'Numidian cavalry' }, heroi: { pt: 'General', en: 'General' } } },
+    { id: 'cartago_punica', regiao: 'cartago', epoca: 'classicos', nome: { pt: 'Cartago Púnica', en: 'Punic Carthage' }, anos: [-480, -146], desenhos: ['gr', 'mk', 'vermelho'], casas: 'gregos', edificios: null,
       unidades: ['hoplita', 'peltasta', 'cavalaria_ligeira', 'cavalaria_pesada', 'heroi', 'aldeao', 'trirreme', 'quinquerreme'], especiais: { hoplita: ['falange'] },
       nomes: { hoplita: { pt: 'Lanceiro líbio', en: 'Libyan spearman' }, peltasta: { pt: 'Lançador de dardos', en: 'Javelin thrower' }, cavalaria_ligeira: { pt: 'Cavalaria númida', en: 'Numidian cavalry' }, heroi: { pt: 'General', en: 'General' } } },
     { id: 'republica_romana', regiao: 'roma', epoca: 'classicos', nome: { pt: 'República Romana', en: 'Roman Republic' }, anos: [-509, -27], desenhos: ['ro'], casas: 'romanos', edificios: null,
