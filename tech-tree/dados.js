@@ -6,13 +6,15 @@
 window.ARVORE = {
 
   /* linha do tempo: primeiro e último ano, e os anos escritos por baixo. Antes de Cristo = negativo. EXEMPLO. */
-  tempo: { de: -1600, ate: 1700, marcas: [-1600, -1200, -800, -400, 1, 400, 800, 1200, 1600] },
+  /* escala: [ano, lugar de 0 a 1]. Antes de 1600 a.C. o tempo está mais apertado, para caber o Neolítico (utilizador, 2026-12-30). */
+  tempo: { de: -5500, ate: 1700, escala: [[-5500, 0], [-3100, .09], [-1600, .21], [1700, 1]], marcas: [-5500, -3100, -1600, -1200, -800, -400, 1, 400, 800, 1200, 1600] },
 
   /* ERAS DA HISTÓRIA, decididas pelo utilizador (2026-12-27). acesso_hoc2 vale só no HoC II (decisão nova do mesmo dia: Novo Mundo incluído no jogo pago). Os preços dos DLC estão em hoc2.html.
      Não confundir com as três eras de uma partida (eras, mais abaixo). acesso: 'base' (HoC II: incluída no jogo, nunca "grátis"; HoC Mobile: grátis) ou 'dlc'. No HoC Mobile todas as eras são grátis (utilizador, 2026-12-27); acesso só conta para o HoC II.
      A barra vai do primeiro ao último ano das culturas da era; não se escrevem datas para a era. */
   epocas: [
-    { id: 'primeiros',  acesso: 'dlc',  nome: { pt: 'Primeiros Reinos', en: 'The First Kingdoms' } },
+    { id: 'neolitico',  acesso: 'dlc', anos: [-5500, -3100], nome: { pt: 'Neolítico', en: 'Neolithic' } },
+    { id: 'primeiros',  acesso: 'dlc', anos: [-3100, -1070], nome: { pt: 'Primeiros Reinos', en: 'The First Kingdoms' } },
     /* Impérios Antigos dividido onde começa a Grécia Clássica (utilizador, 2026-12-30). anos: onde a era se desenha. A era só acende as culturas que se compram com ela (epoca). */
     { id: 'antigos',    acesso: 'base', anos: [-814, -480], nome: { pt: 'Impérios Antigos', en: 'Ancient Empires' } },
     /* Impérios Clássicos: DLC no HoC II (utilizador, 2026-12-30). O jogo traz só os Impérios Antigos e o Novo Mundo. */
@@ -25,14 +27,16 @@ window.ARVORE = {
      Nas artes a lista culturas é escrita à mão. linha: fila onde se desenha. lado: nome fora da caixa, quando ela é estreita.
      Barroco, Iluminismo e Romantismo ficam de fora até haver culturas depois de 1600. */
   idades: [
-    { id: 'bronze',  anos: [-1600, -1200], antes: 1, nome: { pt: 'Idade do Bronze', en: 'Bronze Age' }, txt: { pt: 'Armas de bronze e carros de guerra.', en: 'Bronze weapons and war chariots.' } },
+    { id: 'pedra',   anos: [-5500, -3300], antes: 1, nome: { pt: 'Neolítico', en: 'Neolithic' }, txt: { pt: 'As primeiras aldeias, a agricultura e os machados de pedra polida.', en: 'The first villages, farming and polished stone axes.' } },
+    { id: 'bronze',  anos: [-3300, -1200], nome: { pt: 'Idade do Bronze', en: 'Bronze Age' }, txt: { pt: 'Armas de bronze e carros de guerra.', en: 'Bronze weapons and war chariots.' } },
     { id: 'ferro',   anos: [-1200, -800], nome: { pt: 'Idade do Ferro', en: 'Iron Age' }, txt: { pt: 'O ferro espalha-se e nascem cidades novas.', en: 'Iron spreads and new cities are founded.' } },
     { id: 'antiguidade', anos: [-800, 476], nome: { pt: 'Antiguidade Clássica', en: 'Classical Antiquity' }, txt: { pt: 'O tempo dos gregos, de Cartago e de Roma.', en: 'The time of the Greeks, Carthage and Rome.' } },
     { id: 'media',   anos: [476, 1453], nome: { pt: 'Idade Média', en: 'Middle Ages' }, txt: { pt: 'Da queda de Roma à queda de Constantinopla.', en: 'From the fall of Rome to the fall of Constantinople.' } },
     { id: 'moderna', anos: [1453, 1700], depois: 1, nome: { pt: 'Idade Moderna', en: 'Early Modern' }, txt: { pt: 'Pólvora, imprensa e viagens por todos os oceanos.', en: 'Gunpowder, printing and voyages across every ocean.' } }
   ],
   artes: [
-    { id: 'arte_egipto', linha: 0, anos: [-1550, -1070], culturas: ['imperio_novo'], nome: { pt: 'Arte egípcia', en: 'Egyptian art' }, txt: { pt: 'Templos gigantes e túmulos pintados.', en: 'Giant temples and painted tombs.' } },
+    { id: 'megalitica', linha: 1, anos: [-4800, -2500], culturas: ['megalitos'], nome: { pt: 'Arte megalítica', en: 'Megalithic art' }, txt: { pt: 'Antas, menires e círculos de pedra, como os Almendres, perto de Évora.', en: 'Dolmens, menhirs and stone circles, such as Almendres, near Évora.' } },
+    { id: 'arte_egipto', linha: 0, anos: [-3100, -1070], culturas: ['imperio_antigo_egipto', 'imperio_medio', 'imperio_novo'], nome: { pt: 'Arte egípcia', en: 'Egyptian art' }, txt: { pt: 'Templos gigantes e túmulos pintados.', en: 'Giant temples and painted tombs.' } },
     { id: 'arcaico', linha: 0, anos: [-800, -480], culturas: ['grecia_antiga'], nome: { pt: 'Arcaico', en: 'Archaic' }, txt: { pt: 'Os poemas de Homero e as primeiras estátuas gregas em pedra.', en: "Homer's poems and the first Greek stone statues." } },
     { id: 'classico', linha: 1, lado: 1, anos: [-480, -323], culturas: ['grecia_classica', 'macedonios'], nome: { pt: 'Clássico', en: 'Classical' }, txt: { pt: 'O Parténon, o teatro e a filosofia.', en: 'The Parthenon, theatre and philosophy.' } },
     { id: 'helenistico', linha: 0, anos: [-323, -30], culturas: ['macedonios', 'egipto_ptolemaico'], nome: { pt: 'Helenístico', en: 'Hellenistic' }, txt: { pt: 'A cultura grega espalha-se depois de Alexandre.', en: 'Greek culture spreads after Alexander.' } },
@@ -54,12 +58,49 @@ window.ARVORE = {
      casas: de que cultura são as imagens dos edifícios (img/ed_<id>_<casas>.png). edificios: null = todos.
      especiais: formações de uma unidade nesta cultura, quando não são todas as que a unidade tem. */
   culturas: [
+    /* Era neolítica e mais culturas para encher a linha do tempo (utilizador, 2026-12-30). Todas provisórias, como as outras seis: peças emprestadas, datas aproximadas. */
+    { id: 'danubio', regiao: 'neolitico', epoca: 'neolitico', provisoria: 1, nome: { pt: 'Agricultores do Danúbio', en: 'Danube Farmers' }, anos: [-5500, -4500], desenhos: ['eg', 'gr', 'vermelho'], casas: 'egipcios', edificios: ['centro', 'casa', 'quinta', 'armazem', 'quartel', 'muralha', 'portao', 'tiro'],
+      unidades: ['lanceiro', 'arqueiro', 'heroi', 'aldeao'],
+      nomes: { lanceiro: { pt: 'Caçador com lança', en: 'Spear hunter' }, heroi: { pt: 'Chefe', en: 'Chieftain' } } },
+    { id: 'megalitos', regiao: 'neolitico', epoca: 'neolitico', provisoria: 1, nome: { pt: 'Construtores de Megálitos', en: 'Megalith Builders' }, anos: [-4800, -2500], desenhos: ['eg', 'gr', 'vermelho'], casas: 'egipcios', edificios: ['centro', 'casa', 'quinta', 'armazem', 'quartel', 'muralha', 'portao', 'tiro'],
+      unidades: ['lanceiro', 'arqueiro', 'heroi', 'aldeao'],
+      nomes: { lanceiro: { pt: 'Caçador com lança', en: 'Spear hunter' }, heroi: { pt: 'Chefe', en: 'Chieftain' } } },
+    { id: 'sumeria', regiao: 'mesopotamia', epoca: 'primeiros', provisoria: 1, nome: { pt: 'Suméria', en: 'Sumer' }, anos: [-2900, -2334], desenhos: ['eg', 'gr', 'vermelho'], casas: 'egipcios', edificios: null,
+      unidades: ['lanceiro', 'arqueiro', 'carro', 'heroi', 'aldeao'],
+      nomes: { heroi: { pt: 'Rei', en: 'King' } } },
+    { id: 'assiria', regiao: 'mesopotamia', epoca: 'primeiros', provisoria: 1, nome: { pt: 'Assíria', en: 'Assyria' }, anos: [-1365, -609], desenhos: ['eg', 'gr', 'vermelho'], casas: 'egipcios', edificios: null,
+      unidades: ['lanceiro', 'arqueiro', 'carro', 'cavalaria_ligeira', 'heroi', 'aldeao'],
+      nomes: { heroi: { pt: 'Rei', en: 'King' } } },
+    { id: 'hititas', regiao: 'anatolia', epoca: 'primeiros', provisoria: 1, nome: { pt: 'Hititas', en: 'Hittites' }, anos: [-1650, -1180], desenhos: ['eg', 'gr', 'vermelho'], casas: 'egipcios', edificios: null,
+      unidades: ['lanceiro', 'arqueiro', 'carro', 'heroi', 'aldeao'],
+      nomes: { heroi: { pt: 'Rei', en: 'King' } } },
+    { id: 'egipto_predinastico', regiao: 'egipto', epoca: 'neolitico', provisoria: 1, nome: { pt: 'Egito Pré-Dinástico', en: 'Predynastic Egypt' }, anos: [-4000, -3100], desenhos: ['eg'], casas: 'egipcios', edificios: ['centro', 'casa', 'quinta', 'armazem', 'quartel', 'muralha', 'portao', 'tiro', 'porto'],
+      unidades: ['lanceiro', 'arqueiro', 'heroi', 'aldeao', 'barca_nilo'],
+      nomes: { heroi: { pt: 'Chefe', en: 'Chieftain' } } },
+    { id: 'imperio_antigo_egipto', regiao: 'egipto', epoca: 'primeiros', provisoria: 1, nome: { pt: 'Império Antigo (Egito)', en: 'Old Kingdom (Egypt)' }, anos: [-2686, -2181], desenhos: ['eg'], casas: 'egipcios', edificios: null,
+      unidades: ['lanceiro', 'arqueiro', 'heroi', 'aldeao', 'barca_nilo'],
+      nomes: { heroi: { pt: 'Faraó', en: 'Pharaoh' } } },
+    { id: 'imperio_medio', regiao: 'egipto', epoca: 'primeiros', provisoria: 1, nome: { pt: 'Império Médio (Egito)', en: 'Middle Kingdom (Egypt)' }, anos: [-2055, -1650], desenhos: ['eg'], casas: 'egipcios', edificios: null,
+      unidades: ['lanceiro', 'arqueiro', 'heroi', 'aldeao', 'barca_nilo'],
+      nomes: { heroi: { pt: 'Faraó', en: 'Pharaoh' } } },
     { id: 'imperio_novo', regiao: 'egipto', epoca: 'primeiros', nome: { pt: 'Império Novo (Egito)', en: 'New Kingdom (Egypt)' }, anos: [-1550, -1070], desenhos: ['eg'], casas: 'egipcios', edificios: null,
       unidades: ['lanceiro', 'arqueiro', 'carro', 'heroi', 'aldeao', 'gale_egipcia', 'barca_nilo'],
       nomes: { heroi: { pt: 'Faraó', en: 'Pharaoh' } } },
+    { id: 'epoca_baixa', regiao: 'egipto', epoca: 'classicos', provisoria: 1, nome: { pt: 'Época Baixa (Egito)', en: 'Late Period (Egypt)' }, anos: [-664, -332], desenhos: ['eg', 'gr', 'vermelho'], casas: 'egipcios', edificios: null,
+      unidades: ['lanceiro', 'arqueiro', 'hoplita', 'cavalaria_ligeira', 'heroi', 'aldeao', 'trirreme'], especiais: { hoplita: [] },
+      nomes: { hoplita: { pt: 'Mercenário grego', en: 'Greek mercenary' }, heroi: { pt: 'Faraó', en: 'Pharaoh' } } },
     { id: 'egipto_ptolemaico', regiao: 'egipto', epoca: 'classicos', nome: { pt: 'Egito Ptolemaico', en: 'Ptolemaic Egypt' }, anos: [-305, -30], desenhos: ['eg', 'mk', 'gr'], casas: 'egipcios', edificios: null,
       unidades: ['piqueiro', 'arqueiro', 'peltasta', 'cavalaria_ligeira', 'heroi', 'aldeao', 'trirreme', 'quinquerreme'], especiais: { piqueiro: ['falange'] },
       nomes: { piqueiro: { pt: 'Falangita', en: 'Phalangite' }, heroi: { pt: 'Faraó', en: 'Pharaoh' } } },
+    { id: 'cuche', regiao: 'cuche', epoca: 'classicos', provisoria: 1, nome: { pt: 'Reino de Cuche', en: 'Kingdom of Kush' }, anos: [-785, 350], desenhos: ['eg', 'gr', 'vermelho'], casas: 'egipcios', edificios: null,
+      unidades: ['lanceiro', 'arqueiro', 'cavalaria_ligeira', 'heroi', 'aldeao', 'barca_nilo'],
+      nomes: { heroi: { pt: 'Rei', en: 'King' } } },
+    { id: 'persas', regiao: 'persia', epoca: 'classicos', provisoria: 1, nome: { pt: 'Persas Aqueménidas', en: 'Achaemenid Persians' }, anos: [-550, -330], desenhos: ['eg', 'gr', 'vermelho'], casas: 'egipcios', edificios: null,
+      unidades: ['lanceiro', 'arqueiro', 'cavalaria_ligeira', 'cavalaria_pesada', 'heroi', 'aldeao', 'trirreme'],
+      nomes: { lanceiro: { pt: 'Imortal', en: 'Immortal' }, heroi: { pt: 'Rei dos reis', en: 'King of kings' } } },
+    { id: 'micenicos', regiao: 'grecia', epoca: 'primeiros', provisoria: 1, nome: { pt: 'Micénicos', en: 'Mycenaeans' }, anos: [-1600, -1100], desenhos: ['eg', 'gr', 'vermelho'], casas: 'gregos', edificios: null,
+      unidades: ['lanceiro', 'arqueiro', 'carro', 'heroi', 'aldeao', 'pentecontera'],
+      nomes: { pentecontera: { pt: 'Galé micénica', en: 'Mycenaean galley' }, heroi: { pt: 'Rei', en: 'King' } } },
     { id: 'grecia_antiga', regiao: 'grecia', epoca: 'antigos', nome: { pt: 'Grécia Antiga', en: 'Ancient Greece' }, anos: [-800, -480], desenhos: ['gr'], casas: 'gregos', edificios: null,
       unidades: ['hoplita', 'arqueiro', 'cavalaria_ligeira', 'heroi', 'aldeao', 'pentecontera', 'trirreme'] },
     { id: 'grecia_classica', regiao: 'grecia', epoca: 'classicos', nome: { pt: 'Grécia Clássica', en: 'Classical Greece' }, anos: [-480, -323], desenhos: ['gr'], casas: 'gregos', edificios: null,
@@ -67,6 +108,9 @@ window.ARVORE = {
     { id: 'macedonios', regiao: 'grecia', epoca: 'classicos', nome: { pt: 'Macedónios', en: 'Macedonians' }, anos: [-359, -168], desenhos: ['mk', 'gr'], casas: 'gregos', edificios: null,
       unidades: ['piqueiro', 'arqueiro', 'peltasta', 'cavalaria_ligeira', 'cavalaria_pesada', 'heroi', 'aldeao', 'trirreme', 'quinquerreme'], especiais: { piqueiro: ['falange'] },
       nomes: { piqueiro: { pt: 'Falangita', en: 'Phalangite' }, cavalaria_pesada: { pt: 'Compa\u00adnheiro', en: 'Companion' }, heroi: { pt: 'Rei', en: 'King' } } },
+    { id: 'ponto', regiao: 'ponto', epoca: 'classicos', provisoria: 1, nome: { pt: 'Reino do Ponto', en: 'Kingdom of Pontus' }, anos: [-281, -63], desenhos: ['mk', 'gr'], casas: 'gregos', edificios: null,
+      unidades: ['piqueiro', 'arqueiro', 'peltasta', 'cavalaria_ligeira', 'cavalaria_pesada', 'heroi', 'aldeao', 'trirreme'],
+      nomes: { piqueiro: { pt: 'Falangita', en: 'Phalangite' }, heroi: { pt: 'Rei', en: 'King' } } },
     /* Cartago: decidida em 2026-12-27. Datas tradicionais: fundação e fim da Terceira Guerra Púnica. No HoC II só o quinquerreme já existe em 3D.
        Ainda não há desenhos cartagineses: soldados, trirreme e edifícios vêm dos gregos; quinquerreme dos macedónios. */
     /* Cartago dividida em 480 a.C., batalha de Hímera (utilizador, 2026-12-30). A quinquerreme só aparece por volta de 400 a.C., por isso fica só na segunda. */
@@ -76,6 +120,9 @@ window.ARVORE = {
     { id: 'cartago_punica', regiao: 'cartago', epoca: 'classicos', nome: { pt: 'Cartago Púnica', en: 'Punic Carthage' }, anos: [-480, -146], desenhos: ['gr', 'mk', 'vermelho'], casas: 'gregos', edificios: null,
       unidades: ['hoplita', 'peltasta', 'cavalaria_ligeira', 'cavalaria_pesada', 'heroi', 'aldeao', 'trirreme', 'quinquerreme'], especiais: { hoplita: ['falange'] },
       nomes: { hoplita: { pt: 'Lanceiro líbio', en: 'Libyan spearman' }, peltasta: { pt: 'Lançador de dardos', en: 'Javelin thrower' }, cavalaria_ligeira: { pt: 'Cavalaria númida', en: 'Numidian cavalry' }, heroi: { pt: 'General', en: 'General' } } },
+    { id: 'numidia', regiao: 'cartago', epoca: 'classicos', provisoria: 1, nome: { pt: 'Numídia', en: 'Numidia' }, anos: [-202, -46], desenhos: ['gr', 'vermelho'], casas: 'gregos', edificios: null,
+      unidades: ['hoplita', 'peltasta', 'cavalaria_ligeira', 'heroi', 'aldeao'], especiais: { hoplita: [] },
+      nomes: { hoplita: { pt: 'Lanceiro númida', en: 'Numidian spearman' }, peltasta: { pt: 'Lançador de dardos', en: 'Javelin thrower' }, cavalaria_ligeira: { pt: 'Cavalaria númida', en: 'Numidian cavalry' }, heroi: { pt: 'Rei', en: 'King' } } },
     /* República Romana nos Impérios Antigos, incluída no HoC II (utilizador, 2026-12-30) */
     { id: 'republica_romana', regiao: 'roma', epoca: 'antigos', nome: { pt: 'República Romana', en: 'Roman Republic' }, anos: [-509, -27], desenhos: ['ro'], casas: 'romanos', edificios: null,
       unidades: ['legionario', 'peltasta', 'cavalaria_ligeira', 'heroi', 'aldeao', 'trirreme', 'quinquerreme'],
@@ -94,15 +141,27 @@ window.ARVORE = {
     { id: 'gauleses', regiao: 'galia', epoca: 'classicos', provisoria: 1, nome: { pt: 'Gauleses', en: 'Gauls' }, anos: [-450, -50], desenhos: ['gr', 'vermelho'], casas: 'gregos', edificios: null,
       unidades: ['hoplita', 'peltasta', 'cavalaria_ligeira', 'cavalaria_pesada', 'heroi', 'aldeao'], especiais: { hoplita: [] },
       nomes: { hoplita: { pt: 'Guerreiro gaulês', en: 'Gallic warrior' }, peltasta: { pt: 'Lançador de dardos', en: 'Javelin thrower' }, cavalaria_pesada: { pt: 'Cavaleiro nobre', en: 'Noble horseman' }, heroi: { pt: 'Chefe', en: 'Chieftain' } } },
+    { id: 'britanos', regiao: 'galia', epoca: 'romano', provisoria: 1, nome: { pt: 'Britanos', en: 'Britons' }, anos: [-100, 84], desenhos: ['gr', 'vermelho'], casas: 'gregos', edificios: null,
+      unidades: ['hoplita', 'peltasta', 'cavalaria_ligeira', 'heroi', 'aldeao'], especiais: { hoplita: [] },
+      nomes: { hoplita: { pt: 'Guerreiro britano', en: 'British warrior' }, peltasta: { pt: 'Lançador de dardos', en: 'Javelin thrower' }, heroi: { pt: 'Chefe', en: 'Chieftain' } } },
     { id: 'germanicos', regiao: 'germania', epoca: 'romano', provisoria: 1, nome: { pt: 'Povos Germânicos', en: 'Germanic Peoples' }, anos: [-113, 300], desenhos: ['gr', 'vermelho'], casas: 'gregos', edificios: null,
       unidades: ['hoplita', 'peltasta', 'cavalaria_ligeira', 'heroi', 'aldeao'], especiais: { hoplita: [] },
       nomes: { hoplita: { pt: 'Lanceiro germânico', en: 'Germanic spearman' }, peltasta: { pt: 'Lançador de dardos', en: 'Javelin thrower' }, heroi: { pt: 'Chefe', en: 'Chieftain' } } },
+    { id: 'godos', regiao: 'germania', epoca: 'romano', provisoria: 1, nome: { pt: 'Godos', en: 'Goths' }, anos: [238, 553], desenhos: ['gr', 'vermelho'], casas: 'gregos', edificios: null,
+      unidades: ['hoplita', 'arqueiro', 'cavalaria_ligeira', 'cavalaria_pesada', 'heroi', 'aldeao'], especiais: { hoplita: [] },
+      nomes: { hoplita: { pt: 'Lanceiro godo', en: 'Gothic spearman' }, heroi: { pt: 'Rei', en: 'King' } } },
     { id: 'dacios', regiao: 'dacia', epoca: 'romano', provisoria: 1, nome: { pt: 'Dácios', en: 'Dacians' }, anos: [-82, 106], desenhos: ['gr', 'vermelho'], casas: 'gregos', edificios: null,
       unidades: ['hoplita', 'arqueiro', 'peltasta', 'cavalaria_ligeira', 'heroi', 'aldeao'], especiais: { hoplita: [] },
       nomes: { hoplita: { pt: 'Guerreiro dácio', en: 'Dacian warrior' }, peltasta: { pt: 'Lançador de dardos', en: 'Javelin thrower' }, heroi: { pt: 'Rei', en: 'King' } } },
     { id: 'partos', regiao: 'partia', epoca: 'romano', provisoria: 1, nome: { pt: 'Partos', en: 'Parthians' }, anos: [-247, 224], desenhos: ['gr', 'vermelho'], casas: 'gregos', edificios: null,
       unidades: ['hoplita', 'arqueiro', 'cavalaria_ligeira', 'cavalaria_pesada', 'heroi', 'aldeao'], especiais: { hoplita: [] },
       nomes: { hoplita: { pt: 'Lanceiro', en: 'Spearman' }, cavalaria_pesada: { pt: 'Catafrac\u00adtário', en: 'Cataphract' }, heroi: { pt: 'Rei', en: 'King' } } },
+    { id: 'sassanidas', regiao: 'partia', epoca: 'romano', provisoria: 1, nome: { pt: 'Persas Sassânidas', en: 'Sasanian Persians' }, anos: [224, 651], desenhos: ['gr', 'vermelho'], casas: 'gregos', edificios: null,
+      unidades: ['hoplita', 'arqueiro', 'cavalaria_ligeira', 'cavalaria_pesada', 'heroi', 'aldeao'], especiais: { hoplita: [] },
+      nomes: { hoplita: { pt: 'Lanceiro', en: 'Spearman' }, cavalaria_pesada: { pt: 'Catafrac\u00adtário', en: 'Cataphract' }, heroi: { pt: 'Rei dos reis', en: 'King of kings' } } },
+    { id: 'hunos', regiao: 'hunos', epoca: 'romano', provisoria: 1, nome: { pt: 'Hunos', en: 'Huns' }, anos: [370, 469], desenhos: ['gr', 'vermelho'], casas: 'gregos', edificios: null,
+      unidades: ['arqueiro', 'cavalaria_ligeira', 'cavalaria_pesada', 'heroi', 'aldeao'],
+      nomes: { cavalaria_ligeira: { pt: 'Cavaleiro huno', en: 'Hunnic horseman' }, heroi: { pt: 'Rei', en: 'King' } } },
     { id: 'reino_portugal', regiao: 'portugal', epoca: 'novo_mundo', nome: { pt: 'Reino de Portugal', en: 'Kingdom of Portugal' }, anos: [1143, 1415], desenhos: ['pt'], casas: 'portugueses', especiais: { piqueiro: ['oco'] }, edificios: null,
       unidades: ['piqueiro', 'besteiro', 'cavalaria_ligeira', 'cavalaria_pesada', 'heroi', 'aldeao', 'coca', 'caravela'],
       nomes: { cavalaria_ligeira: { pt: 'Ginete', en: 'Jinete' }, cavalaria_pesada: { pt: 'Cavaleiro', en: 'Knight' }, heroi: { pt: 'Rei', en: 'King' }, coca: { pt: 'Barca', en: 'Barca' } } },

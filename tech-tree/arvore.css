@@ -278,7 +278,7 @@
 .mapa2 .epc small { color: var(--tinta-2); } .mapa2 .epc--base small { color: #8fd6a4; }
 .mapa2 .epc:hover { background: #222c4a; border-color: #e8b85c; } .mapa2 .epc[aria-pressed=true] { background: #2a3454; border-color: #e8b85c; box-shadow: 0 0 0 1px #e8b85c; color: var(--gold-hi); }
 @media (max-width: 1023px) {
-  .mapa .epcs { height: auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; padding: 26px 0 0 10px; }
+  .mapa .epcs { height: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 26px 0 0 10px; }
   .mapa .epc { position: static; width: auto; height: auto; min-height: 50px; padding: 5px 6px; } .mapa2 .epc { border-radius: 5px; }
   .mapa .epc i { left: calc(var(--nome) + (100% - var(--nome)) * var(--a)); right: auto; width: calc((100% - var(--nome)) * var(--l)); top: 7px; }
   .mapa .epc[aria-pressed=true] i { box-shadow: 0 0 0 2px var(--tinta); }
