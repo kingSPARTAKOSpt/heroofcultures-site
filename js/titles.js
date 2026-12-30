@@ -63,9 +63,13 @@ var NOME_2D = 'HoC\u00a0Mobile';
      só se podem usar depois de cada jogo ter a sua classificação; nessa altura troca-se aqui pelo ícone oficial. Sem valor = sem selo (Eleven, Mythrealm e Stickman: não há dados).
      Valores revistos pelo utilizador em 2026-12-27. O questionário IARC do HoC II de 2026-10-12 deu 18, mas foi feito com o Spartakos lá dentro; refazer só para este jogo. */
   var IDADE = { hoc: 12, hoc2: 16, spartakos: 18, diu: 18, descobrimentos: 18, troia: 18, alexandre: 18, target: 16, targetmobile: 16 };
+  /* ONDE SE JOGA: ícones de computador e de telemóvel no canto superior direito da capa (pedido do utilizador, 2026-12-30). Só o TARGET original não tem telemóvel. */
+  var SO_PC = { target: 1 };
+  var ONDE = { pc: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5h18v11.5H3zM9 20h6M12 16v4"/></svg>', tel: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 2.5h7.6a1.4 1.4 0 0 1 1.4 1.4v16.2a1.4 1.4 0 0 1-1.4 1.4H8.2a1.4 1.4 0 0 1-1.4-1.4V3.900a1.4 1.4 0 0 1 1.400-1.400zM10.800 18.400h2.400"/></svg>' };
   var capa = function (img, id) {
     var n = IDADE[id]; if (!n) return img;
-    return '<span class="capa-selo">' + img + '<span class="selo-idade"><b aria-hidden="true">' + n + '<i>+</i></b><span class="so-leitor"><span>Expected age rating</span>: ' + n + '+.</span></span></span>';
+    return '<span class="capa-selo">' + img + '<span class="selo-idade"><b aria-hidden="true">' + n + '<i>+</i></b><span class="so-leitor"><span>Expected age rating</span>: ' + n + '+.</span></span>' +
+      '<span class="selo-onde">' + ONDE.pc + (SO_PC[id] ? '' : ONDE.tel) + '<span class="so-leitor">' + (SO_PC[id] ? 'PC.' : 'PC, Android.') + '</span></span></span>';
   };
   /* cartão de um jogo na página inicial; sem href = ainda por revelar */
   var cartao = function (x) {

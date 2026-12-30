@@ -330,13 +330,17 @@ div#modos:empty { display: none; } div#modos { margin: 34px 0 44px; } div#modos 
 .capa-selo .selo-idade { position: absolute; top: min(5cqw, 14px); left: min(5cqw, 14px); width: clamp(26px, 22cqw, 62px); aspect-ratio: 1; display: grid; place-items: center; border: 1px solid var(--gold); border-radius: 3px; background: #0b0f1a; color: #fff; box-shadow: 0 2px 8px #000a; transition: transform .3s ease; }
 .selo-idade b { font: 700 clamp(15px, 12cqw, 32px)/1 var(--f-body); letter-spacing: -.02em; white-space: nowrap; } .selo-idade i { font-style: normal; font-size: .72em; vertical-align: .22em; }
 .jogo:hover .selo-idade, .jogo:focus-visible .selo-idade { transform: translateY(-8px); }
+/* onde se joga: computador e telemóvel, no canto direito, à altura do selo da idade */
+.capa-selo .selo-onde { position: absolute; top: min(5cqw, 14px); right: min(5cqw, 14px); display: flex; align-items: center; gap: clamp(1px, 1.5cqw, 5px); height: clamp(20px, 14cqw, 40px); padding: 0 clamp(3px, 2.5cqw, 8px); border: 1px solid var(--gold); border-radius: 3px; background: #0b0f1a; color: #fff; box-shadow: 0 2px 8px #000a; transition: transform .3s ease; }
+.selo-onde svg { width: clamp(14px, 10cqw, 28px); height: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.jogo:hover .selo-onde, .jogo:focus-visible .selo-onde { transform: translateY(-8px); }
 .titulo__dentro .capa-selo { width: 100%; } .movel .capa-selo { width: clamp(120px, 20vw, 200px); } .movel .capa-selo img { width: 100%; }
 .irmao .capa-selo { width: 130px; } .irmao .capa-selo img { width: 100%; }
 .idade-nota { margin: 14px 0 0; color: #b9bdc9; font-size: .88rem; } .jogos + .idade-nota { margin-top: 22px; text-align: center; }
 .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-@media (max-width: 760px) { .jogo__txt .preco-linha { justify-content: flex-start; margin-bottom: 10px; } .jogo .capa-selo { width: 126px; align-self: flex-start; } .jogo:hover .selo-idade, .jogo:focus-visible .selo-idade { transform: none; }
+@media (max-width: 760px) { .jogo__txt .preco-linha { justify-content: flex-start; margin-bottom: 10px; } .jogo .capa-selo { width: 126px; align-self: flex-start; } .jogo:hover .selo-idade, .jogo:focus-visible .selo-idade, .jogo:hover .selo-onde, .jogo:focus-visible .selo-onde { transform: none; }
   .titulo__dentro .capa-selo { width: 168px; margin: auto; } .titulo__dentro .idade-nota { text-align: center; } .irmao .capa-selo { width: 96px; } }
-@media (prefers-reduced-motion: reduce) { .capa-selo .selo-idade { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .capa-selo .selo-idade, .capa-selo .selo-onde { transition: none; } }
 
 /* TARGET Mobile: página própria, e o cartão que leva até ela na página do TARGET */
 #fotos .galeria figcaption { position: static; padding: 12px 0 4px; background: none; text-shadow: none; }
