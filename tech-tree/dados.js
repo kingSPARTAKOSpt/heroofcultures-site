@@ -19,6 +19,34 @@ window.ARVORE = {
     { id: 'romano',     acesso: 'dlc',  nome: { pt: 'Império Romano', en: 'Roman Empire' } },
     { id: 'novo_mundo', acesso: 'dlc', acesso_hoc2: 'base',  nome: { pt: 'Novo Mundo', en: 'New World' } }
   ],
+  /* IDADES e ARTES E IDEIAS: outras duas maneiras de ler a mesma linha do tempo (utilizador, 2026-12-30). Datas aproximadas, as mais usadas para a Europa e o Mediterrâneo.
+     Uma idade apanha todas as culturas que viveram nesses anos; antes/depois: não se escreve o ano em que começa ou acaba.
+     Nas artes a lista culturas é escrita à mão. linha: fila onde se desenha. lado: nome fora da caixa, quando ela é estreita.
+     Barroco, Iluminismo e Romantismo ficam de fora até haver culturas depois de 1600. */
+  idades: [
+    { id: 'bronze',  anos: [-1600, -1200], antes: 1, nome: { pt: 'Idade do Bronze', en: 'Bronze Age' }, txt: { pt: 'Armas de bronze e carros de guerra.', en: 'Bronze weapons and war chariots.' } },
+    { id: 'ferro',   anos: [-1200, -800], nome: { pt: 'Idade do Ferro', en: 'Iron Age' }, txt: { pt: 'O ferro espalha-se e nascem cidades novas.', en: 'Iron spreads and new cities are founded.' } },
+    { id: 'antiguidade', anos: [-800, 476], nome: { pt: 'Antiguidade Clássica', en: 'Classical Antiquity' }, txt: { pt: 'O tempo dos gregos, de Cartago e de Roma.', en: 'The time of the Greeks, Carthage and Rome.' } },
+    { id: 'media',   anos: [476, 1453], nome: { pt: 'Idade Média', en: 'Middle Ages' }, txt: { pt: 'Da queda de Roma à queda de Constantinopla.', en: 'From the fall of Rome to the fall of Constantinople.' } },
+    { id: 'moderna', anos: [1453, 1700], depois: 1, nome: { pt: 'Idade Moderna', en: 'Early Modern' }, txt: { pt: 'Pólvora, imprensa e viagens por todos os oceanos.', en: 'Gunpowder, printing and voyages across every ocean.' } }
+  ],
+  partes: [
+    { nome: { pt: 'Mundo antigo', en: 'Ancient world' }, tempo: { de: -1600, ate: 500, marcas: [-1600, -1200, -800, -400, 1, 400] } },
+    { nome: { pt: 'Do ano 1000 a 1600', en: '1000 to 1600' }, tempo: { de: 1000, ate: 1700, marcas: [1000, 1100, 1200, 1300, 1400, 1500, 1600] } }
+  ],
+  artes: [
+    { id: 'arte_egipto', parte: 0, linha: 0, anos: [-1550, -1070], culturas: ['imperio_novo'], nome: { pt: 'Arte do Império Novo', en: 'New Kingdom art' }, txt: { pt: 'Templos gigantes e túmulos pintados.', en: 'Giant temples and painted tombs.' } },
+    { id: 'arcaico', parte: 0, linha: 0, anos: [-800, -480], culturas: ['grecia_antiga'], nome: { pt: 'Arcaico', en: 'Archaic' }, txt: { pt: 'Os poemas de Homero e as primeiras estátuas gregas em pedra.', en: "Homer's poems and the first Greek stone statues." } },
+    { id: 'classico', parte: 0, linha: 0, anos: [-480, -323], culturas: ['grecia_classica', 'macedonios'], nome: { pt: 'Clássico', en: 'Classical' }, txt: { pt: 'O Parténon, o teatro e a filosofia.', en: 'The Parthenon, theatre and philosophy.' } },
+    { id: 'helenistico', parte: 0, linha: 0, anos: [-323, -30], culturas: ['macedonios', 'egipto_ptolemaico'], nome: { pt: 'Helenístico', en: 'Hellenistic' }, txt: { pt: 'A cultura grega espalha-se depois de Alexandre.', en: 'Greek culture spreads after Alexander.' } },
+    { id: 'punico', parte: 0, linha: 1, anos: [-814, -146], culturas: ['cartago', 'cartago_punica'], nome: { pt: 'Arte fenícia e púnica', en: 'Phoenician and Punic art' }, txt: { pt: 'Marfim, vidro e jóias de um povo de navegadores.', en: 'Ivory, glass and jewellery from a seafaring people.' } },
+    { id: 'romana', parte: 0, linha: 2, anos: [-509, 476], culturas: ['republica_romana', 'imperio_romano'], nome: { pt: 'Arte romana', en: 'Roman art' }, txt: { pt: 'Arcos, aquedutos, mosaicos e retratos.', en: 'Arches, aqueducts, mosaics and portraits.' } },
+    { id: 'romanico', parte: 1, linha: 0, anos: [1000, 1200], culturas: ['reino_portugal', 'reino_castela'], nome: { pt: 'Românico', en: 'Romanesque' }, txt: { pt: 'Igrejas de paredes grossas e arcos redondos.', en: 'Churches with thick walls and round arches.' } },
+    { id: 'gotico', parte: 1, linha: 1, anos: [1150, 1500], culturas: ['reino_portugal', 'imperio_portugues', 'reino_castela', 'espanha'], nome: { pt: 'Gótico', en: 'Gothic' }, txt: { pt: 'Catedrais altas, arcos em bico e vitrais.', en: 'Tall cathedrals, pointed arches and stained glass.' } },
+    { id: 'renascimento', parte: 1, linha: 0, anos: [1400, 1600], culturas: ['imperio_portugues', 'espanha'], nome: { pt: 'Renascimento', en: 'Renaissance' }, txt: { pt: 'O regresso às ideias da Antiguidade, com a ciência e a imprensa.', en: 'A return to the ideas of Antiquity, with science and printing.' } },
+    { id: 'manuelino', parte: 1, linha: 2, lado: 1, anos: [1490, 1540], culturas: ['imperio_portugues'], nome: { pt: 'Manuelino', en: 'Manueline' }, txt: { pt: 'O estilo português dos Descobrimentos: cordas, esferas armilares e a Torre de Belém.', en: 'The Portuguese style of the Discoveries: ropes, armillary spheres and the Belém Tower.' } },
+    { id: 'plateresco', parte: 1, linha: 3, lado: 1, anos: [1490, 1560], culturas: ['espanha'], nome: { pt: 'Plateresco', en: 'Plateresque' }, txt: { pt: 'Fachadas espanholas trabalhadas como prata.', en: 'Spanish façades worked like silver.' } }
+  ],
 
   /* EXEMPLO: a lista de culturas foi pedida pelo utilizador; as datas, as unidades e os nomes delas são PROPOSTA, por aprovar.
      regiao: culturas da mesma região ficam seguidas.
@@ -278,6 +306,14 @@ window.ARVORE = {
     edOutras:  { pt: 'O mesmo edifício noutras culturas', en: 'The same building in other cultures' },
     cultura:   { pt: 'Cultura', en: 'Culture' },
     epocas:    { pt: 'Eras da História', en: 'Eras of history' },
+    modoEras:  { pt: 'Eras', en: 'Eras' },
+    modoIdades:{ pt: 'Idades', en: 'Ages' },
+    modoArtes: { pt: 'Artes e ideias', en: 'Art & ideas' },
+    ler:       { pt: 'Ler a linha do tempo por', en: 'Read the timeline by' },
+    ate:       { pt: 'até', en: 'to' },
+    desde:     { pt: 'a partir de', en: 'from' },
+    escIdade:  { pt: 'Escolhe uma idade para veres as culturas desse tempo. Datas aproximadas.', en: 'Choose an age to see the cultures of that time. Approximate dates.' },
+    escArte:   { pt: 'Escolhe um movimento para veres as culturas ligadas a ele. Datas aproximadas.', en: 'Choose a movement to see the cultures linked to it. Approximate dates.' },
     dlc:       { pt: 'DLC', en: 'DLC' },
     base_hoc:  { pt: 'Grátis', en: 'Free' },
     base_hoc2: { pt: 'Incluída', en: 'Included' },

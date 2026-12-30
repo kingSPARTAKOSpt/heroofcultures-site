@@ -296,3 +296,25 @@
 .mapa2 .lt.apagada b { color: #8f93a1; } .mapa2 .lt.apagada i { background: #3a4159; }
 .mapa2 .todas { border-width: 1px; border-radius: 4px; background: none; } .mapa2 .todas[aria-pressed=true] { background: #e8b85c; border-color: #e8b85c; color: #17110a; }
 .mapa2 .fio u { border-left: 2px solid #fff; margin-left: -1px; }
+
+/* Eras, Idades, Artes e ideias (2026-12-30) */
+.mapa .modos2 { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 2px 0 10px var(--nome); }
+.mapa .modos2__g { display: inline-flex; border: 2px solid var(--tinta); }
+.mapa .modos2 button { min-height: 38px; padding: 0 14px; background: var(--papel-claro); font-weight: 700; } .mapa .modos2 button + button { border-left: 1px solid var(--tinta); }
+.mapa .modos2 button:hover { background: var(--erva); } .mapa .modos2 [aria-pressed=true], .mapa .modos2 [aria-pressed=true]:hover { background: var(--tinta); color: var(--papel-claro); }
+.mapa .modos2__p { border-width: 1px; } .mapa .modos2__p button { font-weight: 400; }
+.mapa .epc__t { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.mapa .epc--estreita { padding-left: 1px; padding-right: 1px; } .mapa .epc--estreita small { white-space: nowrap; }
+.mapa .epcs--filas { height: calc(var(--filas) * 58px); }
+@media (min-width: 1024px) {
+  .mapa .epcs--filas .epc { top: calc(var(--r) * 58px); height: 52px; }
+  .mapa .epc--lado .epc__t { position: absolute; right: calc(100% + 9px); top: 9px; align-items: flex-end; white-space: nowrap; }
+}
+@media (max-width: 1023px) {
+  .mapa .modos2 { padding-left: 10px; } .mapa .epcs { padding-top: calc(18px + var(--filas) * 10px) !important; height: auto; }
+  .mapa .epc i { top: calc(5px + var(--r) * 10px); }
+}
+@media (max-width: 420px) { .mapa .modos2 button { padding: 0 11px; } }
+.mapa2 .modos2__g { border: 1px solid #e8b85c; border-radius: 4px; overflow: hidden; } .mapa2 .modos2 button { background: #18213a; color: var(--gold-hi); } .mapa2 .modos2 button + button { border-color: #e8b85c; }
+.mapa2 .modos2 button:hover { background: #222c4a; } .mapa2 .modos2 [aria-pressed=true], .mapa2 .modos2 [aria-pressed=true]:hover { background: #e8b85c; color: #17110a; }
+.mapa2 .modos2__p { border-color: rgba(232, 184, 92, .45); } .mapa2 .modos2__p [aria-pressed=true], .mapa2 .modos2__p [aria-pressed=true]:hover { background: #2a3454; color: #fff; }
