@@ -428,3 +428,4 @@ div#modos:empty { display: none; } div#modos { margin: 34px 0 44px; } div#modos 
 .mapas .roda__s { position: absolute; bottom: -10px; } .mapas .roda__s:first-of-type { left: 0; } .mapas .roda__s:last-of-type { right: 0; } .mapas { padding-bottom: 14px; }
 /* anos da história à frente do nome (2026-12-29) */
 .anos { color: var(--muted); font-size: .72em; font-weight: 400; letter-spacing: 0; text-transform: none; white-space: nowrap; }
+.titulo__texto .anos { color: var(--gold-hi); font-size: 1em; font-weight: 700; }

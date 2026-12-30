@@ -84,6 +84,8 @@ var NOME_2D = 'HoC\u00a0Mobile';
     return '<section class="grupo grupo--exp" aria-label="Experience"><h2>' + g + '</h2><div class="exp__palco"><button class="exp__seta" data-passo="-1" aria-label="Previous game">\u2039</button>' + l.map(cartao).join('') + '<button class="exp__seta exp__seta--d" data-passo="1" aria-label="Next game">\u203a</button></div><div class="exp__minis">' + l.map(function (x) { return '<button data-ver="' + x.id + '" aria-label="' + x.nome + '"><img src="' + x.capa + '" alt="" width="600" height="800"></button>'; }).join('') + '</div></section>';
   }).join('');
   if ($('jogos')) $('jogos').insertAdjacentHTML('afterend', '<p class="idade-nota"><span>Expected age ratings.</span> <span>The final rating will be set before release.</span></p>');
+  /* anos no início da frase de apresentação, iguais aos da caixa Experience (pedido do utilizador, 2026-12-30) */
+  EXP.forEach(function (x) { var e = x.id === page && document.querySelector('.titulo__texto'); if (e) e.insertAdjacentHTML('afterbegin', '<span class="anos">(' + x.anos + ')</span> '); });
   /* capas escritas no HTML das páginas */
   [['.titulo__capa', page], ['.ponte img', 'targetmobile']].forEach(function (c) { var e = document.querySelector(c[0]); if (e) e.outerHTML = capa(e.outerHTML, c[1]); });
   if ($('irmaos')) $('irmaos').outerHTML = '<section class="bloco irmaos"><h2>' + (page === 'stickman' || page === 'ghettowars' || DONO ? 'Hero of Cultures' : 'More Hero of Cultures') + '</h2><div class="irmaos__lista">' + T.filter(function (x) { return x.id !== page && !(page === 'target' && x.id === 'targetmobile'); }).map(function (x) {
