@@ -13,10 +13,11 @@ window.ARVORE = {
      A barra vai do primeiro ao último ano das culturas da era; não se escrevem datas para a era. */
   epocas: [
     { id: 'primeiros',  acesso: 'dlc',  nome: { pt: 'Primeiros Reinos', en: 'The First Kingdoms' } },
-    /* Impérios Antigos dividido onde começa a Grécia Clássica (utilizador, 2026-12-30). Com anos, a era apanha todas as culturas que viveram nesses anos; as barras das culturas não mudam. */
+    /* Impérios Antigos dividido onde começa a Grécia Clássica (utilizador, 2026-12-30). anos: onde a era se desenha. A era só acende as culturas que se compram com ela (epoca). */
     { id: 'antigos',    acesso: 'base', anos: [-814, -480], nome: { pt: 'Impérios Antigos', en: 'Ancient Empires' } },
-    { id: 'classicos',  acesso: 'base', anos: [-480, -27], nome: { pt: 'Impérios Clássicos', en: 'Classic Empires' } },
-    { id: 'romano',     acesso: 'dlc',  nome: { pt: 'Império Romano', en: 'Roman Empire' } },
+    /* Impérios Clássicos: DLC no HoC II (utilizador, 2026-12-30). O jogo traz só os Impérios Antigos e o Novo Mundo. */
+    { id: 'classicos',  acesso: 'dlc', anos: [-480, -27], nome: { pt: 'Impérios Clássicos', en: 'Classic Empires' } },
+    { id: 'romano',     acesso: 'dlc',  anos: [-27, 476], nome: { pt: 'Império Romano', en: 'Roman Empire' } },
     { id: 'novo_mundo', acesso: 'dlc', acesso_hoc2: 'base',  nome: { pt: 'Novo Mundo', en: 'New World' } }
   ],
   /* IDADES e ARTES E IDEIAS: outras duas maneiras de ler a mesma linha do tempo (utilizador, 2026-12-30). Datas aproximadas, as mais usadas para a Europa e o Mediterrâneo.
@@ -81,6 +82,26 @@ window.ARVORE = {
     { id: 'imperio_romano', regiao: 'roma', epoca: 'romano', nome: { pt: 'Império Romano', en: 'Roman Empire' }, anos: [-27, 476], desenhos: ['ro'], casas: 'romanos', edificios: null,
       unidades: ['legionario', 'arqueiro', 'cavalaria_ligeira', 'cavalaria_pesada', 'heroi', 'aldeao', 'trirreme', 'liburna'],
       nomes: { heroi: { pt: 'Imperador', en: 'Emperor' } } },
+    /* Seis culturas novas (utilizador, 2026-12-30). provisoria: soldados e edifícios emprestados de outras culturas até haver peças próprias.
+       O que falta fazer a cada uma está em PraeliaLabAI/HoC_II/Culturas_pecas_em_falta.xlsx. Datas aproximadas. */
+    { id: 'iberos', regiao: 'iberia', epoca: 'classicos', provisoria: 1, nome: { pt: 'Iberos', en: 'Iberians' }, anos: [-500, -72], desenhos: ['gr', 'vermelho'], casas: 'gregos', edificios: null,
+      unidades: ['hoplita', 'peltasta', 'cavalaria_ligeira', 'heroi', 'aldeao'], especiais: { hoplita: [] },
+      nomes: { hoplita: { pt: 'Guerreiro ibero', en: 'Iberian warrior' }, peltasta: { pt: 'Lançador de dardos', en: 'Javelin thrower' }, heroi: { pt: 'Chefe', en: 'Chieftain' } } },
+    { id: 'lusitanos', regiao: 'iberia', epoca: 'classicos', provisoria: 1, nome: { pt: 'Lusitanos', en: 'Lusitanians' }, anos: [-200, -27], desenhos: ['gr', 'vermelho'], casas: 'gregos', edificios: null,
+      unidades: ['hoplita', 'peltasta', 'cavalaria_ligeira', 'heroi', 'aldeao'], especiais: { hoplita: [] },
+      nomes: { hoplita: { pt: 'Guerreiro lusitano', en: 'Lusitanian warrior' }, peltasta: { pt: 'Lançador de dardos', en: 'Javelin thrower' }, heroi: { pt: 'Chefe', en: 'Chieftain' } } },
+    { id: 'gauleses', regiao: 'galia', epoca: 'classicos', provisoria: 1, nome: { pt: 'Gauleses', en: 'Gauls' }, anos: [-450, -50], desenhos: ['gr', 'vermelho'], casas: 'gregos', edificios: null,
+      unidades: ['hoplita', 'peltasta', 'cavalaria_ligeira', 'cavalaria_pesada', 'heroi', 'aldeao'], especiais: { hoplita: [] },
+      nomes: { hoplita: { pt: 'Guerreiro gaulês', en: 'Gallic warrior' }, peltasta: { pt: 'Lançador de dardos', en: 'Javelin thrower' }, cavalaria_pesada: { pt: 'Cavaleiro nobre', en: 'Noble horseman' }, heroi: { pt: 'Chefe', en: 'Chieftain' } } },
+    { id: 'germanicos', regiao: 'germania', epoca: 'romano', provisoria: 1, nome: { pt: 'Povos Germânicos', en: 'Germanic Peoples' }, anos: [-113, 300], desenhos: ['gr', 'vermelho'], casas: 'gregos', edificios: null,
+      unidades: ['hoplita', 'peltasta', 'cavalaria_ligeira', 'heroi', 'aldeao'], especiais: { hoplita: [] },
+      nomes: { hoplita: { pt: 'Lanceiro germânico', en: 'Germanic spearman' }, peltasta: { pt: 'Lançador de dardos', en: 'Javelin thrower' }, heroi: { pt: 'Chefe', en: 'Chieftain' } } },
+    { id: 'dacios', regiao: 'dacia', epoca: 'romano', provisoria: 1, nome: { pt: 'Dácios', en: 'Dacians' }, anos: [-82, 106], desenhos: ['gr', 'vermelho'], casas: 'gregos', edificios: null,
+      unidades: ['hoplita', 'arqueiro', 'peltasta', 'cavalaria_ligeira', 'heroi', 'aldeao'], especiais: { hoplita: [] },
+      nomes: { hoplita: { pt: 'Guerreiro dácio', en: 'Dacian warrior' }, peltasta: { pt: 'Lançador de dardos', en: 'Javelin thrower' }, heroi: { pt: 'Rei', en: 'King' } } },
+    { id: 'partos', regiao: 'partia', epoca: 'romano', provisoria: 1, nome: { pt: 'Partos', en: 'Parthians' }, anos: [-247, 224], desenhos: ['gr', 'vermelho'], casas: 'gregos', edificios: null,
+      unidades: ['hoplita', 'arqueiro', 'cavalaria_ligeira', 'cavalaria_pesada', 'heroi', 'aldeao'], especiais: { hoplita: [] },
+      nomes: { hoplita: { pt: 'Lanceiro', en: 'Spearman' }, cavalaria_pesada: { pt: 'Catafrac\u00adtário', en: 'Cataphract' }, heroi: { pt: 'Rei', en: 'King' } } },
     { id: 'reino_portugal', regiao: 'portugal', epoca: 'novo_mundo', nome: { pt: 'Reino de Portugal', en: 'Kingdom of Portugal' }, anos: [1143, 1415], desenhos: ['pt'], casas: 'portugueses', especiais: { piqueiro: ['oco'] }, edificios: null,
       unidades: ['piqueiro', 'besteiro', 'cavalaria_ligeira', 'cavalaria_pesada', 'heroi', 'aldeao', 'coca', 'caravela'],
       nomes: { cavalaria_ligeira: { pt: 'Ginete', en: 'Jinete' }, cavalaria_pesada: { pt: 'Cavaleiro', en: 'Knight' }, heroi: { pt: 'Rei', en: 'King' }, coca: { pt: 'Barca', en: 'Barca' } } },
@@ -272,6 +293,7 @@ window.ARVORE = {
     notaNavio: { pt: 'Imagem 3D feita com o modelo do jogo.', en: '3D picture made with the model from the game.' },
     notaGrupo: { pt: 'Escolhe uma formação e os homens mudam de lugar.', en: 'Choose a formation and the men change places.' },
     notaLonge: { pt: 'Ao afastar a câmara, cada soldado passa a uma forma que aponta para a frente.', en: 'When the camera moves away, each soldier becomes a shape that points forward.' },
+    provisoria: { pt: 'Imagens provisórias, de outras culturas.', en: 'Placeholder images, from other cultures.' },
     outroModelo:{ pt: 'O modelo desta cultura está em desenvolvimento. Vês o de outra cultura.', en: 'This culture’s model is in development. You see one from another culture.' },
     semImg3D:  { pt: 'Ainda sem imagem do jogo.', en: 'No picture from the game yet.' },
     semTemaEd: { pt: 'Os edifícios ainda não têm desenho neste tema.', en: 'Buildings have no picture in this theme yet.' },

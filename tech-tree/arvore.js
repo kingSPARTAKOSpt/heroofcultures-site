@@ -55,7 +55,7 @@
   function data(a) { return a < 0 ? -a + (lang === 'pt' ? ' a.C.' : ' BC') : Math.max(a, 1) + (a < 1000 ? (lang === 'pt' ? ' d.C.' : ' AD') : ''); }
   /* eras da História: por baixo da linha do tempo, cada uma cobre os anos das suas culturas */
   var qual = function (id) { return A.epocas.concat(A.idades, A.artes).filter(function (x) { return x.id === id; })[0]; };
-  var naEra = function (c, id) { var e = qual(id); return e.culturas ? e.culturas.indexOf(c.id) >= 0 : e.anos ? c.anos[0] < e.anos[1] && c.anos[1] > e.anos[0] : c.epoca === id; };
+  var naEra = function (c, id) { var e = qual(id); return e.culturas ? e.culturas.indexOf(c.id) >= 0 : e.anos && A.epocas.indexOf(e) < 0 ? c.anos[0] < e.anos[1] && c.anos[1] > e.anos[0] : c.epoca === id; };
   var epocaDe = function (c) { return A.epocas.filter(function (e) { return e.id === c.epoca; })[0]; };
   function temAcesso(e) { return h2() ? e.acesso_hoc2 || e.acesso : 'base'; }
   function acesso(e, longo) { return ui(temAcesso(e) === 'base' ? (longo ? 'baseTxt_' : 'base_') + (h2() ? 'hoc2' : 'hoc') : 'dlc'); }
@@ -101,7 +101,7 @@
     var c = cultura && aCultura(), e = c ? epocaDe(c) : epoca && qual(epoca);
     if (ano == null) $('ano').value = c ? (c.anos[0] + c.anos[1]) / 2 : e && e.anos ? (e.anos[0] + e.anos[1]) / 2 : 100;   /* cursor a meio da cultura escolhida */
     $('ano').setAttribute('aria-valuetext', data(+$('ano').value));
-    $('quando').innerHTML = c ? '<b>' + t(c.nome) + '</b>: ' + data(c.anos[0]) + ' – ' + data(c.anos[1]) + (e ? ' · ' + t(e.nome) + ' · ' + acesso(e, 1) : '')
+    $('quando').innerHTML = c ? '<b>' + t(c.nome) + '</b>: ' + data(c.anos[0]) + ' – ' + data(c.anos[1]) + (e ? ' · ' + t(e.nome) + ' · ' + acesso(e, 1) : '') + (c.provisoria ? '<br>' + ui('provisoria') : '')
       : e && e.txt ? '<b>' + t(e.nome) + '</b> · ' + anosDe(e) + '. ' + t(e.txt) + '<br>' + v.map(function (c) { return t(c.nome); }).join(', ')
       : e ? '<b>' + t(e.nome) + '</b> · ' + acesso(e, 1) + ': ' + v.map(function (c) { return t(c.nome); }).join(', ')
       : ano == null ? ui(modo === 'idades' ? 'escIdade' : modo === 'artes' ? 'escArte' : 'arrasta') : '<b>' + data(ano) + '</b>: ' + (v.map(function (c) { return t(c.nome); }).join(', ') || ui('ninguem'));
