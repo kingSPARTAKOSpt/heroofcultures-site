@@ -10,7 +10,7 @@ window.ARVORE = {
   tempo: { de: -5500, ate: 1700, escala: [[-5500, 0], [-3100, .09], [-1600, .21], [1700, 1]], marcas: [-5500, -3100, -1600, -1200, -800, -400, 1, 400, 800, 1200, 1600] },
 
   /* ERAS DA HISTÓRIA, decididas pelo utilizador (2026-12-27). acesso_hoc2 vale só no HoC II (decisão nova do mesmo dia: Novo Mundo incluído no jogo pago). Os preços dos DLC estão em hoc2.html.
-     Não confundir com as três eras de uma partida (eras, mais abaixo). acesso: 'base' (HoC II: incluída no jogo, nunca "grátis"; HoC Mobile: grátis) ou 'dlc'. No HoC Mobile todas as eras são grátis (utilizador, 2026-12-27); acesso só conta para o HoC II.
+     Não confundir com as três eras de uma partida (eras, mais abaixo). acesso: 'base' (incluída nos dois jogos, nunca "grátis") ou 'dlc' (só se escreve no HoC II; no HoC Mobile essas eras não têm rótulo: utilizador, 2026-12-31).
      A barra vai do primeiro ao último ano das culturas da era; não se escrevem datas para a era. */
   epocas: [
     { id: 'neolitico',  acesso: 'dlc', anos: [-5500, -3100], nome: { pt: 'Neolítico', en: 'Neolithic' } },
@@ -393,9 +393,7 @@ window.ARVORE = {
     escIdade:  { pt: 'Escolhe uma idade para veres as culturas desse tempo. Datas aproximadas.', en: 'Choose an age to see the cultures of that time. Approximate dates.' },
     escArte:   { pt: 'Escolhe um movimento para veres as culturas ligadas a ele. Datas aproximadas.', en: 'Choose a movement to see the cultures linked to it. Approximate dates.' },
     dlc:       { pt: 'DLC', en: 'DLC' },
-    base_hoc:  { pt: 'Grátis', en: 'Free' },
     base_hoc2: { pt: 'Incluída', en: 'Included' },
-    baseTxt_hoc:  { pt: 'Grátis', en: 'Free' },
     baseTxt_hoc2: { pt: 'Incluída no jogo', en: 'Included in the game' },
     linha:     { pt: 'Linha do tempo', en: 'Timeline' },
     arrasta:   { pt: 'Arrasta para escolher uma data, ou escolhe uma cultura ou uma era.', en: 'Drag to pick a date, or choose a culture or an era.' },
