@@ -352,7 +352,33 @@
     document.querySelectorAll('[data-p]').forEach(function (b) { on(b, b.dataset.p === epoca); });
     document.querySelectorAll('[data-c]').forEach(function (b) { on(b, b.dataset.c ? b.dataset.c === cultura : livre()); });
   }
-  function ficha() {
+
+  /* Contra quem cada unidade é forte e fraca, e a que papel pertence (utilizador, 2026-12-31): verde = bom alvo, vermelho = perigo, dourado = escolhida. Intenção de desenho, por confirmar em batalha. */
+  var PAPEL = { hoplita: 'lancas', lanceiro: 'lancas', piqueiro: 'lancas', legionario: 'espadas', rodeleiro: 'espadas', arqueiro: 'tiro', besteiro: 'tiro', espingardeiro: 'tiro', peltasta: 'dardos', cavalaria_ligeira: 'ligeira', cavalaria_pesada: 'pesada', carro: 'ligeira' };
+  var PAPEIS = {
+    lancas:  { nome: { pt: 'Lanças', en: 'Spears' },               forte: ['ligeira', 'pesada'],            fraco: ['espadas', 'tiro'] },
+    espadas: { nome: { pt: 'Espadas', en: 'Swords' },              forte: ['lancas', 'dardos'],             fraco: ['pesada'] },
+    tiro:    { nome: { pt: 'Tiro', en: 'Shooters' },               forte: ['lancas'],                       fraco: ['ligeira', 'pesada', 'dardos'] },
+    dardos:  { nome: { pt: 'Dardos', en: 'Javelins' },             forte: ['tiro'],                         fraco: ['espadas', 'ligeira', 'pesada'] },
+    ligeira: { nome: { pt: 'Cavalaria ligeira', en: 'Light cavalry' }, forte: ['tiro', 'dardos'],           fraco: ['lancas', 'pesada'] },
+    pesada:  { nome: { pt: 'Cavalaria pesada', en: 'Heavy cavalry' },  forte: ['espadas', 'tiro', 'dardos', 'ligeira'], fraco: ['lancas'] } };
+  function contra() {
+    var pp = PAPEIS[PAPEL[un.id]];
+    document.querySelectorAll('.un').forEach(function (b) {
+      var q = PAPEL[b.dataset.u], v = !pp || vista !== 'unidades' || b.dataset.u === un.id || !tem(b.dataset.u) ? '' : pp.forte.indexOf(q) >= 0 ? 'ganha' : pp.fraco.indexOf(q) >= 0 ? 'perde' : '';
+      b.classList.toggle('v-ganha', v === 'ganha'); b.classList.toggle('v-perde', v === 'perde');
+      var e = b.querySelector('.selo-v');
+      if (!v) { if (e) e.remove(); return; }
+      if (!e) { e = document.createElement('span'); e.className = 'selo-v'; b.appendChild(e); }
+      e.textContent = t(v === 'ganha' ? { pt: 'bom alvo', en: 'good target' } : { pt: 'perigo', en: 'danger' });
+    });
+    if (!pp || vista !== 'unidades') return;
+    var nomes = function (l) { return l.map(function (x) { return t(PAPEIS[x].nome).toLowerCase(); }).join(', '); };
+    var iguais = Object.keys(PAPEL).filter(function (k) { return PAPEL[k] === PAPEL[un.id] && k !== un.id; }).map(function (k) { return t(U[k].nome).replace(/\u00ad/g, ''); });
+    $('fichaTxt').insertAdjacentHTML('beforeend', '<div class="contra"><p><b>' + t({ pt: 'Papel', en: 'Role' }) + ':</b> ' + t(pp.nome) + (iguais.length ? '. ' + t({ pt: 'O mesmo que: ', en: 'Same as: ' }) + iguais.join(', ') : '') + '.</p><p class="c-ganha"><b>' + t({ pt: 'Forte contra', en: 'Strong against' }) + ':</b> ' + nomes(pp.forte) + '</p><p class="c-perde"><b>' + t({ pt: 'Fraco contra', en: 'Weak against' }) + ':</b> ' + nomes(pp.fraco) + '</p></div>');
+  }
+  function ficha() { fichaBase(); contra(); }
+  function fichaBase() {
     var e = vista === 'edificios';
     document.querySelector('.quadro').classList.toggle('so-eco', vista === 'economia' || h2() && e);
     if (vista === 'economia') { $('aviso').textContent = ui('avisoEd'); return marcar(); }

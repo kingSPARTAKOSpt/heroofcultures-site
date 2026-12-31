@@ -318,3 +318,16 @@
 .mapa2 .modos2 button:hover { background: #222c4a; } .mapa2 .modos2 [aria-pressed=true], .mapa2 .modos2 [aria-pressed=true]:hover { background: #e8b85c; color: #17110a; }
 @media (min-width: 1024px) and (max-width: 1279px) { .mapa .epcs--filas .epc { padding-left: 0; padding-right: 0; overflow: visible; } .mapa .epcs--filas .epc__t { white-space: nowrap; } .mapa .epcs--filas .epc__t b { font-size: .8rem; } .mapa .epcs--filas .epc__t small { font-size: .74rem; } }
 .mapa .epcs--filas small { white-space: nowrap; }
+
+/* contra quem a unidade escolhida é forte (verde) e fraca (vermelho); a escolhida fica a dourado (utilizador, 2026-12-31) */
+.un.v-ganha { --cv: #2c8a3a; } .un.v-perde { --cv: #c8261b; }
+.mapa .un.v-ganha .q, .mapa .un.v-perde .q { box-shadow: 0 0 0 4px var(--cv); }
+.mapa .un[aria-pressed=true] .q { background: #ffe39a; box-shadow: 0 0 0 4px #e0a31c; }
+.mapa.tema-guerra .un[aria-pressed=true] .q { background: #3d5563; }
+.mapa2 .un { overflow: visible; position: relative; }
+.mapa2 .un.v-ganha, .mapa2 .un.v-perde { border-color: var(--cv); box-shadow: 0 0 0 3px var(--cv); }
+.mapa2 .un.v-ganha .q, .mapa2 .un.v-perde .q, .mapa2 .un[aria-pressed=true] .q { box-shadow: none; }
+.mapa2 .un[aria-pressed=true] { box-shadow: 0 0 0 3px #e8b85c; }
+.mapa2 .un[aria-pressed=true] .q { background: radial-gradient(circle at 50% 45%, #54401f, #18213a 72%); }
+.selo-v { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); z-index: 2; white-space: nowrap; padding: 1px 6px; border-radius: 9px; background: var(--cv); color: #fff; font: 700 11px/1.35 Lato, sans-serif; }
+.contra p { margin: .25em 0; } .contra .c-ganha { border-left: 5px solid #2c8a3a; padding-left: 8px; } .contra .c-perde { border-left: 5px solid #c8261b; padding-left: 8px; }
